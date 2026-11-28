@@ -12,8 +12,10 @@ test.describe('Inicio (US1)', () => {
     await expect(consola).toContainText('# Keep calm and ask why.');
     await expect(consola.locator('mark', { hasText: 'why' })).toHaveCount(1);
     await expect(page.locator('.hero__nombre')).toContainText('José Salas');
-    await expect(page.locator('.hero__nombre')).toContainText('Científico de datos');
-    await expect(page.locator('.hero__especialidad')).not.toBeEmpty();
+    await expect(page.locator('.hero__nombre')).toContainText('Científico de datos · ML / AI Engineer');
+    await expect(page.locator('.hero__especialidad')).toContainText('decoración de oficina');
+    // La barra de estado de keep_calm.exe solo dice "Listo." (sin ciudad ni hora).
+    await expect(consola.locator('.consola__estado')).toHaveText('Listo.');
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
   });
 

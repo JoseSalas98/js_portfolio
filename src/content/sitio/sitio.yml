@@ -5,11 +5,11 @@
 persona:
   nombre: José Salas
   rol:
-    es: Científico de datos
-    en: Data scientist
+    es: Científico de datos · ML / AI Engineer
+    en: Data Scientist · ML / AI Engineer
   especialidad:
-    es: Modelos que explican decisiones · de la aeronáutica a los datos.
-    en: Models that explain decisions · from aeronautics to data.
+    es: Un modelo que no cambia ninguna decisión es decoración de oficina. Déjame mostrarte cómo los míos mueven la aguja.
+    en: A model that changes no decision is office decoration. Let me show you how mine move the needle.
 
 contacto:
   correo: hola@example.com
