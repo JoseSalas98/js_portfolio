@@ -318,11 +318,11 @@ y verificar que aparece en el inicio, el índice y sus dos páginas.
 
 **Purpose**: puertas de calidad de la constitución y criterios de aceptación del brief (§9)
 
-- [ ] T104 [P] Escribir `tests/e2e/sin-relleno.spec.ts`: en las 10 rutas (5 × 2 idiomas) el texto visible no contiene las anotaciones de la lista negra (`[MINIATURA DEL VIDEO]`, `solo si el proyecto`, `si aplica`, `ABRE EN EL CAPÍTULO DEL CAMBIO`, `SOLO SI EL PROYECTO TIENE HERRAMIENTA`), ni corchetes de armazón, ni "pendiente" / "en curso" (SC-009)
-- [ ] T105 [P] Escribir `tests/e2e/accesibilidad.spec.ts` con `@axe-core/playwright` (`withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa'])`) en las 10 rutas y en ambos proyectos (escritorio y móvil): 0 violaciones; incluye un recorrido solo con teclado del inicio (foco visible en sonido, idioma, CV, Contacto, TV, tarjetas y flechas)
-- [ ] T106 [P] Escribir `tests/e2e/capturas.spec.ts` que genere capturas de página completa a 1440 px de las 5 páginas en `tests/capturas/` (nombres iguales a los mockups) para la revisión final lado a lado
-- [ ] T107 Ejecutar `npm run lighthouse` y corregir hasta cumplir rendimiento ≥ 90 y accesibilidad ≥ 95 en las 5 páginas (revisar `fetchpriority` del póster de la TV, tamaños de imagen, CSS no usado y peso de las fuentes)
-- [ ] T108 Verificar que ninguna imagen de `src/content/**` supera 1600 px de ancho, que no hay videos en el repositorio y que ningún archivo de `public/` supera 5 MB (`find` + revisión), y que `dist/` no hace peticiones a YouTube antes de un clic
+- [X] T104 [P] Escribir `tests/e2e/sin-relleno.spec.ts`: en las 10 rutas (5 × 2 idiomas) el texto visible no contiene las anotaciones de la lista negra (`[MINIATURA DEL VIDEO]`, `solo si el proyecto`, `si aplica`, `ABRE EN EL CAPÍTULO DEL CAMBIO`, `SOLO SI EL PROYECTO TIENE HERRAMIENTA`), ni corchetes de armazón, ni "pendiente" / "en curso" (SC-009)
+- [X] T105 [P] Escribir `tests/e2e/accesibilidad.spec.ts` con `@axe-core/playwright` (`withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa'])`) en las 10 rutas y en ambos proyectos (escritorio y móvil): 0 violaciones; incluye un recorrido solo con teclado del inicio (foco visible en sonido, idioma, CV, Contacto, TV, tarjetas y flechas)
+- [X] T106 [P] Escribir `tests/e2e/capturas.spec.ts` que genere capturas de página completa a 1440 px de las 5 páginas en `tests/capturas/` (nombres iguales a los mockups) para la revisión final lado a lado
+- [X] T107 Ejecutar `npm run lighthouse` y corregir hasta cumplir rendimiento ≥ 90 y accesibilidad ≥ 95 en las 5 páginas (revisar `fetchpriority` del póster de la TV, tamaños de imagen, CSS no usado y peso de las fuentes)
+- [X] T108 Verificar que ninguna imagen de `src/content/**` supera 1600 px de ancho, que no hay videos en el repositorio y que ningún archivo de `public/` supera 5 MB (`find` + revisión), y que `dist/` no hace peticiones a YouTube antes de un clic
 - [ ] T109 Ejecutar todas las validaciones de `specs/001-portafolio-jose-salas/quickstart.md` (1–10 y comprobaciones manuales) y marcar los criterios de aceptación del brief §9 en una nota final para José, adjuntando las capturas junto a cada mockup. Incluir en la nota que SC-001 (al menos 4 de 5 personas identifican nombre, rol y un logro en 10 s) es una validación humana pendiente que José hace con el sitio publicado, y proponer el guion de esa prueba
 
 ---

@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "npm run build && playwright test --grep-invert @prueba",
+    "test": "npm run build && playwright test --grep-invert \"@prueba|@capturas\"",
     "build:prueba3": "PROYECTOS_PRUEBA=3 astro build",
     "build:prueba7": "PROYECTOS_PRUEBA=7 astro build",
     "test:prueba3": "npm run build:prueba3 && playwright test --grep @prueba3",

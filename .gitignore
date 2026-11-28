@@ -17,3 +17,6 @@ Thumbs.db
 
 # Metadatos de Windows (WSL)
 *:Zone.Identifier
+
+# Perfiles temporales que Lighthouse crea en WSL con ruta de Windows
+C:*

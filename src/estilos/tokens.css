@@ -16,9 +16,6 @@
   --pantalla: #1F1A17;     /* pantallas de TV y video */
 
   /* Tipografías (Google Fonts) */
-  --f-titulos: "Roboto", sans-serif;
-  --f-texto: "Inter", sans-serif;
-  --f-consola: "Anonymous Pro", monospace;
 
   /* Espaciado y ancho */
   --contenedor: 1280px;    /* con 32px de padding lateral */
@@ -32,4 +29,6 @@
   /* --etiqueta (#8A7E6C) no alcanza contraste AA como texto pequeño (3.27:1 sobre crema,
      2.92:1 sobre panel). Para texto de etiquetas se usa este tono, 4.5:1 sobre panel. */
   --etiqueta-texto: #6B604F;
+  /* Oliva para texto pequeño: #5F6B34 da 4.1:1 sobre panel; este da ≥ 5.5:1 (AA). */
+  --oliva-texto: #4B5528;
 }

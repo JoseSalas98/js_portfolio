@@ -21,7 +21,8 @@ const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
 ---
 <li class="tarjeta-item" data-tarjeta data-categoria={claveCategoria(proyecto)} data-fecha={p.fecha.toISOString().slice(0, 10)} data-slug={p.slug}>
   <article class="tarjeta bisel">
-    <a class="tarjeta__miniatura" href={general} aria-label={`${tui('tarjeta.ver-video', idioma)} ${nombre}`}>
+    <a class="tarjeta__miniatura" href={general}>
+      <span class="solo-lectores">{tui('tarjeta.ver-video', idioma)} {nombre}</span>
       <Image
         src={p.miniatura}
         alt=""
@@ -142,6 +143,12 @@ const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
     font-size: 14px;
   }
   @media (max-width: 767.98px) {
+    .tarjeta__botones :global(.tarjeta__boton) {
+      min-width: 0;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.2;
+    }
     .tarjeta__nombre a {
       min-height: 44px;
       display: flex;

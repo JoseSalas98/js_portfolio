@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
 import BarraSuperior from '../componentes/marco/BarraSuperior.astro';
 import PieContacto from '../componentes/marco/PieContacto.astro';
 import { tui } from '../i18n/ui';
@@ -36,12 +37,9 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
     <link rel="alternate" hreflang="x-default" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#F1E8D8" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Inter:wght@400;500;600;700&family=Roboto:wght@800;900&display=swap"
-    />
+    <Font cssVariable="--f-titulos" preload={[{ weight: '900' }]} />
+    <Font cssVariable="--f-texto" preload={[{ weight: '400' }, { weight: '600' }]} />
+    <Font cssVariable="--f-consola" preload={[{ weight: '400' }]} />
     <ClientRouter />
   </head>
   <body>
