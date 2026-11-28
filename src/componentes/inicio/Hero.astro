@@ -20,7 +20,15 @@ const cv = await cvPara(idioma);
     <div class="hero__izquierda">
       <Consola idioma={idioma} />
       <div class="hero__texto">
-        <h1 class="hero__nombre" id="hero-nombre">{persona.nombre} · {t(persona.rol, idioma)}</h1>
+        <h1 class="hero__nombre" id="hero-nombre">
+          {/* Cada parte ("José Salas", "Científico de datos", "ML / AI Engineer") se corta entera, nunca por dentro. */}
+          {[persona.nombre, ...t(persona.rol, idioma).split(' · ')].map((parte, i) => (
+            <>
+              {i > 0 && ' · '}
+              <span class="hero__parte">{parte}</span>
+            </>
+          ))}
+        </h1>
         <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
         <div class="hero__botones">
           <Boton href={cv} tipo="primario" descarga>{tui('hero.cv', idioma)}</Boton>
@@ -64,6 +72,9 @@ const cv = await cvPara(idioma);
   .hero__nombre {
     font-size: 34px;
     line-height: 1.15;
+  }
+  .hero__parte {
+    white-space: nowrap;
   }
   .hero__especialidad {
     font-size: 20px;
