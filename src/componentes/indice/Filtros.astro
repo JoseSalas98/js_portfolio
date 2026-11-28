@@ -1,0 +1,109 @@
+---
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+import { categorias, proyectos, usaFiltros } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const mostrar = await usaFiltros();
+const cats = mostrar ? await categorias(idioma) : [];
+const total = (await proyectos()).length;
+const palabra = tui('filtros.proyectos', idioma);
+---
+{
+  mostrar && (
+    <div class="filtros" data-filtros hidden>
+      <div class="filtros__grupo" role="group" aria-label={tui('filtros.categoria', idioma)}>
+        <span class="filtros__etiqueta mono" aria-hidden="true">{tui('filtros.etiqueta', idioma)}</span>
+        <button type="button" class="filtros__boton bisel" data-filtro="todas" aria-pressed="true">
+          {tui('filtros.todas', idioma)}
+        </button>
+        {cats.map((c) => (
+          <button type="button" class="filtros__boton bisel" data-filtro={c.clave} aria-pressed="false">
+            {c.nombre}
+          </button>
+        ))}
+      </div>
+      <div class="filtros__lado">
+        <p class="filtros__estado mono" data-filtros-estado data-palabra={palabra} aria-live="polite">
+          {total} {palabra}
+        </p>
+        <label class="solo-lectores" for="orden-proyectos">{tui('filtros.orden', idioma)}</label>
+        <select id="orden-proyectos" class="filtros__orden bisel" data-orden>
+          <option value="recientes">{tui('filtros.recientes', idioma)}</option>
+          <option value="antiguos">{tui('filtros.antiguos', idioma)}</option>
+        </select>
+      </div>
+    </div>
+  )
+}
+<script src="../../scripts/filtros.ts"></script>
+<style>
+  .filtros {
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .filtros[hidden] {
+    display: none;
+  }
+  .filtros__grupo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .filtros__etiqueta {
+    margin-right: 6px;
+    font-size: 14px;
+    color: var(--etiqueta-texto);
+  }
+  .filtros__boton {
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--panel);
+    color: var(--tinta);
+    font: 600 14px/1 var(--f-texto);
+    cursor: pointer;
+  }
+  .filtros__boton[aria-pressed='true'] {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+  .filtros__lado {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .filtros__estado {
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
+  .filtros__orden {
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--panel);
+    color: var(--tinta);
+    font: 600 14px/1 var(--f-texto);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  @media (max-width: 767.98px) {
+    .filtros__grupo {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: calc(100% + 16px);
+      margin-right: -16px;
+      padding: 2px 16px 6px 2px;
+    }
+    .filtros__lado {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

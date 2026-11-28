@@ -185,13 +185,13 @@ cada versión muestra sus secciones y el proyecto no cambia.
 - [X] T063 [US2] Crear `src/componentes/proyecto/UsoHerramienta.astro`: `EtiquetaSeccion 03 · ÚSALO`, `Ventana` con `VideoLigero` del `video_uso` y lista de capítulos como enlaces `data-video-capitulo` con su `inicio` y `titulo`; solo se renderiza si `tiene_herramienta`
 - [X] T064 [P] [US2] Crear `src/componentes/proyecto/NavProyectos.astro` (props `slug`, `variante`, `idioma`): usa `vecinos(slug)`; enlaces "← anterior" y "siguiente →" con miniatura y nombre, a la misma variante; no renderiza un lado inexistente
 - [X] T065 [US2] Crear `src/vistas/ProyectoGeneral.astro` (props `proyecto`, `idioma`): `Base` + `CabeceraProyecto variante="general"` + sección `01 · EL PROBLEMA` con `Ventana archivo="el_problema.avi"` y `VideoLigero` (póster = `video_problema.poster ?? miniatura`) y enlace a la transcripción + `LineaTiempoGeneral` + `UsoHerramienta` condicional + `NavProyectos`; crear `src/pages/proyectos/[slug]/index.astro` con `getStaticPaths` desde `proyectos()` e `idioma="es"`
-- [ ] T066 [US2] Ajustar `ProyectoGeneral` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/3-proyecto-resumen-general.png`; guardar en `tests/capturas/3-proyecto-resumen-general.png` y mostrarla junto al mockup
+- [X] T066 [US2] Ajustar `ProyectoGeneral` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/3-proyecto-resumen-general.png`; guardar en `tests/capturas/3-proyecto-resumen-general.png` y mostrarla junto al mockup
 - [X] T067 [P] [US2] Crear `src/componentes/proyecto/Figura.astro` (props `figura`, `idioma`): `Ventana etiqueta="figure" archivo={nombre_ventana}` con `<Image>` WebP `lazy` (ancho máx. 1600) y `alt` obligatorio
 - [X] T068 [US2] Crear `src/componentes/proyecto/LineaTiempoTecnica.astro`: `EtiquetaSeccion 01 · EL PROCESO`; por etapa, columna izquierda con número, título, decisión, dato clave con `Evidencia` y `lectura` (si hay figuras), y columna derecha con 0–2 `Figura`; si no hay figuras, la etapa ocupa el ancho sin hueco; disposición de `referencia-html/4-proyecto-resumen-tecnico.html`
 - [X] T069 [P] [US2] Crear `src/componentes/proyecto/Resultados.astro`: `<section id="resultados">` con `EtiquetaSeccion 02 · RESULTADOS` y `Ventana variante="oliva" archivo="resultados.txt"` en tres columnas: (1) `metrica`, `valor` en grande, "vs. `linea_base`", `diferencia` y `Evidencia`; (2) `Figura` de `resultados.figura`; (3) `decision` y `por_que`
 - [X] T070 [P] [US2] Crear `src/componentes/proyecto/Limites.astro`: `EtiquetaSeccion 03 · LÍMITES` y tres tarjetas con bisel de "lo que este análisis no dice" desde `tecnico.limites`
 - [X] T071 [US2] Crear `src/vistas/ProyectoTecnico.astro` (props `proyecto`, `idioma`): `Base` + `CabeceraProyecto variante="tecnico"` + `LineaTiempoTecnica` + `Resultados` + `Limites` + `NavProyectos`; crear `src/pages/proyectos/[slug]/tecnico.astro` con `getStaticPaths` e `idioma="es"`
-- [ ] T072 [US2] Ajustar `ProyectoTecnico` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/4-proyecto-resumen-tecnico.png`; guardar en `tests/capturas/4-proyecto-resumen-tecnico.png` y mostrarla junto al mockup
+- [X] T072 [US2] Ajustar `ProyectoTecnico` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/4-proyecto-resumen-tecnico.png`; guardar en `tests/capturas/4-proyecto-resumen-tecnico.png` y mostrarla junto al mockup
 
 **Checkpoint**: ambas versiones del proyecto completas; T056 y T057 en verde.
 
@@ -206,14 +206,14 @@ presencia o ausencia de filtros.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T073 [P] [US4] Escribir `tests/e2e/indice.spec.ts` (ruta "← inicio / proyectos", título, intro, cuadrícula de 3 columnas con la misma tarjeta, menú "Proyectos" resaltado) y pruebas `@prueba3`/`@prueba7` en `tests/e2e/indice-condicionales.spec.ts`: con 3 no existe `[data-filtros]`; con 7 existe, muestra 7 tarjetas, filtrar por una categoría oculta las demás y actualiza `[data-filtros-estado]`, "Todas" las restaura y el orden "Más antiguos" invierte la lista sin recargar
+- [X] T073 [P] [US4] Escribir `tests/e2e/indice.spec.ts` (ruta "← inicio / proyectos", título, intro, cuadrícula de 3 columnas con la misma tarjeta, menú "Proyectos" resaltado) y pruebas `@prueba3`/`@prueba7` en `tests/e2e/indice-condicionales.spec.ts`: con 3 no existe `[data-filtros]`; con 7 existe, muestra 7 tarjetas, filtrar por una categoría oculta las demás y actualiza `[data-filtros-estado]`, "Todas" las restaura y el orden "Más antiguos" invierte la lista sin recargar
 
 ### Implementation for User Story 4
 
-- [ ] T074 [P] [US4] Crear `src/scripts/filtros.ts` según contracts/interacciones.md: botones `data-filtro` con `aria-pressed` (uno a la vez), `select[data-orden]` (`recientes`/`antiguos`) que reordena por `data-fecha` (empate por slug), región `aria-live` "N proyectos"; reinicia en `astro:page-load`
-- [ ] T075 [US4] Crear `src/componentes/indice/Filtros.astro`: solo si `usaFiltros()`; botón "Todas" y uno por `categorias(idioma)`, `<label>` + `<select>` de orden "Más recientes ▾", estado `aria-live`; importa `filtros.ts`
-- [ ] T076 [US4] Crear `src/vistas/Indice.astro` (prop `idioma`): `Base seccion="proyectos"` + `Ruta` + título e intro de `sitio.indice` + `Filtros` + `<ul>` en 3 columnas con `TarjetaProyecto` de todos los `proyectos()`; crear `src/pages/proyectos/index.astro` con `idioma="es"`
-- [ ] T077 [US4] Ajustar `Indice` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/2-proyectos-indice.png` (con `build:prueba7` para ver filtros); guardar en `tests/capturas/2-proyectos-indice.png` y mostrarla junto al mockup
+- [X] T074 [P] [US4] Crear `src/scripts/filtros.ts` según contracts/interacciones.md: botones `data-filtro` con `aria-pressed` (uno a la vez), `select[data-orden]` (`recientes`/`antiguos`) que reordena por `data-fecha` (empate por slug), región `aria-live` "N proyectos"; reinicia en `astro:page-load`
+- [X] T075 [US4] Crear `src/componentes/indice/Filtros.astro`: solo si `usaFiltros()`; botón "Todas" y uno por `categorias(idioma)`, `<label>` + `<select>` de orden "Más recientes ▾", estado `aria-live`; importa `filtros.ts`
+- [X] T076 [US4] Crear `src/vistas/Indice.astro` (prop `idioma`): `Base seccion="proyectos"` + `Ruta` + título e intro de `sitio.indice` + `Filtros` + `<ul>` en 3 columnas con `TarjetaProyecto` de todos los `proyectos()`; crear `src/pages/proyectos/index.astro` con `idioma="es"`
+- [X] T077 [US4] Ajustar `Indice` hasta que la captura a 1440 px coincida con `kit-portafolio/mockups/2-proyectos-indice.png` (con `build:prueba7` para ver filtros); guardar en `tests/capturas/2-proyectos-indice.png` y mostrarla junto al mockup
 
 **Checkpoint**: índice completo; T073 en verde.
 

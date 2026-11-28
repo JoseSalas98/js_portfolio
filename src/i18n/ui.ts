@@ -91,7 +91,8 @@ const ui = {
   'perfil.idiomas': { es: 'IDIOMAS', en: '' },
   'perfil.linkedin': { es: 'LinkedIn ↗', en: '' },
 
-  'filtros.todas': { es: 'Todas', en: '' },
+  'filtros.todas': { es: 'Todos', en: '' },
+  'filtros.etiqueta': { es: 'FILTRAR', en: '' },
   'filtros.categoria': { es: 'Filtrar por categoría', en: '' },
   'filtros.orden': { es: 'Ordenar', en: '' },
   'filtros.recientes': { es: 'Más recientes', en: '' },

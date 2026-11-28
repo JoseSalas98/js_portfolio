@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Ruta from '../componentes/marco/Ruta.astro';
+import Resaltado from '../componentes/base/Resaltado.astro';
+import TarjetaProyecto from '../componentes/base/TarjetaProyecto.astro';
+import Filtros from '../componentes/indice/Filtros.astro';
+import { tui } from '../i18n/ui';
+import { t, url, type Idioma } from '../i18n/idioma';
+import { numeros, proyectos, sitio } from '../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { indice } = await sitio();
+const lista = await proyectos();
+const nums = await numeros();
+const titulo = t(indice.titulo, idioma);
+---
+<Base idioma={idioma} titulo={titulo} descripcion={t(indice.intro, idioma)} seccion="proyectos">
+  <section class="indice-cabecera escaneo" aria-labelledby="indice-titulo">
+    <div class="contenedor indice-cabecera__interior">
+      <Ruta idioma={idioma} migas={[{ texto: tui('ruta.inicio', idioma), href: url(idioma, '/') }, { texto: tui('ruta.proyectos', idioma) }]} />
+      <h1 id="indice-titulo" class="indice-cabecera__titulo">{titulo}</h1>
+      <p class="indice-cabecera__intro">
+        {t(indice.intro, idioma)}{' '}
+        {tui('recientes.versiones', idioma)}{' '}
+        <Resaltado><strong>{tui('version.general', idioma)}</strong></Resaltado>{' '}
+        {tui('recientes.y', idioma)}{' '}
+        <Resaltado><strong>{tui('version.tecnico', idioma)}</strong></Resaltado>.
+      </p>
+      <Filtros idioma={idioma} />
+    </div>
+  </section>
+  <section aria-labelledby="indice-titulo">
+    <div class="contenedor indice-lista__interior">
+      <ul class="indice-lista" role="list" data-indice-lista>
+        {lista.map((p, i) => <TarjetaProyecto proyecto={p} numero={nums.get(p.data.slug)!} idioma={idioma} prioridad={i < 3} />)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .indice-cabecera {
+    border-bottom: 1.5px solid var(--tinta);
+  }
+  .indice-cabecera__interior {
+    padding-top: 36px;
+    padding-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .indice-cabecera__titulo {
+    font-size: 60px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .indice-cabecera__intro {
+    max-width: 760px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+  }
+  .indice-cabecera__intro strong {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .indice-lista__interior {
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+  .indice-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  @media (max-width: 1023.98px) {
+    .indice-lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767.98px) {
+    .indice-cabecera__titulo {
+      font-size: 40px;
+    }
+    .indice-cabecera__intro {
+      font-size: 17px;
+    }
+    .indice-lista {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .indice-lista__interior {
+      padding-top: 28px;
+      padding-bottom: 48px;
+    }
+  }
+</style>
