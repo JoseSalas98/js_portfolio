@@ -156,7 +156,9 @@ Alternativas consideradas.
 - **Decisión**: siete proyectos de prueba en `tests/fixtures/proyectos/` (`p01-…yml` … `p07-…yml`,
   al menos uno sin herramienta, dos categorías distintas). La variable de entorno
   `PROYECTOS_PRUEBA=3|7` cambia la `base` del loader de `proyectos` a esa carpeta y limita el
-  patrón a los N primeros (`p0{1..N}-*.yml`). Sin la variable, el loader usa
+  patrón a los N primeros con una lista explícita generada en código (`p0{1,2,3}-*.yml` o
+  `p0{1,2,3,4,5,6,7}-*.yml`; el glob no expande rangos `{1..N}`). La variable `PROYECTOS_BASE`
+  permite apuntar el loader a otra carpeta (casos inválidos de las pruebas de contenido). Sin la variable, el loader usa
   `src/content/proyectos/` (solo el proyecto de ejemplo). Scripts: `npm run build:prueba3` y
   `npm run build:prueba7`.
 - **Razón**: cumple FR-039a y SC-005 sin contaminar el sitio publicado y sin duplicar archivos.

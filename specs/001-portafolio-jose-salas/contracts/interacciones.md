@@ -31,8 +31,8 @@ reproducirse un `<video-ligero data-tv>`, se pausa la música (evento `video-lig
 |---|---|
 | `<section data-carrusel>` | Solo existe si hay > 3 proyectos recientes. Si no, la lista lleva `data-cuadricula`. |
 | `<ul data-carrusel-pista>` | `overflow-x: auto; scroll-snap-type: x mandatory`. Cada `<li>` con `scroll-snap-align: start`. |
-| `<button data-carrusel-prev>` / `<button data-carrusel-next>` | `aria-controls` a la pista; desactivados en los extremos. |
-| `<p data-carrusel-contador aria-live="polite">` | Texto "1–3 de N". |
+| `<button data-carrusel-prev hidden>` / `<button data-carrusel-next hidden>` | `aria-controls` a la pista; desactivados en los extremos. Se renderizan con `hidden` y el script los muestra; ocultos también en < 768 px. |
+| `<p data-carrusel-contador aria-live="polite" hidden>` | Texto "1–3 de N"; lo muestra el script. |
 
 ## Filtros del índice (`src/scripts/filtros.ts`)
 

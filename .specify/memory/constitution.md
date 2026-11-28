@@ -1,21 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: (plantilla sin completar) → 1.0.0
-- Principios definidos (primera ratificación):
-  - I. Fidelidad al diseño aprobado (NO NEGOCIABLE)
-  - II. Contenido desacoplado del código
-  - III. Claridad antes que efecto
-  - IV. Sonido y movimiento bajo control de la persona
-  - V. Accesibilidad AA
-  - VI. Sitio estático, ligero y rápido
-  - VII. Reglas condicionales explícitas
-- Secciones añadidas: "Restricciones técnicas y de despliegue", "Flujo de trabajo y control de calidad"
-- Secciones eliminadas: ninguna
-- Plantillas dependientes: no se modifican en este comando (leen la constitución en tiempo de ejecución)
-- TODOs diferidos: ninguno
-- Fuente: kit-portafolio/BRIEF.md y kit-portafolio/mockups/
--->
-
 # Constitución del Portafolio Web de José Salas
 
 ## Core Principles
