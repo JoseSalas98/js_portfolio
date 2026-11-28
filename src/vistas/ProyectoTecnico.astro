@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import CabeceraProyecto from '../componentes/proyecto/CabeceraProyecto.astro';
+import LineaTiempoTecnica from '../componentes/proyecto/LineaTiempoTecnica.astro';
+import Resultados from '../componentes/proyecto/Resultados.astro';
+import Limites from '../componentes/proyecto/Limites.astro';
+import NavProyectos from '../componentes/proyecto/NavProyectos.astro';
+import { tui } from '../i18n/ui';
+import { t, type Idioma } from '../i18n/idioma';
+import type { Proyecto } from '../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+}
+const { proyecto, idioma } = Astro.props;
+const p = proyecto.data;
+---
+<Base idioma={idioma} titulo={`${t(p.nombre, idioma)} · ${tui('version.tecnico', idioma)}`} descripcion={t(p.intro_tecnica, idioma)} seccion="proyectos">
+  <CabeceraProyecto proyecto={proyecto} variante="tecnico" idioma={idioma} />
+  <LineaTiempoTecnica proyecto={proyecto} idioma={idioma} />
+  <Resultados proyecto={proyecto} idioma={idioma} />
+  <Limites proyecto={proyecto} idioma={idioma} />
+  <NavProyectos slug={p.slug} variante="tecnico" idioma={idioma} />
+</Base>

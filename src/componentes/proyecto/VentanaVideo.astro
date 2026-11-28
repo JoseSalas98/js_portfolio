@@ -1,0 +1,82 @@
+---
+/** Ventana .avi con pantalla VHS, video ligero y barra inferior (problema y uso de la herramienta). */
+import type { ImageMetadata } from 'astro';
+import Ventana from '../base/Ventana.astro';
+import Pantalla from '../base/Pantalla.astro';
+import VideoLigero from '../base/VideoLigero.astro';
+import type { Idioma } from '../../i18n/idioma';
+
+interface Props {
+  archivo: string;
+  videoId: string;
+  titulo: string;
+  poster: ImageMetadata;
+  posterAlt: string;
+  duracion: string;
+  idioma: Idioma;
+  domId: string;
+}
+const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } = Astro.props;
+---
+<Ventana archivo={archivo} class="ventana-video">
+  <div class="ventana-video__marco">
+    <Pantalla idioma={idioma} class="ventana-video__pantalla">
+      <VideoLigero id={videoId} titulo={titulo} poster={poster} posterAlt={posterAlt} idioma={idioma} domId={domId} anchos={[640, 1200]} />
+    </Pantalla>
+  </div>
+  <div class="ventana-video__barra mono">
+    <span aria-hidden="true">▶ ❚❚</span>
+    <span class="ventana-video__progreso hundido" aria-hidden="true"></span>
+    <span><span class="solo-lectores">Duración: </span>{duracion}</span>
+    <slot name="barra" />
+  </div>
+  <slot />
+</Ventana>
+<style>
+  .ventana-video__marco {
+    padding: 14px;
+  }
+  .ventana-video :global(.ventana-video__pantalla) {
+    position: relative;
+    height: 470px;
+  }
+  .ventana-video :global(.video-ligero),
+  .ventana-video :global(.video-ligero__marco) {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .ventana-video :global(.video-ligero__poster) {
+    opacity: 0.45;
+  }
+  .ventana-video:has(video-ligero[data-reproduciendo]) :global(.vhs) {
+    display: none;
+  }
+  .ventana-video__barra {
+    min-height: 36px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--etiqueta);
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
+  .ventana-video__progreso {
+    flex: 1;
+    height: 10px;
+    background: var(--crema);
+  }
+  @media (max-width: 767.98px) {
+    .ventana-video__marco {
+      padding: 8px;
+    }
+    .ventana-video :global(.ventana-video__pantalla) {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .ventana-video :global(.vhs) {
+      font-size: 14px;
+      inset: 8px 10px auto;
+    }
+  }
+</style>

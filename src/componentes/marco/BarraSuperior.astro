@@ -37,7 +37,16 @@ const menu = [
       </nav>
     </div>
     <div class="barra__derecha">
-      <button type="button" class="barra__sonido" data-sonido-toggle aria-pressed="false">
+      <button
+        type="button"
+        class="barra__sonido"
+        data-sonido-toggle
+        aria-pressed="false"
+        data-texto-no={tui('sonido.no', idioma)}
+        data-texto-si={tui('sonido.si', idioma)}
+        data-accion-activar={tui('sonido.activar', idioma)}
+        data-accion-apagar={tui('sonido.apagar', idioma)}
+      >
         <span aria-hidden="true">♪</span>
         <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
         <span aria-hidden="true">·</span>

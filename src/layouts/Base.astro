@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { ClientRouter } from 'astro:transitions';
 import BarraSuperior from '../componentes/marco/BarraSuperior.astro';
 import PieContacto from '../componentes/marco/PieContacto.astro';
@@ -17,6 +19,9 @@ interface Props {
 const { idioma, titulo, descripcion, seccion } = Astro.props;
 const ruta = Astro.url.pathname;
 const absoluta = (r: string) => new URL(r, Astro.site).href;
+// La música es opcional: sin archivo en public/audio/ el control funciona sin sonido y sin 404.
+const AUDIO = '/audio/ambiente.mp3';
+const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
 ---
 <!doctype html>
 <html lang={idioma}>
@@ -47,6 +52,8 @@ const absoluta = (r: string) => new URL(r, Astro.site).href;
       <slot />
     </main>
     <PieContacto idioma={idioma} />
+    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? AUDIO : undefined} preload="none" loop transition:persist></audio>
+    <script src="../scripts/sonido.ts"></script>
   </body>
 </html>
 <style>

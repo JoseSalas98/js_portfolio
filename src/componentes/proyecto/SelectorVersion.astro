@@ -1,0 +1,65 @@
+---
+/** Pastilla Resumen general / Resumen técnico (excepción de bordes redondeados permitida). */
+import { tui } from '../../i18n/ui';
+import { url, type Idioma } from '../../i18n/idioma';
+
+interface Props {
+  slug: string;
+  actual: 'general' | 'tecnico';
+  idioma: Idioma;
+}
+const { slug, actual, idioma } = Astro.props;
+const opciones = [
+  { clave: 'general', texto: tui('version.general', idioma), href: url(idioma, `/proyectos/${slug}/`) },
+  { clave: 'tecnico', texto: tui('version.tecnico', idioma), href: url(idioma, `/proyectos/${slug}/tecnico/`) },
+] as const;
+---
+<div class="version">
+  <span class="version__etiqueta mono" aria-hidden="true">{tui('version.visible', idioma)}</span>
+  <nav class="version__pastilla" aria-label={tui('version.etiqueta', idioma)} data-selector-version>
+    {
+      opciones.map((o) => (
+        <a href={o.href} class="version__opcion" aria-current={o.clave === actual ? 'page' : undefined}>
+          {o.texto}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+<style>
+  .version {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .version__etiqueta {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--etiqueta-texto);
+  }
+  .version__pastilla {
+    display: flex;
+    padding: 4px;
+    border: 1.5px solid var(--tinta);
+    border-radius: 999px;
+    background: var(--panel);
+  }
+  .version__opcion {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-radius: 999px;
+    font: 700 15px/1 var(--f-texto);
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .version__opcion[aria-current='page'] {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+  .version__opcion:not([aria-current]):hover {
+    text-decoration: underline;
+  }
+</style>

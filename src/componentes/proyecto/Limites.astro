@@ -1,0 +1,66 @@
+---
+import SeccionTitulo from './SeccionTitulo.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+}
+const { proyecto, idioma } = Astro.props;
+const { limites } = proyecto.data.tecnico;
+---
+<section class="limites" aria-labelledby="limites-titulo">
+  <div class="contenedor limites__interior">
+    <SeccionTitulo etiqueta={tui('seccion.limites', idioma)} titulo={tui('limites.titulo', idioma)} id="limites-titulo" />
+    <ul class="limites__grilla" role="list">
+      {
+        limites.map((l, i) => (
+          <li class="limite">
+            <p class="limite__rotulo mono">{tui('limites.limite', idioma)} {String(i + 1).padStart(2, '0')}</p>
+            <p class="limite__texto">{t(l, idioma)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<style>
+  .limites {
+    border-top: 1px solid var(--linea);
+  }
+  .limites__interior {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .limites__grilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .limite {
+    padding: 20px;
+    background: var(--panel);
+    border: 1.5px solid var(--tinta);
+  }
+  .limite__rotulo {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--etiqueta-texto);
+  }
+  .limite__texto {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  @media (max-width: 767.98px) {
+    .limites__interior {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .limites__grilla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

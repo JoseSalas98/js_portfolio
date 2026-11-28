@@ -1,0 +1,115 @@
+---
+import Ruta from '../marco/Ruta.astro';
+import SelectorVersion from './SelectorVersion.astro';
+import Ficha from './Ficha.astro';
+import LineaResultado from '../base/LineaResultado.astro';
+import Nota from '../base/Nota.astro';
+import { tui } from '../../i18n/ui';
+import { t, url, type Idioma } from '../../i18n/idioma';
+import { numeroProyecto, type Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  variante: 'general' | 'tecnico';
+  idioma: Idioma;
+}
+const { proyecto, variante, idioma } = Astro.props;
+const p = proyecto.data;
+const numero = await numeroProyecto(p.slug);
+const anio = p.fecha.getUTCFullYear();
+---
+<section class="cabecera escaneo" aria-labelledby="proyecto-nombre">
+  <div class="contenedor cabecera__interior">
+    <Ruta
+      idioma={idioma}
+      migas={[
+        { texto: `← ${tui('ruta.proyectos', idioma)}`, href: url(idioma, '/proyectos/') },
+        { texto: `${tui('tarjeta.proyecto', idioma)} ${numero}` },
+      ]}
+    />
+    <div class="cabecera__fila">
+      <div class="cabecera__texto">
+        <span class="cabecera__tipo mono">{anio} · {t(p.categoria, idioma)}</span>
+        <h1 class="cabecera__nombre" id="proyecto-nombre">{t(p.nombre, idioma)}</h1>
+        <SelectorVersion slug={p.slug} actual={variante} idioma={idioma} />
+        <p class="cabecera__intro">{t(variante === 'general' ? p.intro_general : p.intro_tecnica, idioma)}</p>
+        {variante === 'general' && <LineaResultado prefijo={tui('tarjeta.resultado', idioma)} class="cabecera__resultado">{t(p.resultado_general, idioma)}</LineaResultado>}
+      </div>
+      <div class="cabecera__ficha">
+        <Ficha proyecto={proyecto} variante={variante} idioma={idioma} />
+      </div>
+    </div>
+    <Nota>{t(p.nota_alcance, idioma)}</Nota>
+  </div>
+</section>
+<style>
+  .cabecera {
+    border-bottom: 1.5px solid var(--tinta);
+  }
+  .cabecera__interior {
+    padding-top: 36px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .cabecera__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .cabecera__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+  }
+  .cabecera__tipo {
+    align-self: flex-start;
+    padding: 4px 12px;
+    background: var(--resaltado);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cabecera__nombre {
+    font-size: 60px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .cabecera__intro {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+  }
+  .cabecera__texto :global(.cabecera__resultado) {
+    align-self: flex-start;
+  }
+  .cabecera__ficha {
+    flex: 0 0 340px;
+  }
+
+  @media (max-width: 1023.98px) {
+    .cabecera__fila {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .cabecera__ficha {
+      flex: none;
+      width: 100%;
+      max-width: 480px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .cabecera__interior {
+      padding-top: 24px;
+      padding-bottom: 28px;
+    }
+    .cabecera__nombre {
+      font-size: 36px;
+    }
+    .cabecera__intro {
+      font-size: 17px;
+    }
+  }
+</style>

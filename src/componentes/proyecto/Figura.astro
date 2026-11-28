@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Ventana from '../base/Ventana.astro';
+import { t, type Idioma } from '../../i18n/idioma';
+
+interface Props {
+  figura: { archivo: ImageMetadata; nombre_ventana: string; tipo: string; alt: { es: string; en?: string } };
+  idioma: Idioma;
+  sizes?: string;
+}
+const { figura, idioma, sizes = '(max-width: 767px) 100vw, 800px' } = Astro.props;
+---
+<Ventana archivo={figura.nombre_ventana} variante="oscura" etiqueta="figure" class="figura">
+  <div class="figura__marco">
+    <Image
+      src={figura.archivo}
+      alt={t(figura.alt, idioma)}
+      widths={[400, 800, 1200, 1600].filter((w) => w <= figura.archivo.width)}
+      sizes={sizes}
+      format="webp"
+      loading="lazy"
+      data-tipo={figura.tipo}
+    />
+  </div>
+</Ventana>
+<style>
+  .figura {
+    margin: 0;
+  }
+  .figura__marco {
+    padding: 10px;
+  }
+  .figura__marco img {
+    width: 100%;
+    height: auto;
+    background: var(--pantalla);
+  }
+</style>
