@@ -106,11 +106,9 @@ const ui = {
   'pie.escribeme': { es: 'Escríbeme', en: 'Write to me' },
   'pie.redes': { es: 'REDES', en: 'ELSEWHERE' },
   'pie.descargas': { es: 'DESCARGAS', en: 'DOWNLOADS' },
-  'pie.donde': { es: 'DÓNDE ESTOY', en: 'WHERE I AM' },
   'pie.cv': { es: 'CV en PDF ↓', en: 'CV in PDF ↓' },
   'pie.arriba': { es: 'volver arriba ↑', en: 'back to top ↑' },
   'pie.lema': { es: '# keep calm and ask why.', en: '# keep calm and ask why.' },
-  'pie.hora': { es: 'Hora local', en: 'Local time' },
 
   'ruta.inicio': { es: '← inicio', en: '← home' },
   'ruta.proyectos': { es: 'proyectos', en: 'projects' },

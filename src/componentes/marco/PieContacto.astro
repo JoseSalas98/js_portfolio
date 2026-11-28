@@ -36,17 +36,6 @@ const anio = new Date().getFullYear();
         {datos.descargas.otros.map((d) => <li><a href={d.ruta} download>{t(d.nombre, idioma)} ↓</a></li>)}
       </ul>
     </div>
-    <div class="pie__columna">
-      <h3 class="pie__etiqueta mono">{tui('pie.donde', idioma)}</h3>
-      <ul role="list" class="pie__donde">
-        <li>{t(datos.contacto.ciudad, idioma)}</li>
-        <li class="mono pie__hora">
-          <span class="solo-lectores">{tui('pie.hora', idioma)}:</span>
-          <time data-hora-local data-zona={datos.contacto.zona_horaria} data-idioma={idioma}>{datos.contacto.zona_horaria}</time>
-        </li>
-        <li>{t(datos.contacto.disponibilidad, idioma)}</li>
-      </ul>
-    </div>
   </div>
   <div class="pie__barra">
     <div class="contenedor pie__barra-fila mono">
@@ -55,6 +44,7 @@ const anio = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<!-- Reloj de la consola del inicio (en esta rama aún existe); quitar cuando ya no haya time[data-hora-local]. -->
 <script src="../../scripts/hora-local.ts"></script>
 <style>
   .pie {
@@ -67,7 +57,7 @@ const anio = new Date().getFullYear();
   .pie__grilla {
     padding-block: 72px 40px;
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 48px;
   }
   .pie__principal {
@@ -111,14 +101,6 @@ const anio = new Date().getFullYear();
   }
   .pie__columna a:hover {
     text-decoration: underline;
-  }
-  .pie__donde li {
-    font: 500 17px/1.3 var(--f-texto);
-  }
-  .pie__donde .pie__hora {
-    font-family: var(--f-consola);
-    font-size: 16px;
-    color: var(--estela);
   }
   .pie__barra {
     border-top: 1px solid var(--texto-suave);

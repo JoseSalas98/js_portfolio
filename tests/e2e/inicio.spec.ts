@@ -49,12 +49,15 @@ test.describe('Inicio (US1)', () => {
     await expect(page).toHaveURL(/\/proyectos\/$/);
   });
 
-  test('pie de contacto completo con hora en vivo', async ({ page }) => {
+  test('pie de contacto completo', async ({ page }) => {
     await page.goto('/');
     const pie = page.locator('#contacto');
-    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', /^mailto:/);
-    for (const titulo of ['REDES', 'DESCARGAS', 'DÓNDE ESTOY']) await expect(pie).toContainText(titulo);
-    await expect(pie.locator('time[data-hora-local]')).toHaveText(/\d{1,2}:\d{2}/);
+    await expect(pie.locator('h2')).toHaveText('¿Qué decisión necesitas tomar con datos?');
+    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', 'mailto:josesalasbolivar98@gmail.com');
+    for (const titulo of ['REDES', 'DESCARGAS']) await expect(pie).toContainText(titulo);
+    // Sin bloque "Dónde estoy" ni reloj.
+    await expect(pie).not.toContainText('DÓNDE ESTOY');
+    await expect(pie.locator('time[data-hora-local]')).toHaveCount(0);
     await expect(pie).toContainText('volver arriba ↑');
   });
 });
