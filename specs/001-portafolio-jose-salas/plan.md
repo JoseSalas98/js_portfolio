@@ -90,10 +90,11 @@ specs/001-portafolio-jose-salas/
 
 ```text
 .github/workflows/
-└── deploy.yml                    # build + deploy a GitHub Pages en push a main
+├── deploy.yml                    # build + deploy a GitHub Pages en push a main
+└── pruebas.yml                   # check, pruebas y Lighthouse en PR y push a development
 .nvmrc                            # 24
 astro.config.mjs                  # site, i18n (es/en, sin prefijo para es), trailingSlash, image
-package.json                      # dev, build, preview, check, test, test:prueba3/7, lighthouse, capturas
+package.json                      # dev, build, preview, check, test, test:prueba3/7, test:contenido, lighthouse, capturas
 tsconfig.json
 lighthouserc.json                 # umbrales escritorio
 playwright.config.ts              # proyectos "escritorio" (1440) y "movil" (375)
@@ -108,8 +109,8 @@ src/
 ├── content.config.ts             # colecciones proyectos, capitulos, sitio + esquemas Zod
 ├── content/
 │   ├── proyectos/
-│   │   ├── <slug-ejemplo>.yml
-│   │   └── <slug-ejemplo>/       # miniatura y figuras
+│   │   ├── proyecto-ejemplo.yml
+│   │   └── proyecto-ejemplo/     # miniatura y figuras
 │   ├── capitulos/
 │   │   ├── 01-….yml … 05-….yml
 │   │   └── img/
@@ -193,17 +194,26 @@ src/
     └── en/                       # mismo árbol que arriba, con idioma "en"
 
 tests/
-├── fixtures/proyectos/           # p01-….yml … p07-….yml + imágenes (modo de prueba)
+├── fixtures/
+│   ├── proyectos/                # p01-….yml … p07-….yml + img/ (PROYECTOS_PRUEBA=3|7)
+│   └── invalidos/<caso>/         # un proyecto inválido por carpeta (PROYECTOS_BASE)
+├── contenido/                    # node:test, construyen el sitio con PROYECTOS_BASE
+│   ├── esquema.test.mjs          # contenido inválido rompe el build con archivo y campo
+│   └── agregar-proyecto.test.mjs # un archivo + imágenes basta para publicar un proyecto
 ├── e2e/
-│   ├── navegacion.spec.ts        # rutas, anclas, selector de versión e idioma
-│   ├── inicio.spec.ts            # hero, consola, TV, carrusel/cuadrícula
-│   ├── proyecto.spec.ts          # general y técnico, condicionales de herramienta
-│   ├── indice.spec.ts            # cuadrícula y filtros
+│   ├── utilidades.ts             # rutas ES/EN y helpers de móvil
+│   ├── inicio.spec.ts            # hero, consola, TV, anclas, pie
+│   ├── inicio-condicionales.spec.ts   # @prueba3 / @prueba7: cuadrícula o carrusel
+│   ├── sonido.spec.ts            # sin autoplay, persistencia en la visita, movimiento reducido
+│   ├── proyecto.spec.ts          # general y técnico, selector de versión, "ver ↓"
+│   ├── proyecto-condicionales.spec.ts # @prueba7: herramienta, anterior/siguiente, numeración
+│   ├── indice.spec.ts            # cuadrícula
+│   ├── indice-condicionales.spec.ts   # @prueba3 / @prueba7: filtros
 │   ├── historia.spec.ts          # videoteca y teclado
-│   ├── sonido.spec.ts            # sin autoplay, persistencia en la visita
 │   ├── movil.spec.ts             # 375 px: sin scroll horizontal, 14 px, 44 px
-│   ├── accesibilidad.spec.ts     # axe en las 5 páginas × 2 idiomas
+│   ├── idiomas.spec.ts           # ES ↔ EN, hreflang, respaldo al español, CV por idioma
 │   ├── sin-relleno.spec.ts       # sin anotaciones del mockup
+│   ├── accesibilidad.spec.ts     # axe en las 5 páginas × 2 idiomas
 │   └── capturas.spec.ts          # capturas a 1440 px para comparar con mockups
 └── capturas/                     # salida de capturas (ignorada por git)
 
@@ -217,6 +227,11 @@ kit-portafolio/                   # material de referencia (sin cambios)
 condicionales y respaldo de idioma) se concentra en `src/lib/` para probarla una sola vez y
 mantener los componentes sin lógica de datos. `kit-portafolio/` se conserva como referencia y no
 forma parte del build.
+
+**Variables de entorno de construcción** (solo pruebas; la publicación no define ninguna):
+`PROYECTOS_PRUEBA=3|7` carga los proyectos de `tests/fixtures/proyectos/` y desactiva la
+validación de anotaciones del mockup; `PROYECTOS_BASE=<carpeta>` apunta el loader de proyectos
+a otra carpeta (casos inválidos y prueba de agregar proyecto). Ver research R11.
 
 ## Complexity Tracking
 

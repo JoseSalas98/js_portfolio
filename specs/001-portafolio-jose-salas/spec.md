@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-27
 
-**Status**: Draft
+**Status**: Approved (2026-11-28)
 
 **Input**: User description: "Portafolio web de José Salas según el brief en kit-portafolio/BRIEF.md (leer el brief completo y los mockups de kit-portafolio/mockups/ como fuente de la especificación)"
 
@@ -28,6 +28,9 @@
 - Q: ¿Los proyectos de prueba para verificar con 3 y con 7 proyectos se publican en el sitio real?
   → A: No; existen aparte y solo se cargan al construir en modo de prueba. El sitio publicado
   muestra solo el proyecto de ejemplo.
+- Q: ¿En el celular, el índice de proyectos también es un carrusel horizontal? → A: No; el
+  carrusel deslizable es solo para el inicio y el índice apila las tarjetas en una columna vertical.
+- Q: ¿El botón de sonido activo dice "♪ Sonido: sí · apagar"? → A: Sí.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -241,8 +244,9 @@ mínimos y ausencia de scroll horizontal.
 1. **Given** una pantalla de menos de 768 px, **When** se ve cualquier bloque de dos columnas
    (hero, cabecera y ficha, decisión y figuras, resultados, pie), **Then** pasa a una columna; en
    el hero la consola queda arriba y la TV abajo.
-2. **Given** las tarjetas en el celular, **When** se ven, **Then** forman un carrusel deslizable
-   con una tarjeta y media visible, que se ajusta a cada tarjeta al soltar.
+2. **Given** las tarjetas del inicio en el celular, **When** se ven, **Then** forman un carrusel
+   deslizable con una tarjeta y media visible, que se ajusta a cada tarjeta al soltar. En el índice,
+   las tarjetas se apilan en una sola columna vertical.
 3. **Given** la videoteca en el celular, **When** se ve, **Then** los lomos forman una fila
    horizontal desplazable encima del reproductor.
 4. **Given** el menú en el celular, **When** la persona pulsa el botón tipo "Inicio" de Windows 95,
@@ -455,8 +459,8 @@ que la página (y el proyecto, si aplica) se conserva.
 
 - **FR-044**: Todos los bloques de dos columnas MUST pasar a una columna; en el hero, consola
   arriba y TV abajo.
-- **FR-045**: Las tarjetas MUST mostrarse en carrusel deslizable con una tarjeta y media visible y
-  ajuste a cada tarjeta.
+- **FR-045**: En el inicio, las tarjetas MUST mostrarse en carrusel deslizable con una tarjeta y
+  media visible y ajuste a cada tarjeta. En el índice MUST apilarse en una sola columna vertical.
 - **FR-046**: Los lomos de la videoteca MUST formar una fila horizontal desplazable encima del
   reproductor.
 - **FR-047**: El menú MUST poder abrirse desde un botón tipo "Inicio" de Windows 95.

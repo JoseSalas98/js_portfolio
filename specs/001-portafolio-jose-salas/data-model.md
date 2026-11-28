@@ -168,7 +168,7 @@ abajo", etiquetas de sección) no son contenido del sitio: viven en el diccionar
 4. Etapa técnica con figuras pero sin `lectura`.
 5. `numero` de capítulo repetido.
 6. Imagen inexistente o de más de 1600 px de ancho.
-7. En la construcción normal (sin `PROYECTOS_PRUEBA`), cualquier texto que contenga una anotación
+7. En la construcción normal (sin `PROYECTOS_PRUEBA`; ver variables en plan.md y research R11), cualquier texto que contenga una anotación
    del mockup de la lista negra (`[MINIATURA DEL VIDEO]`, `solo si el proyecto`, `si aplica`,
    `ABRE EN EL CAPÍTULO DEL CAMBIO`, `SOLO SI EL PROYECTO TIENE HERRAMIENTA`) o un corchete de
    armazón (`[Nombre del proyecto]`, `[Etapa N]`, `[0.00]`) (FR-040, SC-009).
