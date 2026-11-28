@@ -1,0 +1,113 @@
+---
+/** Ventana ficha.txt con rol, datos, stack, fecha y (en técnico) resultado y PDF. */
+import Ventana from '../base/Ventana.astro';
+import Boton from '../base/Boton.astro';
+import { tui } from '../../i18n/ui';
+import { locale, t, type Idioma } from '../../i18n/idioma';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  variante: 'general' | 'tecnico';
+  idioma: Idioma;
+}
+const { proyecto, variante, idioma } = Astro.props;
+const p = proyecto.data;
+const nombreMes = new Intl.DateTimeFormat(locale(idioma), { month: 'long', timeZone: 'UTC' }).format(p.fecha);
+const mes = `${nombreMes.charAt(0).toUpperCase()}${nombreMes.slice(1)} · ${p.fecha.getUTCFullYear()}`;
+const filas = [
+  [tui('ficha.rol', idioma), t(p.ficha.rol, idioma)],
+  [tui('ficha.datos', idioma), t(p.ficha.datos, idioma)],
+  [tui('ficha.stack', idioma), p.stack.join(' · ')],
+  [tui('ficha.fecha', idioma), mes],
+];
+---
+<Ventana archivo="ficha.txt" variante="oscura" class="ficha">
+  <dl class="ficha__filas mono">
+    {
+      filas.map(([clave, valor]) => (
+        <div class="ficha__fila">
+          <dt>{clave}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))
+    }
+    {
+      variante === 'tecnico' && (
+        <div class="ficha__fila">
+          <dt>{tui('ficha.resultado', idioma)}</dt>
+          <dd class="ficha__resultado">
+            {t(p.ficha.resultado_tecnico, idioma)}{' '}
+            <a href="#resultados">{tui('ficha.ver', idioma)}</a>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+  <div class="ficha__botones">
+    {p.tiene_herramienta && p.enlaces.herramienta && (
+      <Boton href={p.enlaces.herramienta} tipo="primario" externo class="ficha__boton">{tui('ficha.herramienta', idioma)}</Boton>
+    )}
+    <Boton href={p.enlaces.github} externo class="ficha__boton">{tui('ficha.github', idioma)}</Boton>
+  </div>
+  {variante === 'tecnico' && p.enlaces.pdf && (
+    <a class="ficha__pdf mono" href={p.enlaces.pdf} download>{tui('ficha.pdf', idioma)} ↓</a>
+  )}
+</Ventana>
+<style>
+  .ficha__filas {
+    margin: 0;
+    padding: 16px 18px;
+    display: grid;
+    row-gap: 12px;
+    font-size: 15px;
+  }
+  .ficha__fila {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+  }
+  .ficha__fila dt {
+    color: var(--etiqueta-texto);
+  }
+  .ficha__fila dd {
+    margin: 0;
+  }
+  .ficha__resultado {
+    font-weight: 700;
+  }
+  .ficha__resultado a {
+    font-weight: 400;
+  }
+  .ficha__botones {
+    padding: 0 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ficha__botones :global(.ficha__boton) {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .ficha__pdf {
+    display: inline-block;
+    margin: -6px 18px 16px;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+  @media (max-width: 767.98px) {
+    .ficha__resultado a,
+    .ficha__pdf {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ficha__pdf {
+      margin-top: -10px;
+    }
+    .ficha__resultado a {
+      min-width: 48px;
+    }
+  }
+</style>

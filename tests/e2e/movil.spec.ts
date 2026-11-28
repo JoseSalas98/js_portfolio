@@ -1,0 +1,58 @@
+import { expect, test } from '@playwright/test';
+import { RUTAS, objetivosPequenos, sinScrollHorizontal, textosMenoresDe } from './utilidades';
+
+test.describe('Versión móvil a 375 px (US7)', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'movil'));
+
+  for (const ruta of RUTAS) {
+    test(`${ruta}: sin scroll horizontal, texto ≥ 14 px y objetivos ≥ 44 px`, async ({ page }) => {
+      await page.goto(ruta);
+      expect(await sinScrollHorizontal(page)).toBe(true);
+      expect(await textosMenoresDe(page, 14)).toEqual([]);
+      expect(await objetivosPequenos(page, 44)).toEqual([]);
+    });
+  }
+
+  test('inicio: consola encima de la TV y tarjetas en pista de una y media', async ({ page }) => {
+    await page.goto('/');
+    const consola = await page.locator('.consola').boundingBox();
+    const tv = await page.locator('.tv').boundingBox();
+    expect(consola!.y + consola!.height).toBeLessThanOrEqual(tv!.y);
+    const pista = page.locator('[data-cuadricula], [data-carrusel-pista]').first();
+    expect(await pista.evaluate((el) => getComputedStyle(el).scrollSnapType)).toContain('x');
+    const ancho = await pista.evaluate((el) => el.clientWidth);
+    const tarjeta = (await page.locator('[data-tarjeta]').first().boundingBox())!.width;
+    expect(tarjeta / ancho).toBeGreaterThan(0.55);
+    expect(tarjeta / ancho).toBeLessThan(0.8);
+  });
+
+  test('índice: una sola columna a todo el ancho', async ({ page }) => {
+    await page.goto('/proyectos/');
+    const columnas = await page.locator('[data-indice-lista]').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columnas).toBe(1);
+  });
+
+  test('Mi historia: lista vertical de cintas, sin desplazamiento lateral, encima del reproductor', async ({ page }) => {
+    await page.goto('/mi-historia/');
+    const lista = page.locator('[data-videoteca]');
+    await expect(lista).toHaveAttribute('aria-orientation', 'vertical');
+    expect(await lista.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const lomos = page.getByRole('tab');
+    const xs = await lomos.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(new Set(xs).size).toBe(1);
+    const caja = (await lista.boundingBox())!;
+    const panel = (await page.locator('[data-panel]:not([hidden])').boundingBox())!;
+    expect(caja.y + caja.height).toBeLessThanOrEqual(panel.y);
+    await lomos.nth(0).click();
+    await expect(page.locator('[data-panel]:not([hidden])')).toContainText('capitulo_01.vhs');
+  });
+
+  test('el botón Inicio abre el menú con las tres secciones', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.barra__menu')).toBeHidden();
+    await page.locator('[popovertarget="menu-movil"]').click();
+    const menu = page.locator('#menu-movil');
+    await expect(menu).toBeVisible();
+    for (const n of ['Mi historia', 'Proyectos', 'Contacto']) await expect(menu.getByRole('link', { name: n })).toBeVisible();
+  });
+});

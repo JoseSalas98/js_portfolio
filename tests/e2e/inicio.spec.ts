@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Inicio (US1)', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio', 'escenarios de escritorio'));
+
+  test('muestra quién es José sin interactuar', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('header.barra')).toBeVisible();
+    const consola = page.locator('.consola');
+    await expect(consola).toContainText('keep_calm.exe');
+    await expect(consola).toContainText('> assert understood(problem)');
+    await expect(consola).toContainText('# Keep calm and ask why.');
+    await expect(consola.locator('mark', { hasText: 'why' })).toHaveCount(1);
+    await expect(page.locator('.hero__nombre')).toContainText('José Salas');
+    await expect(page.locator('.hero__nombre')).toContainText('Científico de datos');
+    await expect(page.locator('.hero__especialidad')).not.toBeEmpty();
+    await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
+  });
+
+  test('Contacto baja al pie sin cambiar de página', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.hero').getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/#contacto$/);
+    await expect(page.locator('#contacto')).toBeInViewport();
+    await page.goto('/');
+    await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/#contacto$/);
+  });
+
+  test('la TV no carga YouTube antes del clic', async ({ page }) => {
+    const peticiones: string[] = [];
+    page.on('request', (r) => {
+      if (/youtube|ytimg/.test(r.url())) peticiones.push(r.url());
+    });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.tv iframe')).toHaveCount(0);
+    await expect(page.locator('.tv')).toContainText('▶ Reproducir con sonido');
+    await expect(page.locator('.tv__subtitulo')).toBeVisible();
+    expect(peticiones).toEqual([]);
+  });
+
+  test('proyectos recientes y Ver todos', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.recientes')).toContainText('PROYECTOS RECIENTES');
+    await expect(page.locator('.recientes')).toContainText('Cada proyecto tiene dos versiones:');
+    await expect(page.locator('[data-tarjeta]').first()).toContainText('Resultado:');
+    await page.getByRole('link', { name: 'Ver todos →' }).click();
+    await expect(page).toHaveURL(/\/proyectos\/$/);
+  });
+
+  test('pie de contacto completo con hora en vivo', async ({ page }) => {
+    await page.goto('/');
+    const pie = page.locator('#contacto');
+    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', /^mailto:/);
+    for (const titulo of ['REDES', 'DESCARGAS', 'DÓNDE ESTOY']) await expect(pie).toContainText(titulo);
+    await expect(pie.locator('time[data-hora-local]')).toHaveText(/\d{1,2}:\d{2}/);
+    await expect(pie).toContainText('volver arriba ↑');
+  });
+});

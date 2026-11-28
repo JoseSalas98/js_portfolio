@@ -1,0 +1,158 @@
+---
+/** Tarjeta de proyecto (inicio e índice). El play lleva al resumen general. */
+import { Image } from 'astro:assets';
+import Boton from './Boton.astro';
+import LineaResultado from './LineaResultado.astro';
+import { tui } from '../../i18n/ui';
+import { t, url, type Idioma } from '../../i18n/idioma';
+import { claveCategoria, type Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  numero: string;
+  idioma: Idioma;
+  prioridad?: boolean;
+}
+const { proyecto, numero, idioma, prioridad = false } = Astro.props;
+const p = proyecto.data;
+const nombre = t(p.nombre, idioma);
+const general = url(idioma, `/proyectos/${p.slug}/`);
+const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
+---
+<li class="tarjeta-item" data-tarjeta data-categoria={claveCategoria(proyecto)} data-fecha={p.fecha.toISOString().slice(0, 10)} data-slug={p.slug}>
+  <article class="tarjeta bisel">
+    <a class="tarjeta__miniatura" href={general}>
+      <span class="solo-lectores">{tui('tarjeta.ver-video', idioma)} {nombre}</span>
+      <Image
+        src={p.miniatura}
+        alt=""
+        widths={[400, 760].filter((w) => w <= p.miniatura.width)}
+        sizes="(max-width: 767px) 66vw, 380px"
+        format="webp"
+        loading={prioridad ? 'eager' : 'lazy'}
+      />
+      <span class="tarjeta__play" aria-hidden="true">▶</span>
+      <span class="tarjeta__duracion mono" aria-hidden="true">{p.video_problema.duracion}</span>
+    </a>
+    <div class="tarjeta__cuerpo">
+      <p class="tarjeta__meta mono">{tui('tarjeta.proyecto', idioma)} {numero} · {t(p.categoria, idioma)}</p>
+      <h3 class="tarjeta__nombre"><a href={general}>{nombre}</a></h3>
+      <p class="tarjeta__problema">{t(p.problema, idioma)}</p>
+      <LineaResultado prefijo={tui('tarjeta.resultado', idioma)}>{t(p.resultado, idioma)}</LineaResultado>
+      <ul class="tarjeta__stack" role="list">
+        {p.stack.map((s) => <li class="etiqueta-stack">{s}</li>)}
+      </ul>
+      <div class="tarjeta__botones">
+        <Boton href={general} tipo="oscuro" class="tarjeta__boton">{tui('version.general', idioma)}</Boton>
+        <Boton href={tecnico} class="tarjeta__boton">{tui('version.tecnico', idioma)}</Boton>
+      </div>
+    </div>
+  </article>
+</li>
+<style>
+  .tarjeta-item {
+    display: flex;
+  }
+  .tarjeta-item[hidden] {
+    display: none;
+  }
+  .tarjeta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+  }
+  .tarjeta__miniatura {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--pantalla);
+    overflow: hidden;
+  }
+  .tarjeta__miniatura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tarjeta__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(42, 34, 29, 0.82);
+    color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    padding-left: 4px;
+  }
+  .tarjeta__duracion {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 8px;
+    background: var(--tinta);
+    color: var(--crema);
+    font-size: 14px;
+  }
+  .tarjeta__cuerpo {
+    flex: 1;
+    padding: 20px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tarjeta__meta {
+    font-size: 14px;
+    color: var(--etiqueta-texto);
+  }
+  .tarjeta__nombre {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .tarjeta__nombre a {
+    text-decoration: none;
+  }
+  .tarjeta__nombre a:hover {
+    text-decoration: underline;
+  }
+  .tarjeta__problema {
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+  .tarjeta__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tarjeta__botones {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    gap: 8px;
+  }
+  .tarjeta__botones :global(.tarjeta__boton) {
+    flex: 1;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  @media (max-width: 767.98px) {
+    .tarjeta__botones :global(.tarjeta__boton) {
+      min-width: 0;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .tarjeta__nombre a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+  }
+</style>

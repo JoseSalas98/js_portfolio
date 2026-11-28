@@ -1,0 +1,44 @@
+---
+import SeccionTitulo from './SeccionTitulo.astro';
+import VentanaVideo from './VentanaVideo.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+}
+const { proyecto, idioma } = Astro.props;
+const p = proyecto.data;
+const v = p.video_problema;
+---
+<section class="problema" aria-labelledby="problema-titulo">
+  <div class="contenedor problema__interior">
+    <SeccionTitulo etiqueta={tui('seccion.problema', idioma)} titulo={tui('titulo.problema', idioma)} id="problema-titulo" />
+    <VentanaVideo
+      archivo="el_problema.avi"
+      videoId={v.url.id}
+      titulo={`${tui('seccion.problema', idioma)} · ${t(p.nombre, idioma)}`}
+      poster={v.poster ?? p.miniatura}
+      posterAlt={t(p.miniatura_alt, idioma)}
+      duracion={v.duracion}
+      idioma={idioma}
+      domId="video-problema"
+    >
+      {v.transcripcion && <a slot="barra" href={v.transcripcion}>{tui('problema.transcripcion', idioma)}</a>}
+    </VentanaVideo>
+  </div>
+</section>
+<style>
+  .problema__interior {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  @media (max-width: 767.98px) {
+    .problema__interior {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import Boton from '../base/Boton.astro';
+import Consola from './Consola.astro';
+import TvKeepCalm from './TvKeepCalm.astro';
+import AvionesPapel from './AvionesPapel.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { cvPara, sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { persona } = await sitio();
+const cv = await cvPara(idioma);
+---
+<section class="hero escaneo" aria-labelledby="hero-nombre">
+  <AvionesPapel />
+  <div class="contenedor hero__grilla">
+    <div class="hero__izquierda">
+      <Consola idioma={idioma} />
+      <div class="hero__texto">
+        <h1 class="hero__nombre" id="hero-nombre">{persona.nombre} · {t(persona.rol, idioma)}</h1>
+        <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
+        <div class="hero__botones">
+          <Boton href={cv} tipo="primario" descarga>{tui('hero.cv', idioma)}</Boton>
+          <Boton href="#contacto">{tui('hero.contacto', idioma)}</Boton>
+        </div>
+      </div>
+    </div>
+    <div class="hero__derecha">
+      <TvKeepCalm idioma={idioma} />
+    </div>
+  </div>
+  <p class="hero__mas mono">{tui('hero.mas', idioma)}</p>
+</section>
+<style>
+  .hero {
+    position: relative;
+    min-height: 700px;
+    overflow: hidden;
+  }
+  .hero__grilla {
+    position: relative;
+    display: grid;
+    grid-template-columns: 620px 520px;
+    justify-content: space-between;
+    align-items: start;
+    padding-top: 90px;
+    padding-bottom: 96px;
+  }
+  .hero__izquierda {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .hero__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 4px;
+  }
+  .hero__nombre {
+    font-size: 34px;
+    line-height: 1.15;
+  }
+  .hero__especialidad {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+  }
+  .hero__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .hero__mas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--oxido);
+  }
+
+  @media (max-width: 1199.98px) and (min-width: 768px) {
+    .hero__grilla {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: 40px;
+    }
+    .hero :global(.consola__linea2) {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .hero {
+      min-height: 0;
+    }
+    .hero__grilla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding-top: 32px;
+      padding-bottom: 72px;
+    }
+    .hero__izquierda {
+      margin-top: 0;
+      gap: 24px;
+    }
+    .hero__nombre {
+      font-size: 28px;
+    }
+    .hero__especialidad {
+      font-size: 17px;
+    }
+  }
+</style>

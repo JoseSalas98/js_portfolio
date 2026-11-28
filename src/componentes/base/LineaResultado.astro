@@ -1,0 +1,20 @@
+---
+/** Línea de resultado con borde izquierdo oliva. */
+interface Props {
+  prefijo?: string;
+  class?: string;
+}
+const { prefijo, class: clase } = Astro.props;
+---
+<p class:list={['linea-resultado', clase]}>{prefijo && <strong>{prefijo}{' '}</strong>}<slot /></p>
+<style>
+  .linea-resultado {
+    padding: 8px 10px;
+    background: var(--crema);
+    border-left: 4px solid var(--oliva);
+    font: 600 14px/1.4 var(--f-texto);
+  }
+  .linea-resultado strong {
+    font-weight: 600;
+  }
+</style>

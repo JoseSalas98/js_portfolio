@@ -1,0 +1,127 @@
+---
+/** Video de YouTube con carga ligera: póster local y reproductor solo al hacer clic. */
+import { Image } from 'astro:assets';
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+
+interface Props {
+  id: string;
+  titulo: string;
+  poster: ImageMetadata;
+  posterAlt?: string;
+  idioma: Idioma;
+  tv?: boolean;
+  prioridad?: boolean;
+  etiquetaBoton?: string;
+  duracion?: string;
+  domId?: string;
+  anchos?: number[];
+}
+const { id, titulo, poster, posterAlt = '', idioma, tv = false, prioridad = false, etiquetaBoton, duracion, domId, anchos = [480, 800, 1200] } = Astro.props;
+const nombreAccesible = `${tui('video.reproducir', idioma)}: ${titulo}`;
+---
+<video-ligero
+  class:list={['video-ligero', { 'video-ligero--tv': tv }]}
+  id={domId}
+  data-id={id}
+  data-idioma={idioma}
+  data-titulo={titulo}
+  data-tv={tv ? '' : undefined}
+>
+  <div class="video-ligero__marco" data-video-marco>
+    <Image
+      src={poster}
+      alt={posterAlt}
+      class="video-ligero__poster"
+      widths={anchos.filter((w) => w <= poster.width)}
+      sizes="(max-width: 767px) 100vw, 640px"
+      format="webp"
+      loading={prioridad ? 'eager' : 'lazy'}
+      fetchpriority={prioridad ? 'high' : undefined}
+    />
+    <slot />
+    <button type="button" class:list={['video-ligero__boton', { bisel: tv }]} data-video-boton aria-label={etiquetaBoton ? undefined : nombreAccesible}>
+      {etiquetaBoton ? <span>{etiquetaBoton}<span class="solo-lectores">: {titulo}</span></span> : <span aria-hidden="true">▶</span>}
+    </button>
+    {duracion && <span class="video-ligero__duracion mono" aria-hidden="true">{duracion}</span>}
+    <noscript>
+      <a class="video-ligero__enlace" href={`https://www.youtube.com/watch?v=${id}`}>{tui('video.youtube', idioma)}: {titulo}</a>
+    </noscript>
+  </div>
+</video-ligero>
+<script src="../../scripts/video-ligero.ts"></script>
+<style>
+  .video-ligero {
+    display: block;
+  }
+  .video-ligero__marco {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--pantalla);
+    overflow: hidden;
+  }
+  .video-ligero--tv .video-ligero__marco {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .video-ligero__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .video-ligero__boton {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 62px;
+    height: 62px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(42, 34, 29, 0.82);
+    color: var(--crema);
+    font-size: 24px;
+    padding-left: 4px;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .video-ligero--tv .video-ligero__boton {
+    top: 52%;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 12px 18px;
+    border-radius: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font: 700 15px/1.2 var(--f-texto);
+    white-space: nowrap;
+  }
+  .video-ligero__duracion {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 8px;
+    background: var(--tinta);
+    color: var(--crema);
+    font-size: 14px;
+    z-index: 2;
+  }
+  .video-ligero__enlace {
+    position: absolute;
+    inset: auto 10px 10px;
+    color: var(--crema);
+    z-index: 4;
+  }
+  .video-ligero :global(.video-ligero__iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 5;
+  }
+  .video-ligero[data-reproduciendo] .video-ligero__boton {
+    display: none;
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import TarjetaProyecto from '../base/TarjetaProyecto.astro';
+import Resaltado from '../base/Resaltado.astro';
+import { tui } from '../../i18n/ui';
+import { t, url, type Idioma } from '../../i18n/idioma';
+import { numeros, recientes, sitio, usaCarrusel } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const lista = await recientes();
+const nums = await numeros();
+const { inicio } = await sitio();
+const carrusel = usaCarrusel(lista);
+const de = tui('recientes.de', idioma);
+---
+<section class="recientes" aria-labelledby="recientes-titulo" data-carrusel={carrusel ? '' : undefined}>
+  <div class="contenedor recientes__cabecera">
+    <div>
+      <p class="etiqueta-seccion">{tui('recientes.etiqueta', idioma)}</p>
+      <h2 class="recientes__titulo" id="recientes-titulo">{t(inicio.titulo_proyectos, idioma)}</h2>
+      <p class="recientes__versiones">
+        {tui('recientes.versiones', idioma)}{' '}
+        <Resaltado><strong>{tui('version.general', idioma)}</strong></Resaltado>{' '}
+        {tui('recientes.y', idioma)}{' '}
+        <Resaltado><strong>{tui('version.tecnico', idioma)}</strong></Resaltado>
+      </p>
+    </div>
+    <div class="recientes__controles">
+      {
+        carrusel && (
+          <>
+            <p class="recientes__contador mono" data-carrusel-contador data-de={de} aria-live="polite" hidden>
+              1–{Math.min(3, lista.length)} {de} {lista.length}
+            </p>
+            <button type="button" class="recientes__flecha bisel" data-carrusel-prev aria-controls="recientes-pista" aria-label={tui('recientes.anterior', idioma)} hidden>
+              <span aria-hidden="true">◀</span>
+            </button>
+            <button type="button" class="recientes__flecha recientes__flecha--oscura bisel" data-carrusel-next aria-controls="recientes-pista" aria-label={tui('recientes.siguiente', idioma)} hidden>
+              <span aria-hidden="true">▶</span>
+            </button>
+          </>
+        )
+      }
+      <a class="recientes__todos" href={url(idioma, '/proyectos/')}>{tui('recientes.ver-todos', idioma)}</a>
+    </div>
+  </div>
+  {
+    carrusel ? (
+      <ul class="recientes__pista" id="recientes-pista" role="list" data-carrusel-pista>
+        {lista.map((p, i) => <TarjetaProyecto proyecto={p} numero={nums.get(p.data.slug)!} idioma={idioma} prioridad={i === 0} />)}
+      </ul>
+    ) : (
+      <div class="contenedor">
+        <ul class="recientes__cuadricula" role="list" data-cuadricula>
+          {lista.map((p) => <TarjetaProyecto proyecto={p} numero={nums.get(p.data.slug)!} idioma={idioma} />)}
+        </ul>
+      </div>
+    )
+  }
+</section>
+<script src="../../scripts/carrusel.ts"></script>
+<style>
+  .recientes {
+    border-top: 1.5px solid var(--tinta);
+    padding-bottom: 64px;
+  }
+  .recientes__cabecera {
+    padding-top: 44px;
+    padding-bottom: 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .recientes__titulo {
+    margin: 0 0 10px;
+    font-size: 40px;
+  }
+  .recientes__versiones {
+    font-size: 15px;
+    color: var(--texto-tenue);
+  }
+  .recientes__versiones strong {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .recientes__controles {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .recientes__contador {
+    font-size: 15px;
+    color: var(--texto-tenue);
+  }
+  .recientes__flecha {
+    width: 48px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    color: var(--tinta);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .recientes__flecha--oscura {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+  .recientes__flecha:disabled {
+    background: var(--panel);
+    color: var(--etiqueta);
+    cursor: default;
+  }
+  .recientes__flecha[hidden],
+  .recientes__contador[hidden] {
+    display: none;
+  }
+  .recientes__todos {
+    margin-left: 10px;
+    padding: 10px 0;
+    font: 700 16px/1 var(--f-texto);
+    text-decoration: none;
+    border-bottom: 2px solid var(--tinta);
+  }
+  .recientes__cuadricula {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .recientes__pista {
+    --inicio: max(32px, calc((100vw - var(--contenedor)) / 2 + 32px));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 380px;
+    gap: 28px;
+    padding: 2px 32px 16px var(--inicio);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline-start: var(--inicio);
+    scrollbar-width: thin;
+    scrollbar-color: var(--etiqueta) transparent;
+    overscroll-behavior-x: contain;
+  }
+  .recientes__pista > :global(li) {
+    scroll-snap-align: start;
+  }
+
+  @media (max-width: 1023.98px) {
+    .recientes__cuadricula {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .recientes__titulo {
+      font-size: 30px;
+    }
+    .recientes__controles {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .recientes__flecha,
+    .recientes__contador {
+      display: none;
+    }
+    .recientes__cuadricula,
+    .recientes__pista {
+      --inicio: 16px;
+      display: grid;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 66%;
+      gap: 16px;
+      margin-inline: -16px;
+      padding: 2px 16px 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline-start: 16px;
+    }
+    .recientes__pista {
+      margin-inline: 0;
+    }
+    .recientes__cuadricula > :global(li) {
+      scroll-snap-align: start;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .recientes__todos {
+      padding: 14px 0;
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/** Etiqueta de evidencia: ✓ verificado / ~ inferido (no depende solo del color). */
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+interface Props {
+  valor: 'verificado' | 'inferido';
+  idioma: Idioma;
+}
+const { valor, idioma } = Astro.props;
+---
+<span class:list={['evidencia', `evidencia--${valor}`, 'mono']}>{tui(`evidencia.${valor}`, idioma)}</span>
+<style>
+  .evidencia {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .evidencia--verificado {
+    color: var(--oliva-texto);
+  }
+  .evidencia--inferido {
+    color: var(--oxido);
+  }
+</style>

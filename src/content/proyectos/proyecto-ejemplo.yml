@@ -1,0 +1,200 @@
+# PROYECTO DE EJEMPLO: muestra todos los campos. José lo reemplaza con un proyecto real.
+# Las imágenes viven en la carpeta hermana ./proyecto-ejemplo/ (WebP o PNG, máx. 1600 px).
+
+slug: proyecto-ejemplo
+fecha: 2025-09-15
+categoria:
+  es: Pronóstico
+  en: Forecasting
+nombre:
+  es: Pronóstico de demanda para tiendas
+  en: Store demand forecasting
+tiene_herramienta: true
+
+problema:
+  es: Las tiendas pedían inventario a ojo y se quedaban sin producto los fines de semana.
+  en: Stores ordered stock by eye and ran out of product on weekends.
+resultado:
+  es: El error del pronóstico bajó 18 % frente al método anterior.
+  en: Forecast error dropped 18 % against the previous method.
+stack: [Python, pandas, LightGBM]
+miniatura: ./proyecto-ejemplo/miniatura.webp
+miniatura_alt:
+  es: Patrón de círculos en tonos óxido que ilustra el proyecto.
+  en: Rust-toned circle pattern illustrating the project.
+
+intro_general:
+  es: Una cadena de 40 tiendas necesitaba saber cuánto pedir cada semana. Construí un pronóstico que se lee como una tabla de compras.
+  en: A 40-store chain needed to know how much to order each week. I built a forecast that reads like a shopping list.
+intro_tecnica:
+  es: Modelo de gradient boosting por tienda y familia de producto, validado con ventanas temporales deslizantes y comparado con una media móvil de 4 semanas.
+  en: Gradient boosting model per store and product family, validated with sliding time windows and compared with a 4-week moving average.
+resultado_general:
+  es: Menos productos agotados y pedidos más pequeños en semanas tranquilas.
+  en: Fewer stock-outs and smaller orders in quiet weeks.
+# Sin `en` a propósito: demuestra el respaldo al español en /en/ (FR-043, prueba T093).
+# Al escribir un proyecto real, agrega la línea `en:` en cada texto.
+nota_alcance:
+  es: Proyecto de ejemplo con datos sintéticos; los números ilustran el formato, no un resultado real.
+
+ficha:
+  rol:
+    es: Científico de datos (proyecto individual)
+    en: Data scientist (solo project)
+  datos:
+    es: 3 años de ventas diarias de 40 tiendas
+    en: 3 years of daily sales from 40 stores
+  resultado_tecnico:
+    es: MAPE 11.2 % vs. 13.7 % base
+    en: MAPE 11.2 % vs. 13.7 % baseline
+
+enlaces:
+  github: https://github.com/JoseSalas98
+  herramienta: https://example.com/
+  pdf: /descargas/proyecto-ejemplo.pdf
+
+video_problema:
+  # Video de ejemplo; se reemplaza por el video real del proyecto.
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  duracion: "1:30"
+  transcripcion: /descargas/proyecto-ejemplo-transcripcion.txt
+
+general:
+  texto_camino:
+    es: Así se pasó de una intuición a una lista de compras confiable, paso a paso.
+    en: This is how a hunch became a reliable shopping list, step by step.
+  etapas:
+    - icono: pregunta
+      titulo:
+        es: Entender el pedido
+        en: Understand the ask
+      texto:
+        es: Hablé con los encargados para saber cuándo y cómo decidían cuánto pedir.
+        en: I talked to store managers to learn when and how they decided how much to order.
+    - icono: datos
+      titulo:
+        es: Ordenar los datos
+        en: Tidy the data
+      texto:
+        es: Junté tres años de ventas y marqué los días festivos y las promociones.
+        en: I gathered three years of sales and flagged holidays and promotions.
+    - icono: modelo
+      titulo:
+        es: Probar contra lo de siempre
+        en: Test against the usual
+      texto:
+        es: Comparé el modelo con el promedio de las últimas cuatro semanas, que era lo que ya se usaba.
+        en: I compared the model with the last four weeks' average, which was what they already used.
+    - icono: herramienta
+      titulo:
+        es: Entregar una tabla
+        en: Deliver a table
+      texto:
+        es: El resultado es una tabla semanal por tienda que se abre en el navegador.
+        en: The result is a weekly table per store that opens in the browser.
+
+video_uso:
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  duracion: "3:10"
+  capitulos:
+    - inicio: "0:00"
+      titulo:
+        es: Elegir la tienda
+        en: Pick the store
+    - inicio: "1:05"
+      titulo:
+        es: Leer el pronóstico
+        en: Read the forecast
+    - inicio: "2:20"
+      titulo:
+        es: Exportar el pedido
+        en: Export the order
+
+tecnico:
+  etapas:
+    - titulo:
+        es: Diagnóstico de los datos
+        en: Data diagnosis
+      decision:
+        es: Tratar los días sin ventas como cierres y no como demanda cero.
+        en: Treat days without sales as closures, not zero demand.
+      dato_clave:
+        es: 4.1 % de los días eran cierres no registrados.
+        en: 4.1 % of days were unrecorded closures.
+      evidencia: verificado
+      lectura:
+        es: La serie crece de forma estable; no hay saltos que obliguen a separar periodos.
+        en: The series grows steadily; there are no jumps that force splitting periods.
+      figuras:
+        - archivo: ./proyecto-ejemplo/fig-datos.webp
+          nombre_ventana: registros_por_mes.png
+          tipo: grafica
+          alt:
+            es: Barras de registros por mes, crecientes de 32 a 81 mil.
+            en: Bars of records per month, growing from 32 to 81 thousand.
+    - titulo:
+        es: Validación temporal
+        en: Time-based validation
+      decision:
+        es: Validación por ventanas deslizantes en lugar de k-fold, para no mirar el futuro.
+        en: Sliding-window validation instead of k-fold, to avoid peeking at the future.
+      dato_clave:
+        es: 6 ventanas de 4 semanas, error entre 10.7 % y 11.8 %.
+        en: 6 windows of 4 weeks, error between 10.7 % and 11.8 %.
+      evidencia: verificado
+      lectura:
+        es: El error se mantiene estable en todas las ventanas; el modelo no depende de una época concreta.
+        en: Error stays stable across windows; the model does not depend on a specific period.
+      figuras:
+        - archivo: ./proyecto-ejemplo/fig-ventanas.webp
+          nombre_ventana: error_por_ventana.png
+          tipo: grafica
+          alt:
+            es: Barras del error por ventana, todas entre 10.7 y 11.8 por ciento.
+            en: Bars of error per window, all between 10.7 and 11.8 percent.
+        - archivo: ./proyecto-ejemplo/fig-arquitectura.webp
+          nombre_ventana: arquitectura.png
+          tipo: arquitectura
+          alt:
+            es: Diagrama de cuatro bloques conectados en línea, de datos a limpieza, modelo y tablero.
+            en: Diagram of four blocks connected in a row, from data to cleaning, model and dashboard.
+    - titulo:
+        es: Puesta en uso
+        en: Putting it to use
+      decision:
+        es: Publicar el pronóstico como tabla estática semanal en lugar de una API.
+        en: Publish the forecast as a weekly static table instead of an API.
+      dato_clave:
+        es: Los encargados revisan la tabla en menos de 5 minutos.
+        en: Managers review the table in under 5 minutes.
+      evidencia: inferido
+
+  resultados:
+    metrica:
+      es: MAPE semanal
+      en: Weekly MAPE
+    valor: "11.2 %"
+    linea_base: "13.7 %"
+    diferencia: "−2.5 pts"
+    evidencia: verificado
+    figura:
+      archivo: ./proyecto-ejemplo/fig-comparacion.webp
+      nombre_ventana: comparacion.png
+      tipo: grafica
+      alt:
+        es: Dos líneas de error a lo largo de diez semanas; la del modelo queda por debajo de la línea base.
+        en: Two error lines over ten weeks; the model line stays below the baseline.
+    decision:
+      es: Usar el modelo para los pedidos de las 40 tiendas.
+      en: Use the model for the orders of all 40 stores.
+    por_que:
+      es: Reduce el error de forma estable en todas las ventanas y la tabla es fácil de revisar.
+      en: It reduces error steadily across windows and the table is easy to review.
+
+  limites:
+    - es: No dice qué pasa en tiendas nuevas sin historial.
+      en: It says nothing about new stores without history.
+    - es: No mide el efecto de promociones que nunca se habían hecho.
+      en: It does not measure the effect of never-before-run promotions.
+    - es: No garantiza el mismo error si cambian los proveedores.
+      en: It does not guarantee the same error if suppliers change.

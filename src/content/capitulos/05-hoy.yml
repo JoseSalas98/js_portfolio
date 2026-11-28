@@ -1,0 +1,22 @@
+# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
+numero: 5
+titulo:
+  es: Hoy
+  en: Today
+lugar:
+  es: Proyectos propios
+  en: Own projects
+anio: "2024–hoy"
+medio:
+  tipo: imagen
+  archivo: ./img/cap05.webp
+  alt:
+    es: Ilustración de relleno del capítulo 5.
+    en: Placeholder illustration for chapter 5.
+texto:
+  es: Construyo herramientas pequeñas que responden una pregunta concreta y se pueden revisar en minutos.
+  en: I build small tools that answer a concrete question and can be reviewed in minutes.
+aprendizaje:
+  es: Lo pequeño y claro llega más lejos.
+  en: Small and clear goes further.
+abre_por_defecto: false

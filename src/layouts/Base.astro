@@ -1,0 +1,61 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { ClientRouter } from 'astro:transitions';
+import { Font } from 'astro:assets';
+import BarraSuperior from '../componentes/marco/BarraSuperior.astro';
+import PieContacto from '../componentes/marco/PieContacto.astro';
+import { tui } from '../i18n/ui';
+import { rutaEnIdioma, type Idioma } from '../i18n/idioma';
+import '../estilos/tokens.css';
+import '../estilos/base.css';
+import '../estilos/patrones.css';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  seccion?: 'historia' | 'proyectos';
+}
+const { idioma, titulo, descripcion, seccion } = Astro.props;
+const ruta = Astro.url.pathname;
+const absoluta = (r: string) => new URL(r, Astro.site).href;
+// La música es opcional: sin archivo en public/audio/ el control funciona sin sonido y sin 404.
+const AUDIO = '/audio/ambiente.mp3';
+const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
+---
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={absoluta(ruta)} />
+    <link rel="alternate" hreflang="es" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
+    <link rel="alternate" hreflang="en" href={absoluta(rutaEnIdioma(ruta, 'en'))} />
+    <link rel="alternate" hreflang="x-default" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F1E8D8" />
+    <Font cssVariable="--f-titulos" preload={[{ weight: '900' }]} />
+    <Font cssVariable="--f-texto" preload={[{ weight: '400' }, { weight: '600' }]} />
+    <Font cssVariable="--f-consola" preload={[{ weight: '400' }]} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{tui('saltar', idioma)}</a>
+    <div id="arriba"></div>
+    <BarraSuperior idioma={idioma} seccion={seccion} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <PieContacto idioma={idioma} />
+    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? AUDIO : undefined} preload="none" loop transition:persist></audio>
+    <script src="../scripts/sonido.ts"></script>
+  </body>
+</html>
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

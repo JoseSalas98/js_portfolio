@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Ruta from '../componentes/marco/Ruta.astro';
+import Nota from '../componentes/base/Nota.astro';
+import Perfil from '../componentes/historia/Perfil.astro';
+import Videoteca from '../componentes/historia/Videoteca.astro';
+import Principios from '../componentes/historia/Principios.astro';
+import { tui } from '../i18n/ui';
+import { t, url, type Idioma } from '../i18n/idioma';
+import { sitio } from '../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { historia } = await sitio();
+const titulo = t(historia.titulo, idioma);
+---
+<Base idioma={idioma} titulo={titulo} descripcion={t(historia.intro, idioma)} seccion="historia">
+  <section class="historia-cabecera escaneo" aria-labelledby="historia-titulo">
+    <div class="contenedor historia-cabecera__interior">
+      <Ruta idioma={idioma} migas={[{ texto: tui('ruta.inicio', idioma), href: url(idioma, '/') }, { texto: tui('ruta.historia', idioma) }]} />
+      <div class="historia-cabecera__fila">
+        <div class="historia-cabecera__texto">
+          <span class="historia-cabecera__lema mono">{tui('pie.lema', idioma)}</span>
+          <h1 id="historia-titulo" class="historia-cabecera__titulo">{titulo}</h1>
+          <p class="historia-cabecera__intro">{t(historia.intro, idioma)}</p>
+        </div>
+        <div class="historia-cabecera__perfil">
+          <Perfil idioma={idioma} />
+        </div>
+      </div>
+      <Nota>{t(historia.nota_contexto, idioma)}</Nota>
+    </div>
+  </section>
+  <Videoteca idioma={idioma} />
+  <Principios idioma={idioma} />
+</Base>
+<style>
+  .historia-cabecera {
+    border-bottom: 1.5px solid var(--tinta);
+  }
+  .historia-cabecera__interior {
+    padding-top: 36px;
+    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .historia-cabecera__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .historia-cabecera__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 760px;
+  }
+  .historia-cabecera__lema {
+    align-self: flex-start;
+    padding: 4px 12px;
+    background: var(--resaltado);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .historia-cabecera__titulo {
+    font-size: 60px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .historia-cabecera__intro {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+  }
+  .historia-cabecera__perfil {
+    flex: 0 0 340px;
+  }
+  @media (max-width: 1023.98px) {
+    .historia-cabecera__fila {
+      flex-direction: column;
+      gap: 28px;
+    }
+    .historia-cabecera__perfil {
+      flex: none;
+      width: 100%;
+      max-width: 480px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .historia-cabecera__titulo {
+      font-size: 40px;
+    }
+    .historia-cabecera__intro {
+      font-size: 17px;
+    }
+  }
+</style>

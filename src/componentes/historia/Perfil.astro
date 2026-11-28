@@ -1,0 +1,67 @@
+---
+import Ventana from '../base/Ventana.astro';
+import Boton from '../base/Boton.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { cvPara, sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { perfil } = await sitio();
+const cv = await cvPara(idioma);
+const filas = [
+  [tui('perfil.base', idioma), t(perfil.base, idioma)],
+  [tui('perfil.formacion', idioma), t(perfil.formacion, idioma)],
+  [tui('perfil.foco', idioma), t(perfil.foco, idioma)],
+  [tui('perfil.idiomas', idioma), t(perfil.idiomas, idioma)],
+];
+---
+<Ventana archivo="perfil.txt" variante="oscura" class="perfil">
+  <dl class="perfil__filas mono">
+    {
+      filas.map(([clave, valor]) => (
+        <div class="perfil__fila">
+          <dt>{clave}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="perfil__botones">
+    <Boton href={cv} tipo="primario" descarga class="perfil__boton">{tui('hero.cv', idioma)}</Boton>
+    <Boton href={perfil.linkedin} externo class="perfil__boton">{tui('perfil.linkedin', idioma)}</Boton>
+  </div>
+</Ventana>
+<style>
+  .perfil__filas {
+    margin: 0;
+    padding: 16px 18px;
+    display: grid;
+    row-gap: 12px;
+    font-size: 15px;
+  }
+  .perfil__fila {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+  }
+  .perfil__fila dt {
+    color: var(--etiqueta-texto);
+  }
+  .perfil__fila dd {
+    margin: 0;
+  }
+  .perfil__botones {
+    padding: 0 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .perfil__botones :global(.perfil__boton) {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+</style>

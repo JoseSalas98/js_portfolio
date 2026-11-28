@@ -1,0 +1,184 @@
+---
+import SeccionTitulo from './SeccionTitulo.astro';
+import Figura from './Figura.astro';
+import Evidencia from '../base/Evidencia.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+}
+const { proyecto, idioma } = Astro.props;
+const { etapas } = proyecto.data.tecnico;
+---
+<section class="proceso" aria-labelledby="proceso-titulo">
+  <div class="contenedor proceso__interior">
+    <SeccionTitulo etiqueta={tui('seccion.proceso', idioma)} titulo={tui('titulo.proceso', idioma)} id="proceso-titulo" />
+    <ol class="tetapas" role="list">
+      {
+        etapas.map((e, i) => (
+          <li class="tetapa">
+            <span class="tetapa__nodo mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="tetapa__cuerpo">
+              <h3 class="tetapa__titulo">
+                <span class="tetapa__numero mono">{String(i + 1).padStart(2, '0')}</span>
+                {t(e.titulo, idioma)}
+              </h3>
+              <div class:list={['tetapa__grilla', { 'tetapa__grilla--sola': e.figuras.length === 0 }]} data-figuras={e.figuras.length}>
+                <div class="tetapa__texto">
+                  <p class="tetapa__decision">{t(e.decision, idioma)}</p>
+                  <p class="tetapa__dato">
+                    <span>{t(e.dato_clave, idioma)}</span>
+                    <Evidencia valor={e.evidencia} idioma={idioma} />
+                  </p>
+                  {e.lectura && <p class="tetapa__lectura mono">{t(e.lectura, idioma)}</p>}
+                </div>
+                {e.figuras.length > 0 && (
+                  <div class:list={['tetapa__figuras', { 'tetapa__figuras--dos': e.figuras.length === 2 }]}>
+                    {e.figuras.map((f) => (
+                      <Figura figura={f} idioma={idioma} sizes={e.figuras.length === 2 ? '(max-width: 767px) 100vw, 400px' : '(max-width: 767px) 100vw, 800px'} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+<style>
+  .proceso__interior {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .tetapa {
+    position: relative;
+    display: flex;
+    gap: 26px;
+    padding-bottom: 44px;
+  }
+  .tetapa:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 52px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--tinta);
+  }
+  .tetapa__nodo {
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .tetapa__cuerpo {
+    flex: 1;
+    min-width: 0;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tetapa__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font: 800 24px/1.2 var(--f-titulos);
+  }
+  .tetapa__numero {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--etiqueta-texto);
+  }
+  .tetapa__grilla {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .tetapa__grilla--sola {
+    grid-template-columns: minmax(0, 760px);
+  }
+  .tetapa__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tetapa__decision {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+  }
+  .tetapa__dato {
+    padding: 12px 14px;
+    background: var(--panel);
+    border-left: 4px solid var(--tinta);
+    font: 600 15px/1.4 var(--f-texto);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tetapa__lectura {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+  .tetapa__figuras {
+    display: grid;
+    gap: 14px;
+  }
+  .tetapa__figuras--dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* El nodo de la técnica repite el número; en pantalla se oculta el número del título. */
+  .tetapa__numero {
+    display: none;
+  }
+
+  @media (max-width: 1023.98px) {
+    .tetapa__grilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 767.98px) {
+    .proceso__interior {
+      padding-top: 40px;
+      padding-bottom: 24px;
+    }
+    .tetapa {
+      gap: 14px;
+      padding-bottom: 32px;
+    }
+    .tetapa__nodo {
+      flex-basis: 36px;
+      height: 36px;
+      font-size: 14px;
+    }
+    .tetapa:not(:last-child)::before {
+      left: 17px;
+      top: 40px;
+    }
+    .tetapa__titulo {
+      font-size: 20px;
+    }
+    .tetapa__figuras--dos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tetapa__dato {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

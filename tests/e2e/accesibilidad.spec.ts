@@ -1,0 +1,43 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import { RUTAS } from './utilidades';
+
+test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
+  for (const ruta of RUTAS) {
+    test(ruta, async ({ page }) => {
+      await page.goto(ruta);
+      await page.evaluate(() => document.fonts.ready);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      const resumen = violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
+      expect(resumen).toEqual([]);
+    });
+  }
+
+  test('recorrido con teclado por el inicio', async ({ page }, info) => {
+    test.skip(info.project.name !== 'escritorio');
+    await page.goto('/');
+    const visitados: string[] = [];
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const datos = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body) return null;
+        const estilo = getComputedStyle(el);
+        return {
+          clave: el.matches('[data-sonido-toggle]') ? 'sonido'
+            : el.closest('.barra__idiomas') ? 'idioma'
+            : el.matches('.hero a[download]') ? 'cv'
+            : el.closest('.hero') && el.textContent?.includes('Contacto') ? 'contacto'
+            : el.closest('.tv') ? 'tv'
+            : el.closest('[data-tarjeta]') ? 'tarjeta'
+            : 'otro',
+          foco: estilo.outlineStyle !== 'none' && parseFloat(estilo.outlineWidth) > 0,
+        };
+      });
+      if (!datos) continue;
+      expect(datos.foco, `foco visible en ${datos.clave}`).toBe(true);
+      visitados.push(datos.clave);
+    }
+    for (const c of ['sonido', 'idioma', 'cv', 'contacto', 'tv', 'tarjeta']) expect(visitados).toContain(c);
+  });
+});

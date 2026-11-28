@@ -1,0 +1,112 @@
+# Datos personales y textos generales del sitio.
+# Todo texto admite `texto` (solo español) o `{ es: ..., en: ... }`.
+# CONTENIDO DE EJEMPLO: José lo reemplaza con sus datos reales.
+
+persona:
+  nombre: José Salas
+  rol:
+    es: Científico de datos
+    en: Data scientist
+  especialidad:
+    es: Modelos que explican decisiones · de la aeronáutica a los datos.
+    en: Models that explain decisions · from aeronautics to data.
+
+contacto:
+  correo: hola@example.com
+  llamado:
+    es: ¿Tienes un problema que entender? Hablemos.
+    en: Got a problem worth understanding? Let's talk.
+  ciudad:
+    es: Ciudad de ejemplo, País
+    en: Sample City, Country
+  disponibilidad:
+    es: Disponible para proyectos nuevos
+    en: Open to new projects
+  zona_horaria: America/Bogota
+
+redes:
+  - nombre: LinkedIn
+    url: https://www.linkedin.com/
+  - nombre: GitHub
+    url: https://github.com/JoseSalas98
+
+descargas:
+  cv:
+    es: /descargas/cv-es.pdf
+    en: /descargas/cv-en.pdf
+  otros: []
+
+tv:
+  video:
+    # Video de ejemplo; se reemplaza por el video de la historia de José.
+    url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+    duracion: "1:30"
+    poster: ./img/tv-poster.webp
+  subtitulo:
+    es: Mi historia en noventa segundos, con subtítulos.
+    en: My story in ninety seconds, with subtitles.
+
+inicio:
+  titulo_proyectos:
+    es: Problemas que entendí antes de resolver
+    en: Problems I understood before solving
+
+indice:
+  titulo:
+    es: Proyectos
+    en: Projects
+  intro:
+    es: Problemas reales de negocio, resueltos con datos y contados de la pregunta al resultado.
+    en: Real business problems, solved with data and told from the question to the result.
+
+historia:
+  titulo:
+    es: Mi historia
+    en: My story
+  intro:
+    es: Empecé entre aviones y terminé entre datos. En ambos lados aprendí a preguntar por qué antes de tocar nada.
+    en: I started among airplanes and ended up among data. On both sides I learned to ask why before touching anything.
+  nota_contexto:
+    es: La cuento por capítulos porque cada cambio me dejó una forma de trabajar.
+    en: I tell it in chapters because each change left me with a way of working.
+  titulo_capitulos:
+    es: Cinco cintas, un mismo hilo
+    en: Five tapes, one thread
+  titulo_principios:
+    es: Lo que se quedó conmigo
+    en: What stayed with me
+
+perfil:
+  base:
+    es: Ciudad de ejemplo, País
+    en: Sample City, Country
+  formacion:
+    es: Ingeniería aeronáutica · Maestría en ciencia de datos
+    en: Aeronautical engineering · MSc in data science
+  foco:
+    es: Modelos interpretables y pronóstico
+    en: Interpretable models and forecasting
+  idiomas:
+    es: Español (nativo) · Inglés (avanzado)
+    en: Spanish (native) · English (advanced)
+  linkedin: https://www.linkedin.com/
+
+principios:
+  - titulo:
+      es: Primero el porqué
+      en: Why comes first
+    texto:
+      es: Antes de abrir los datos, escribo en una línea qué decisión van a cambiar. Lo aprendí revisando fallas en hangares.
+      en: Before opening the data, I write in one line which decision it will change. I learned it reviewing failures in hangars.
+  - titulo:
+      es: Lo simple que se entiende
+      en: Simple and understood
+    texto:
+      es: Un modelo que nadie entiende no se usa. Prefiero uno un poco peor que la gente pueda discutir.
+      en: A model nobody understands is not used. I prefer a slightly worse one that people can argue with.
+  - titulo:
+      es: Decir lo que no sé
+      en: Say what I don't know
+    texto:
+      es: Cada resultado va con sus límites. Separar lo verificado de lo inferido evita malas decisiones.
+      en: Every result comes with its limits. Separating what is verified from what is inferred prevents bad decisions.

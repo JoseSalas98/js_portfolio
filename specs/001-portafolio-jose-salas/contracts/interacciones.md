@@ -48,7 +48,7 @@ reproducirse un `<video-ligero data-tv>`, se pausa la música (evento `video-lig
 
 | Elemento | Contrato |
 |---|---|
-| `<div role="tablist" data-videoteca aria-orientation="vertical\|horizontal">` | Lomos; horizontal en < 768 px. |
+| `<div role="tablist" data-videoteca aria-orientation="vertical">` | Lomos; en < 768 px, lista vertical compacta encima del reproductor (sin desplazamiento lateral). |
 | `<button role="tab" data-capitulo="<n>" aria-selected aria-controls>` | Lomo; el inicial sale con `aria-selected="true"` desde el build. |
 | `<section role="tabpanel" data-panel="<n>">` | Un panel por capítulo; los no seleccionados con `hidden` solo si hay JS. |
 | `<button data-capitulo-prev>` / `<button data-capitulo-next>` | Desactivados en el primero y el último. |
