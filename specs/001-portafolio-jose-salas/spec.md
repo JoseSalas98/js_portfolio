@@ -12,6 +12,23 @@
 > Esta especificación describe **qué** debe hacer el sitio y **por qué**; los valores visuales
 > exactos se toman de `kit-portafolio/referencia-html/` y de la constitución del proyecto.
 
+## Clarifications
+
+### Session 2026-11-28
+
+- Q: ¿En qué dirección de GitHub Pages se va a publicar el sitio? → A: Sitio de usuario en
+  `https://<usuario>.github.io/` (repositorio `<usuario>.github.io`), con las rutas en la raíz.
+- Q: ¿En qué orden se muestran los proyectos y cómo se numera `proyecto 0N` en las tarjetas?
+  → A: Del más reciente al más antiguo; numeración fija por fecha, del más antiguo (01) al más
+  reciente. Un proyecto nuevo recibe el siguiente número.
+- Q: ¿El CV que se descarga desde el sitio es uno solo o hay una versión por idioma? → A: Un CV
+  por idioma; si falta el inglés, se entrega el español.
+- Q: ¿Cuántos proyectos debe mostrar el carrusel de "Proyectos recientes" en el inicio? → A: Los 6
+  más recientes como máximo; el contador cuenta solo los mostrados y el resto se ve en el índice.
+- Q: ¿Los proyectos de prueba para verificar con 3 y con 7 proyectos se publican en el sitio real?
+  → A: No; existen aparte y solo se cargan al construir en modo de prueba. El sitio publicado
+  muestra solo el proyecto de ejemplo.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Un reclutador entiende quién es José en 10 segundos (Priority: P1)
@@ -261,9 +278,13 @@ que la página (y el proyecto, si aplica) se conserva.
 
 - **Exactamente 3 proyectos**: cuadrícula fija sin flechas. **Exactamente 4**: aparecen flechas y
   contador "1–3 de 4".
+- **7 o más proyectos**: el inicio muestra solo los 6 más recientes (contador "1–3 de 6"); el
+  índice muestra todos.
 - **Exactamente 5 proyectos**: sin filtros en el índice. **Exactamente 6**: aparecen filtros.
 - **Un solo proyecto**: la navegación anterior/siguiente no muestra enlaces vacíos ni rotos.
   **Primer o último proyecto**: se muestra solo el enlace que existe.
+- **Dos proyectos con la misma fecha**: el orden y la numeración se desempatan por slug en orden
+  alfabético, de modo que el resultado sea siempre el mismo.
 - **Etapa técnica con 0 figuras**: la etapa se muestra completa sin un hueco vacío para figuras.
 - **Proyecto sin herramienta o sin PDF**: no se muestran el botón ni el enlace correspondiente, ni
   ningún texto de "no disponible".
@@ -316,15 +337,20 @@ que la página (y el proyecto, si aplica) se conserva.
 - **FR-010**: "Proyectos recientes" MUST mostrar etiqueta, título, la línea "Cada proyecto tiene
   dos versiones: Resumen general y Resumen técnico", las tarjetas y el enlace "Ver todos →" al
   índice.
-- **FR-011**: Con más de 3 proyectos, "Proyectos recientes" MUST mostrarse como carrusel con
-  flechas, contador "1–3 de N" y la última tarjeta visible cortada; con 3 o menos, MUST mostrarse
-  como cuadrícula fija de 3 columnas sin flechas ni contador.
+- **FR-011**: "Proyectos recientes" MUST mostrar como máximo los 6 proyectos más recientes. Con
+  más de 3 proyectos MUST mostrarse como carrusel con flechas, contador "1–3 de N" (N = proyectos
+  mostrados, máximo 6) y la última tarjeta visible cortada; con 3 o menos, MUST mostrarse como
+  cuadrícula fija de 3 columnas sin flechas ni contador.
 
 **Tarjeta de proyecto**
 
 - **FR-012**: Cada tarjeta MUST mostrar miniatura 16:9 con botón de play y duración,
   `proyecto 0N · categoría`, nombre, problema en una línea, línea de resultado, etiquetas de stack
-  y los botones **Resumen general** y **Resumen técnico**.
+  y los botones **Resumen general** y **Resumen técnico**. El número `0N` MUST ser fijo por
+  proyecto: se asigna por fecha del más antiguo (01) al más reciente y no cambia al agregar
+  proyectos nuevos.
+- **FR-012a**: En el inicio y en el índice (orden por defecto), los proyectos MUST mostrarse del
+  más reciente al más antiguo; la navegación anterior/siguiente MUST seguir ese mismo orden.
 - **FR-013**: El play de la miniatura MUST llevar al resumen general y MUST NOT reproducir video en
   la tarjeta.
 
@@ -407,6 +433,9 @@ que la página (y el proyecto, si aplica) se conserva.
   contenido no cumple el esquema.
 - **FR-039**: El sitio MUST incluir un proyecto de ejemplo y cinco capítulos de ejemplo con textos
   de relleno reemplazables.
+- **FR-039a**: MUST existir un conjunto aparte de proyectos de prueba que permita construir el
+  sitio con 3 y con 7 proyectos mediante un modo de prueba explícito. La construcción normal (y la
+  publicación) MUST NOT incluir esos proyectos.
 - **FR-040**: En producción MUST NOT aparecer anotaciones del mockup ("solo si el proyecto la
   tiene", "si aplica", "ABRE EN EL CAPÍTULO DEL CAMBIO", "[MINIATURA DEL VIDEO]", etc.), textos
   entre corchetes del armazón ni etiquetas de estado de proyecto.
@@ -419,6 +448,8 @@ que la página (y el proyecto, si aplica) se conserva.
   idioma.
 - **FR-043**: Todo texto de contenido MUST admitir versión en inglés; si falta, MUST mostrarse el
   español.
+- **FR-043a**: Todos los enlaces "Descargar CV" / "CV en PDF" MUST entregar el CV del idioma de la
+  página; si no existe el CV en inglés, la versión en inglés MUST entregar el CV en español.
 
 **Celular (< 768 px)**
 
@@ -445,7 +476,8 @@ que la página (y el proyecto, si aplica) se conserva.
 **Publicación**
 
 - **FR-054**: Un push a la rama principal MUST publicar el sitio en GitHub Pages sin pasos
-  manuales.
+  manuales, como sitio de usuario en `https://<usuario>.github.io/`, con todas las rutas colgando
+  de la raíz y sin prefijo de repositorio.
 - **FR-055**: El `README.md` MUST explicar cómo correr el sitio en local y cómo publicar.
 
 ### Key Entities *(include if feature involves data)*
@@ -466,7 +498,8 @@ que la página (y el proyecto, si aplica) se conserva.
 - **Video**: URL externa, duración, transcripción y, para el video de uso, capítulos.
 - **Capítulo**: etapa de la historia de José (número, título, lugar, año, medio, texto,
   aprendizaje, abre por defecto).
-- **Datos del sitio**: información personal y textos comunes (correo, redes, CV, ciudad y zona
+- **Datos del sitio**: información personal y textos comunes (correo, redes, CV en español y CV
+  opcional en inglés, ciudad y zona
   horaria, disponibilidad, especialidad, perfil, principios, video de la historia de la TV).
 - **Texto traducible**: cualquier texto de las entidades anteriores, con versión en español
   obligatoria y en inglés opcional.
@@ -484,7 +517,8 @@ que la página (y el proyecto, si aplica) se conserva.
 - **SC-004**: Agregar un proyecto nuevo requiere crear 1 archivo de contenido más sus imágenes,
   sin modificar ningún otro archivo, y queda publicado tras un único push.
 - **SC-005**: Las reglas condicionales (carrusel, filtros, herramienta, capítulo por defecto) se
-  comportan correctamente con 3 y con 7 proyectos de ejemplo.
+  comportan correctamente al construir en modo de prueba con 3 y con 7 proyectos, y el sitio
+  publicado contiene solo el proyecto de ejemplo.
 - **SC-006**: En el 100 % de las cargas de página no se reproduce ningún sonido sin acción de la
   persona.
 - **SC-007**: En una auditoría estándar de calidad web en escritorio, cada página obtiene
@@ -501,10 +535,6 @@ que la página (y el proyecto, si aplica) se conserva.
   un enlace (CV, LinkedIn) en escritorio o celular.
 - **Contacto**: "Escríbeme" abre el cliente de correo de la persona; no hay formulario ni
   servidor, porque el sitio es estático.
-- **Orden y numeración**: los proyectos se ordenan del más reciente al más antiguo en el inicio y
-  el índice; `proyecto 0N` numera por fecha del más antiguo (01) al más reciente.
-  Anterior/siguiente siguen ese mismo orden.
-- **Proyectos recientes**: el inicio muestra todos los proyectos en el carrusel; no hay un tope.
 - **Hora local**: se muestra la hora de la ciudad de José, según una zona horaria definida en los
   datos del sitio.
 - **Estado del sonido**: "durante la visita" significa mientras la pestaña siga abierta; se
@@ -513,12 +543,13 @@ que la página (y el proyecto, si aplica) se conserva.
   mientras no exista, el control funciona y no suena nada. El audio de la historia de la TV es el
   del propio video de YouTube.
 - **Contenido de ejemplo**: el proyecto de ejemplo marca que tiene herramienta, para que se vean
-  todas las secciones; los proyectos adicionales para las pruebas de 3 y 7 se usan solo para
-  verificar y no se publican.
+  todas las secciones. Al menos uno de los proyectos de prueba no tiene herramienta, para
+  verificar que su botón y su sección se ocultan.
 - **Textos de relleno**: el contenido de ejemplo usa textos de relleno legibles, no los
   corchetes del mockup, de modo que el criterio SC-009 se pueda comprobar.
-- **Dominio**: el sitio se publica en la dirección de GitHub Pages del repositorio; un dominio
-  propio queda fuera del alcance.
+- **Dominio**: el sitio se publica como sitio de usuario de GitHub Pages
+  (`https://<usuario>.github.io/`), lo que exige que el repositorio se llame
+  `<usuario>.github.io`. Un dominio propio queda fuera del alcance.
 - **Fuera de alcance**: blog, testimonios, partículas, cursores personalizados, analítica,
   formularios y cualquier sección o página que no esté en el brief.
 - **Historia de la TV** (aclarado con José, opción A): es un video de YouTube con su propio audio
