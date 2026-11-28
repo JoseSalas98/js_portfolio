@@ -55,10 +55,10 @@ reproducirse un `<video-ligero data-tv>`, se pausa la música (evento `video-lig
 | `<p data-capitulo-contador>` | "03 / 05". |
 | Teclado | ← ↑ / → ↓ mueven entre lomos, Inicio/Fin al primero/último. |
 
-## Hora local (`src/scripts/hora-local.ts`)
+## Hora local (retirada)
 
-`<time data-hora-local data-zona="<IANA>">` se actualiza cada 30 s con
-`Intl.DateTimeFormat(idioma, { timeZone, hour, minute })`. Sin JS muestra la zona horaria.
+Retirada el 2026-11-28 (`hotfix_001/quitar_reloj`): la consola del inicio y el pie de contacto
+ya no muestran ciudad ni hora, así que se eliminó `src/scripts/hora-local.ts`.
 
 ## Menú móvil
 
