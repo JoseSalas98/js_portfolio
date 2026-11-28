@@ -295,28 +295,30 @@ const total = nn(lista.length);
       padding-top: 40px;
       padding-bottom: 40px;
     }
+    /* Teléfono: lista vertical compacta, sin desplazamiento lateral. */
     .lomos {
-      position: relative;
-      flex-direction: row;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: -16px;
-      padding: 2px 16px 12px;
+      gap: 6px;
     }
     .lomo {
-      flex: 0 0 78%;
-      width: auto;
-      scroll-snap-align: start;
+      width: 100%;
+      min-height: 54px;
+      padding: 0 6px;
+      gap: 6px;
     }
     .lomo[aria-selected='true'] {
       margin-left: 0;
-      box-shadow: 0 6px 0 rgba(42, 34, 29, 0.25);
+      box-shadow: 4px 4px 0 rgba(42, 34, 29, 0.25);
+    }
+    .lomo__carrete {
+      width: 6px;
+      height: 32px;
     }
     .lomo__etiqueta {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 2px;
+      min-height: 42px;
+      padding: 3px 10px;
+    }
+    .lomo__titulo {
+      font-size: 15px;
     }
     .videoteca :global(.panel__pantalla) {
       height: auto;

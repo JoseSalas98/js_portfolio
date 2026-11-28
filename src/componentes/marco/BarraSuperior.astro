@@ -1,5 +1,6 @@
 ---
 import Resaltado from '../base/Resaltado.astro';
+import Icono from '../../iconos/Icono.astro';
 import { tui } from '../../i18n/ui';
 import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
 
@@ -19,6 +20,23 @@ const menu = [
 <header class="barra">
   <div class="contenedor barra__fila">
     <div class="barra__izquierda">
+      <button type="button" class="barra__inicio bisel" popovertarget="menu-movil" aria-label={tui('menu.principal', idioma)}>
+        <Icono nombre="avion" tamano={18} />
+        <span>{tui('menu.inicio', idioma)}</span>
+      </button>
+      <nav id="menu-movil" class="barra__popover bisel" popover aria-label={tui('menu.principal', idioma)} data-menu-movil>
+        <ul role="list">
+          {
+            menu.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.clave === seccion ? 'page' : undefined}>
+                  {item.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
         <Resaltado>josesalas</Resaltado>
       </a>
@@ -71,6 +89,14 @@ const menu = [
     </div>
   </div>
 </header>
+<script>
+  // Cerrar el menú móvil al elegir una opción (p. ej. #contacto no cambia de página).
+  document.addEventListener('click', (e) => {
+    const enlace = (e.target as Element | null)?.closest('[data-menu-movil] a');
+    const menu = document.getElementById('menu-movil');
+    if (enlace && menu?.matches(':popover-open')) menu.hidePopover();
+  });
+</script>
 <style>
   .barra {
     border-bottom: 1.5px solid var(--tinta);
@@ -152,5 +178,83 @@ const menu = [
   }
   .barra__separador {
     color: var(--texto-tenue);
+  }
+  .barra__inicio,
+  .barra__popover {
+    display: none;
+  }
+  .barra__popover:popover-open {
+    display: block;
+  }
+
+  @media (max-width: 767.98px) {
+    .barra__fila {
+      flex-wrap: wrap;
+      gap: 0 12px;
+      padding-block: 8px;
+      min-height: 0;
+    }
+    .barra__izquierda {
+      gap: 14px;
+    }
+    .barra__menu {
+      display: none;
+    }
+    .barra__inicio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      background: var(--panel);
+      color: var(--tinta);
+      font: 700 15px/1 var(--f-texto);
+      cursor: pointer;
+    }
+    .barra__inicio :global(svg) {
+      fill: #fffdf7;
+    }
+    .barra__popover {
+      position: fixed;
+      inset: auto;
+      top: 64px;
+      left: 16px;
+      margin: 0;
+      min-width: 220px;
+      padding: 6px;
+      background: var(--panel);
+      color: var(--tinta);
+    }
+    .barra__popover a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 14px;
+      font: 600 16px/1 var(--f-texto);
+      text-decoration: none;
+    }
+    .barra__popover a:hover,
+    .barra__popover a[aria-current] {
+      background: var(--resaltado);
+    }
+    .barra__logo {
+      font-size: 22px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .barra__derecha {
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--linea);
+      margin-top: 8px;
+    }
+    .barra__idiomas a {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
   }
 </style>

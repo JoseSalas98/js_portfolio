@@ -62,4 +62,18 @@ const opciones = [
   .version__opcion:not([aria-current]):hover {
     text-decoration: underline;
   }
+  .version__opcion {
+    white-space: nowrap;
+  }
+  @media (max-width: 767.98px) {
+    .version__pastilla {
+      width: 100%;
+    }
+    .version__opcion {
+      flex: 1;
+      justify-content: center;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+  }
 </style>

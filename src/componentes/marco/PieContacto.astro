@@ -140,4 +140,36 @@ const anio = new Date().getFullYear();
   .pie :focus-visible {
     outline-color: var(--acento-oscuro);
   }
+  @media (max-width: 767.98px) {
+    .pie__grilla {
+      padding-block: 48px 32px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .pie__llamado {
+      font-size: 34px;
+    }
+    .pie__correo {
+      font-size: 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .pie__columna ul {
+      gap: 4px;
+    }
+    .pie__columna a,
+    .pie__barra-fila a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pie__barra-fila {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-block: 12px;
+    }
+  }
 </style>
