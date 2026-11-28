@@ -1,0 +1,22 @@
+# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
+numero: 1
+titulo:
+  es: Primeros vuelos
+  en: First flights
+lugar:
+  es: Escuela de aviación
+  en: Aviation school
+anio: "2012"
+medio:
+  tipo: imagen
+  archivo: ./img/cap01.webp
+  alt:
+    es: Ilustración de relleno del capítulo 1.
+    en: Placeholder illustration for chapter 1.
+texto:
+  es: Aprendí a seguir listas de chequeo y a no saltarme pasos, aunque pareciera obvio.
+  en: I learned to follow checklists and not skip steps, even when they seemed obvious.
+aprendizaje:
+  es: Una lista bien hecha evita errores que el talento no ve.
+  en: A good checklist prevents mistakes talent does not see.
+abre_por_defecto: false

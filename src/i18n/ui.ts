@@ -84,6 +84,8 @@ const ui = {
   'historia.siguiente': { es: 'Capítulo siguiente ▶', en: '' },
   'historia.aprendizaje': { es: 'Aprendizaje clave', en: '' },
   'historia.cap': { es: 'CAP.', en: '' },
+  'historia.videoteca': { es: 'VIDEOTECA', en: '' },
+  'historia.capitulos': { es: 'Capítulos de mi historia', en: '' },
   'historia.principio': { es: 'PRINCIPIO', en: '' },
   'perfil.base': { es: 'BASE', en: '' },
   'perfil.formacion': { es: 'FORMACIÓN', en: '' },

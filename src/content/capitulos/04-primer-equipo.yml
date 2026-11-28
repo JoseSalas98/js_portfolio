@@ -1,0 +1,22 @@
+# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
+numero: 4
+titulo:
+  es: Primer equipo de datos
+  en: First data team
+lugar:
+  es: Empresa de logística
+  en: Logistics company
+anio: "2021"
+medio:
+  tipo: imagen
+  archivo: ./img/cap04.webp
+  alt:
+    es: Ilustración de relleno del capítulo 4.
+    en: Placeholder illustration for chapter 4.
+texto:
+  es: Trabajé con personas que no eran técnicas y aprendí a explicar un modelo en una página.
+  en: I worked with non-technical people and learned to explain a model on one page.
+aprendizaje:
+  es: Si no se entiende, no se usa.
+  en: If it is not understood, it is not used.
+abre_por_defecto: false

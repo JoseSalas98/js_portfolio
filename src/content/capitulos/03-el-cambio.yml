@@ -1,0 +1,24 @@
+# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
+numero: 3
+titulo:
+  es: De la aeronáutica a los datos
+  en: From aeronautics to data
+lugar:
+  es: Universidad
+  en: University
+anio: "2019"
+medio:
+  tipo: video
+  # Video de ejemplo; se reemplaza por el clip real del capítulo.
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  poster: ./img/cap03.webp
+  alt:
+    es: Clip de relleno del capítulo 3.
+    en: Placeholder clip for chapter 3.
+texto:
+  es: Tomé esos registros y los convertí en mi primer modelo. Ahí entendí que preguntar por qué valía más que cualquier fórmula.
+  en: I took those records and turned them into my first model. That is when I understood asking why was worth more than any formula.
+aprendizaje:
+  es: Preguntar por qué antes de modelar cambia el resultado.
+  en: Asking why before modeling changes the result.
+abre_por_defecto: true

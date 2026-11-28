@@ -1,0 +1,22 @@
+# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
+numero: 2
+titulo:
+  es: El hangar
+  en: The hangar
+lugar:
+  es: Taller de mantenimiento
+  en: Maintenance shop
+anio: "2015–2018"
+medio:
+  tipo: imagen
+  archivo: ./img/cap02.webp
+  alt:
+    es: Ilustración de relleno del capítulo 2.
+    en: Placeholder illustration for chapter 2.
+texto:
+  es: Revisaba fallas de motores y llevaba registros a mano. Empecé a notar patrones que nadie miraba.
+  en: I reviewed engine failures and kept records by hand. I began to notice patterns nobody looked at.
+aprendizaje:
+  es: Los registros cuentan una historia si alguien los lee juntos.
+  en: Records tell a story if someone reads them together.
+abre_por_defecto: false
