@@ -5,6 +5,7 @@ import Ventana from '../base/Ventana.astro';
 import Pantalla from '../base/Pantalla.astro';
 import VideoLigero from '../base/VideoLigero.astro';
 import type { Idioma } from '../../i18n/idioma';
+import { tui } from '../../i18n/ui';
 
 interface Props {
   archivo: string;
@@ -27,7 +28,7 @@ const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } =
   <div class="ventana-video__barra mono">
     <span aria-hidden="true">▶ ❚❚</span>
     <span class="ventana-video__progreso hundido" aria-hidden="true"></span>
-    <span><span class="solo-lectores">Duración: </span>{duracion}</span>
+    <span><span class="solo-lectores">{tui('video.duracion', idioma)}: </span>{duracion}</span>
     <slot name="barra" />
   </div>
   <slot />

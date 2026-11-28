@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { RUTAS_ES, objetivosPequenos, sinScrollHorizontal, textosMenoresDe } from './utilidades';
+import { RUTAS, objetivosPequenos, sinScrollHorizontal, textosMenoresDe } from './utilidades';
 
 test.describe('Versión móvil a 375 px (US7)', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'movil'));
 
-  for (const ruta of RUTAS_ES) {
+  for (const ruta of RUTAS) {
     test(`${ruta}: sin scroll horizontal, texto ≥ 14 px y objetivos ≥ 44 px`, async ({ page }) => {
       await page.goto(ruta);
       expect(await sinScrollHorizontal(page)).toBe(true);

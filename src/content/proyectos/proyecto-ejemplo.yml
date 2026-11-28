@@ -32,9 +32,10 @@ intro_tecnica:
 resultado_general:
   es: Menos productos agotados y pedidos más pequeños en semanas tranquilas.
   en: Fewer stock-outs and smaller orders in quiet weeks.
+# Sin `en` a propósito: demuestra el respaldo al español en /en/ (FR-043, prueba T093).
+# Al escribir un proyecto real, agrega la línea `en:` en cada texto.
 nota_alcance:
   es: Proyecto de ejemplo con datos sintéticos; los números ilustran el formato, no un resultado real.
-  en: Sample project with synthetic data; the numbers illustrate the format, not a real result.
 
 ficha:
   rol:

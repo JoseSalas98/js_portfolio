@@ -9,7 +9,7 @@ export const IDIOMAS: Idioma[] = ['es', 'en'];
  * Idiomas con páginas publicadas. Mientras un idioma no esté aquí, el selector lo muestra
  * desactivado para no generar enlaces rotos (T034). T095 agrega 'en'.
  */
-export const IDIOMAS_PUBLICADOS: Idioma[] = ['es'];
+export const IDIOMAS_PUBLICADOS: Idioma[] = ['es', 'en'];
 
 /** Devuelve el texto en el idioma pedido; si falta el inglés, cae al español (FR-043). */
 export function t(texto: Texto | string | undefined, idioma: Idioma): string {

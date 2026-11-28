@@ -277,14 +277,14 @@ mínimos y ausencia de scroll horizontal.
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T093 [P] [US8] Escribir `tests/e2e/idiomas.spec.ts`: desde cada ruta ES, EN lleva a `/en` + ruta y ES vuelve a la original (incluido `/proyectos/proyecto-ejemplo/tecnico/`); `<html lang>` correcto; `hreflang` alternos presentes; textos de interfaz en inglés en `/en/`; un campo de contenido sin `en` (crear uno en el proyecto de ejemplo) se muestra en español; "Descargar CV" en `/en/` apunta a `cv-en.pdf`; el `iframe` de la TV en `/en/` lleva `cc_lang_pref=en&hl=en`; el selector de versión en `/en/` se mantiene en `/en/`
+- [X] T093 [P] [US8] Escribir `tests/e2e/idiomas.spec.ts`: desde cada ruta ES, EN lleva a `/en` + ruta y ES vuelve a la original (incluido `/proyectos/proyecto-ejemplo/tecnico/`); `<html lang>` correcto; `hreflang` alternos presentes; textos de interfaz en inglés en `/en/`; un campo de contenido sin `en` (crear uno en el proyecto de ejemplo) se muestra en español; "Descargar CV" en `/en/` apunta a `cv-en.pdf`; el `iframe` de la TV en `/en/` lleva `cc_lang_pref=en&hl=en`; el selector de versión en `/en/` se mantiene en `/en/`
 
 ### Implementation for User Story 8
 
-- [ ] T094 [US8] Completar las traducciones `en` de todas las claves de `src/i18n/ui.ts` (sin dejar ninguna vacía)
-- [ ] T095 [P] [US8] Crear `src/pages/en/index.astro`, `src/pages/en/proyectos/index.astro`, `src/pages/en/mi-historia.astro`, `src/pages/en/proyectos/[slug]/index.astro` y `src/pages/en/proyectos/[slug]/tecnico.astro` que renderizan las mismas vistas con `idioma="en"` (los de `[slug]` con el mismo `getStaticPaths`), y cambiar `IDIOMAS_PUBLICADOS` a `['es', 'en']` en `src/i18n/idioma.ts` para activar el selector EN
-- [ ] T096 [US8] Revisar que todos los enlaces internos de componentes y vistas usan `url(idioma, …)` / `rutaEnIdioma` (menú, logo, tarjetas, selector de versión, navegación anterior/siguiente, "Ver todos →", migas) y que las fechas se formatean con `Intl.DateTimeFormat(idioma)`
-- [ ] T097 [P] [US8] Dejar un texto sin `en` en `src/content/proyectos/proyecto-ejemplo.yml` (p. ej. `nota_alcance`) como caso de respaldo para T093, documentado con un comentario YAML
+- [X] T094 [US8] Completar las traducciones `en` de todas las claves de `src/i18n/ui.ts` (sin dejar ninguna vacía)
+- [X] T095 [P] [US8] Crear `src/pages/en/index.astro`, `src/pages/en/proyectos/index.astro`, `src/pages/en/mi-historia.astro`, `src/pages/en/proyectos/[slug]/index.astro` y `src/pages/en/proyectos/[slug]/tecnico.astro` que renderizan las mismas vistas con `idioma="en"` (los de `[slug]` con el mismo `getStaticPaths`), y cambiar `IDIOMAS_PUBLICADOS` a `['es', 'en']` en `src/i18n/idioma.ts` para activar el selector EN
+- [X] T096 [US8] Revisar que todos los enlaces internos de componentes y vistas usan `url(idioma, …)` / `rutaEnIdioma` (menú, logo, tarjetas, selector de versión, navegación anterior/siguiente, "Ver todos →", migas) y que las fechas se formatean con `Intl.DateTimeFormat(idioma)`
+- [X] T097 [P] [US8] Dejar un texto sin `en` en `src/content/proyectos/proyecto-ejemplo.yml` (p. ej. `nota_alcance`) como caso de respaldo para T093, documentado con un comentario YAML
 
 **Checkpoint**: sitio bilingüe; T093 en verde.
 

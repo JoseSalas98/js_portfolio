@@ -13,12 +13,13 @@ interface Props {
 }
 const { proyecto, variante, idioma } = Astro.props;
 const p = proyecto.data;
-const mes = new Intl.DateTimeFormat(locale(idioma), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(p.fecha);
+const nombreMes = new Intl.DateTimeFormat(locale(idioma), { month: 'long', timeZone: 'UTC' }).format(p.fecha);
+const mes = `${nombreMes.charAt(0).toUpperCase()}${nombreMes.slice(1)} · ${p.fecha.getUTCFullYear()}`;
 const filas = [
   [tui('ficha.rol', idioma), t(p.ficha.rol, idioma)],
   [tui('ficha.datos', idioma), t(p.ficha.datos, idioma)],
   [tui('ficha.stack', idioma), p.stack.join(' · ')],
-  [tui('ficha.fecha', idioma), mes.charAt(0).toUpperCase() + mes.slice(1).replace(' de ', ' · ')],
+  [tui('ficha.fecha', idioma), mes],
 ];
 ---
 <Ventana archivo="ficha.txt" variante="oscura" class="ficha">
