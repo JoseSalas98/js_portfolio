@@ -1,0 +1,39 @@
+---
+/** Migas de pan: "← inicio / proyectos". */
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+interface Props {
+  idioma: Idioma;
+  migas: { texto: string; href?: string }[];
+}
+const { idioma, migas } = Astro.props;
+---
+<nav class="ruta mono" aria-label={tui('ruta.etiqueta', idioma)}>
+  <ol role="list">
+    {
+      migas.map((m, i) => (
+        <li>
+          {i > 0 && <span aria-hidden="true"> / </span>}
+          {m.href ? <a href={m.href}>{m.texto}</a> : <span aria-current="page">{m.texto}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<style>
+  .ruta ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
+    font-size: 15px;
+    color: var(--texto-tenue);
+  }
+  .ruta li {
+    display: inline-flex;
+    gap: 4px;
+  }
+  .ruta a {
+    color: var(--oxido);
+    text-underline-offset: 3px;
+  }
+</style>

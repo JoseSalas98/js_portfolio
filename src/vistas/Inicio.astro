@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../componentes/inicio/Hero.astro';
+import ProyectosRecientes from '../componentes/inicio/ProyectosRecientes.astro';
+import { t, type Idioma } from '../i18n/idioma';
+import { sitio } from '../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { persona } = await sitio();
+const titulo = `${persona.nombre} · ${t(persona.rol, idioma)}`;
+---
+<Base idioma={idioma} titulo={titulo} descripcion={t(persona.especialidad, idioma)}>
+  <Hero idioma={idioma} />
+  <ProyectosRecientes idioma={idioma} />
+</Base>

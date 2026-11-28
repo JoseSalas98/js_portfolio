@@ -1,0 +1,147 @@
+---
+import Resaltado from '../base/Resaltado.astro';
+import { tui } from '../../i18n/ui';
+import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
+
+interface Props {
+  idioma: Idioma;
+  seccion?: 'historia' | 'proyectos';
+}
+const { idioma, seccion } = Astro.props;
+const ruta = Astro.url.pathname;
+
+const menu = [
+  { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
+  { clave: 'proyectos', texto: tui('menu.proyectos', idioma), href: url(idioma, '/proyectos/') },
+  { clave: 'contacto', texto: tui('menu.contacto', idioma), href: '#contacto' },
+] as const;
+---
+<header class="barra">
+  <div class="contenedor barra__fila">
+    <div class="barra__izquierda">
+      <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
+        <Resaltado>josesalas</Resaltado>
+      </a>
+      <nav class="barra__menu" aria-label={tui('menu.principal', idioma)}>
+        <ul role="list">
+          {
+            menu.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.clave === seccion ? 'page' : undefined}>
+                  {item.clave === seccion ? <Resaltado>{item.texto}</Resaltado> : item.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+    <div class="barra__derecha">
+      <button type="button" class="barra__sonido" data-sonido-toggle aria-pressed="false">
+        <span aria-hidden="true">♪</span>
+        <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
+        <span aria-hidden="true">·</span>
+        <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
+      </button>
+      <nav class="barra__idiomas" aria-label={tui('menu.idioma', idioma)}>
+        {
+          IDIOMAS.map((cod, i) => (
+            <>
+              {i > 0 && <span class="barra__separador" aria-hidden="true">|</span>}
+              {cod === idioma ? (
+                <a href={rutaEnIdioma(ruta, cod)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+              ) : IDIOMAS_PUBLICADOS.includes(cod) ? (
+                <a href={rutaEnIdioma(ruta, cod)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+              ) : (
+                <a role="link" aria-disabled="true" lang={cod} class="barra__inactivo">{cod.toUpperCase()}</a>
+              )}
+            </>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</header>
+<style>
+  .barra {
+    border-bottom: 1.5px solid var(--tinta);
+    background: var(--crema);
+  }
+  .barra__fila {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .barra__izquierda {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+  }
+  .barra__logo {
+    font: 900 24px/1 var(--f-titulos);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    padding: 10px 0;
+  }
+  .barra__menu ul {
+    display: flex;
+    gap: 30px;
+  }
+  .barra__menu a,
+  .barra__idiomas a {
+    font: 600 16px/1 var(--f-texto);
+    text-decoration: none;
+    padding: 14px 0;
+    display: inline-block;
+  }
+  .barra__menu a:hover,
+  .barra__idiomas a[href]:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .barra__derecha {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .barra__sonido {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 15px/1 var(--f-texto);
+    cursor: pointer;
+  }
+  .barra__accion {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .barra__idiomas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .barra__idiomas a {
+    font-size: 15px;
+    min-width: 24px;
+    text-align: center;
+  }
+  .barra__idiomas a[aria-current] {
+    font-weight: 700;
+  }
+  .barra__idiomas a:not([aria-current]) {
+    color: var(--texto-tenue);
+    font-weight: 500;
+  }
+  .barra__inactivo {
+    cursor: not-allowed;
+  }
+  .barra__separador {
+    color: var(--texto-tenue);
+  }
+</style>

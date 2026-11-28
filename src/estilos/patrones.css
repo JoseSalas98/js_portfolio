@@ -1,0 +1,103 @@
+/* Patrones de estilo del brief (valores de kit-portafolio/referencia-html/). */
+
+.bisel {
+  border: 2px solid;
+  border-color: var(--bisel-claro) var(--bisel-oscuro) var(--bisel-oscuro) var(--bisel-claro);
+  box-shadow: 0 0 0 1px var(--tinta);
+}
+
+.hundido {
+  border: 2px solid;
+  border-color: var(--bisel-oscuro) var(--bisel-claro) var(--bisel-claro) var(--bisel-oscuro);
+}
+
+/* Ventana tipo Windows 95 */
+.ventana {
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+}
+
+.ventana__barra {
+  min-height: 34px;
+  padding: 0 6px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(90deg, var(--oxido), var(--oxido-claro));
+  color: var(--texto-claro);
+  font: 700 14px/1 var(--f-titulos);
+}
+
+.ventana--oliva > .ventana__barra {
+  background: linear-gradient(90deg, var(--oliva), #8E9A55);
+}
+
+.ventana--oscura > .ventana__barra {
+  background: linear-gradient(90deg, var(--tinta), #5E5249);
+}
+
+.ventana__botones {
+  display: flex;
+  gap: 3px;
+  flex: none;
+}
+
+.ventana__botones > span {
+  width: 19px;
+  height: 17px;
+  background: var(--panel);
+}
+
+.ventana__cuerpo {
+  flex: 1;
+  background: var(--panel);
+}
+
+/* Pantalla de TV / video */
+.pantalla {
+  position: relative;
+  background: var(--pantalla);
+  color: var(--crema);
+  overflow: hidden;
+}
+
+.pantalla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px);
+}
+
+/* Fondo con líneas de escaneo sutiles sobre crema */
+.escaneo {
+  background-image: repeating-linear-gradient(0deg, rgba(42, 34, 29, 0.045) 0 1px, transparent 1px 3px);
+}
+
+/* Resaltado tipo marcador */
+.resaltado {
+  background: linear-gradient(transparent 38%, var(--resaltado) 38% 88%, transparent 88%);
+  padding: 0 3px;
+  color: inherit;
+}
+
+/* Etiquetas de sección: "01 · EL PROCESO" */
+.etiqueta-seccion {
+  margin: 0 0 8px;
+  font-family: var(--f-consola);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--etiqueta-texto);
+}
+
+/* Etiqueta de stack */
+.etiqueta-stack {
+  padding: 3px 8px;
+  border: 1px solid var(--etiqueta);
+  font-family: var(--f-consola);
+  font-size: 14px;
+  line-height: 1.2;
+}

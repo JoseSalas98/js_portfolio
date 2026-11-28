@@ -1,0 +1,143 @@
+---
+import Boton from '../base/Boton.astro';
+import Icono from '../../iconos/Icono.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { cvPara, sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const datos = await sitio();
+const cv = await cvPara(idioma);
+const anio = new Date().getFullYear();
+---
+<footer id="contacto" class="pie" tabindex="-1">
+  <div class="contenedor pie__grilla">
+    <div class="pie__principal">
+      <p class="pie__etiqueta mono">{tui('pie.contacto', idioma)}</p>
+      <h2 class="pie__llamado">{t(datos.contacto.llamado, idioma)}</h2>
+      <a class="pie__correo mono" href={`mailto:${datos.contacto.correo}`}>{datos.contacto.correo}</a>
+      <Boton href={`mailto:${datos.contacto.correo}`} class="pie__boton">
+        <Icono nombre="avion" tamano={18} />{tui('pie.escribeme', idioma)}
+      </Boton>
+    </div>
+    <div class="pie__columna">
+      <h3 class="pie__etiqueta mono">{tui('pie.redes', idioma)}</h3>
+      <ul role="list">
+        {datos.redes.map((red) => <li><a href={red.url} target="_blank" rel="noopener">{red.nombre} ↗</a></li>)}
+      </ul>
+    </div>
+    <div class="pie__columna">
+      <h3 class="pie__etiqueta mono">{tui('pie.descargas', idioma)}</h3>
+      <ul role="list">
+        <li><a href={cv} download>{tui('pie.cv', idioma)}</a></li>
+        {datos.descargas.otros.map((d) => <li><a href={d.ruta} download>{t(d.nombre, idioma)} ↓</a></li>)}
+      </ul>
+    </div>
+    <div class="pie__columna">
+      <h3 class="pie__etiqueta mono">{tui('pie.donde', idioma)}</h3>
+      <ul role="list" class="pie__donde">
+        <li>{t(datos.contacto.ciudad, idioma)}</li>
+        <li class="mono pie__hora">
+          <span class="solo-lectores">{tui('pie.hora', idioma)}:</span>
+          <time data-hora-local data-zona={datos.contacto.zona_horaria} data-idioma={idioma}>{datos.contacto.zona_horaria}</time>
+        </li>
+        <li>{t(datos.contacto.disponibilidad, idioma)}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie__barra">
+    <div class="contenedor pie__barra-fila mono">
+      <p>© {anio} {datos.persona.nombre} · {tui('pie.lema', idioma)}</p>
+      <a href="#arriba">{tui('pie.arriba', idioma)}</a>
+    </div>
+  </div>
+</footer>
+<script src="../../scripts/hora-local.ts"></script>
+<style>
+  .pie {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+  .pie:focus {
+    outline: none;
+  }
+  .pie__grilla {
+    padding-block: 72px 40px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .pie__principal {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+  }
+  .pie__etiqueta {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--estela);
+  }
+  .pie__principal .pie__etiqueta {
+    font-size: 16px;
+    margin: 0;
+  }
+  .pie__llamado {
+    font-size: 44px;
+    line-height: 1.08;
+    max-width: 14ch;
+  }
+  .pie__correo {
+    font-size: 22px;
+    color: var(--acento-oscuro);
+    text-decoration: none;
+  }
+  .pie__correo:hover {
+    text-decoration: underline;
+  }
+  .pie__columna ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pie__columna a {
+    font: 600 17px/1.3 var(--f-texto);
+    text-decoration: none;
+  }
+  .pie__columna a:hover {
+    text-decoration: underline;
+  }
+  .pie__donde li {
+    font: 500 17px/1.3 var(--f-texto);
+  }
+  .pie__donde .pie__hora {
+    font-family: var(--f-consola);
+    font-size: 16px;
+    color: var(--estela);
+  }
+  .pie__barra {
+    border-top: 1px solid var(--texto-suave);
+  }
+  .pie__barra-fila {
+    padding-block: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    color: var(--estela);
+  }
+  .pie__barra-fila a {
+    text-decoration: none;
+  }
+  .pie__barra-fila a:hover {
+    text-decoration: underline;
+  }
+  .pie :focus-visible {
+    outline-color: var(--acento-oscuro);
+  }
+</style>

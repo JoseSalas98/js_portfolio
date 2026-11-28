@@ -1,2 +1,19 @@
+# Dependencias y construcción
+node_modules/
+dist/
+.astro/
+
+# Pruebas
+tests/capturas/
+test-results/
+playwright-report/
+.lighthouseci/
+
+# Varios
+*.log
+.env*
+.DS_Store
+Thumbs.db
+
 # Metadatos de Windows (WSL)
 *:Zone.Identifier

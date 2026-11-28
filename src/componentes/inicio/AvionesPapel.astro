@@ -1,0 +1,107 @@
+---
+/** Aviones de papel y estelas punteadas del fondo del hero (decorativo). */
+const avion = '<path d="M2 11 22 3 15 21 11 13z"/><path d="M11 13 22 3"/>';
+---
+<div class="aviones" aria-hidden="true">
+  <div class="aviones__lienzo">
+    <svg class="aviones__estelas" width="1440" height="740" fill="none" stroke="#C9B89C" stroke-width="1.5" stroke-dasharray="4 10">
+      <path d="M-20 650 C 260 610, 420 700, 700 620 S 900 560, 980 520"></path>
+      <path d="M1460 80 C 1320 130, 1260 100, 1200 140"></path>
+      <path d="M620 70 C 700 110, 760 90, 820 130"></path>
+    </svg>
+    <svg class="avion avion--grande" width="64" height="64" viewBox="0 0 24 24" set:html={avion} />
+    <svg class="avion avion--medio" width="40" height="40" viewBox="0 0 24 24" set:html={avion} />
+    <svg class="avion avion--chico" width="30" height="30" viewBox="0 0 24 24" set:html={avion} />
+    <svg class="avion avion--viajero" width="34" height="34" viewBox="0 0 24 24" set:html={avion} />
+  </div>
+</div>
+<style>
+  .aviones {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aviones__lienzo {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1440px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+  .aviones__estelas {
+    position: absolute;
+    inset: 0;
+  }
+  .avion {
+    position: absolute;
+    fill: #FFFDF7;
+    stroke: var(--tinta);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+  /* Posiciones de referencia-html/1-landing.html */
+  .avion--grande {
+    left: 1302px;
+    top: 470px;
+    transform: rotate(8deg);
+  }
+  .avion--medio {
+    left: 718px;
+    top: 120px;
+    transform: rotate(-20deg);
+  }
+  .avion--chico {
+    left: 1198px;
+    top: 50px;
+    transform: rotate(10deg);
+  }
+  .avion--viajero {
+    left: 0;
+    top: 0;
+    offset-path: path('M-60 660 C 260 610, 420 700, 700 620 S 900 560, 1500 420');
+    offset-rotate: auto 20deg;
+    offset-distance: 30%;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .avion--viajero {
+      opacity: 1;
+      animation: cruzar 26s linear infinite;
+    }
+    .avion--grande,
+    .avion--medio,
+    .avion--chico {
+      animation: flotar 7s ease-in-out infinite alternate;
+    }
+    .avion--medio {
+      animation-delay: -2s;
+    }
+    .avion--chico {
+      animation-delay: -4s;
+    }
+  }
+  @keyframes cruzar {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  @keyframes flotar {
+    to {
+      translate: 0 -10px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .avion--grande,
+    .avion--medio,
+    .avion--viajero {
+      display: none;
+    }
+  }
+</style>

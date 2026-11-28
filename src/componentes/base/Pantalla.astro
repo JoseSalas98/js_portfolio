@@ -1,0 +1,34 @@
+---
+/** Pantalla oscura con líneas de escaneo e indicadores VHS. */
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+interface Props {
+  idioma: Idioma;
+  indicadores?: boolean;
+  class?: string;
+}
+const { idioma, indicadores = true, class: clase } = Astro.props;
+---
+<div class:list={['pantalla', clase]}>
+  <slot />
+  {
+    indicadores && (
+      <div class="vhs mono" aria-hidden="true">
+        <span>{tui('tv.pausa', idioma)}</span>
+        <span>SP 00:00:00</span>
+      </div>
+    )
+  }
+</div>
+<style>
+  .vhs {
+    position: absolute;
+    inset: 14px 18px auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    color: var(--crema);
+    pointer-events: none;
+    z-index: 2;
+  }
+</style>

@@ -1,0 +1,35 @@
+/* Tokens del sistema visual (brief, sección 3). No modificar sin aprobación. */
+:root {
+  /* Colores */
+  --crema: #F1E8D8;        /* fondo general */
+  --crema-claro: #FBF7F0;
+  --panel: #E6DCC8;        /* cara de ventanas y botones */
+  --tinta: #2A221D;        /* texto principal y fondo oscuro */
+  --texto-suave: #4A3F37;
+  --texto-tenue: #5E5249;
+  --etiqueta: #8A7E6C;     /* etiquetas en monoespaciada (bordes y decoración) */
+  --linea: #CFC3AE;
+  --oxido: #8E4424;        /* acento principal, botón primario */
+  --oxido-claro: #C9864F;  /* final del degradado de las barras de título */
+  --resaltado: #E8C9A0;    /* "marcador" de la navegación activa */
+  --oliva: #5F6B34;        /* resultados */
+  --pantalla: #1F1A17;     /* pantallas de TV y video */
+
+  /* Tipografías (Google Fonts) */
+  --f-titulos: "Roboto", sans-serif;
+  --f-texto: "Inter", sans-serif;
+  --f-consola: "Anonymous Pro", monospace;
+
+  /* Espaciado y ancho */
+  --contenedor: 1280px;    /* con 32px de padding lateral */
+
+  /* Derivados tomados de referencia-html/ */
+  --bisel-claro: #FFFDF7;
+  --bisel-oscuro: #8A7E6C;
+  --texto-claro: #FFF8EF;      /* texto sobre óxido y tinta */
+  --estela: #C9B89C;           /* estelas punteadas y etiquetas sobre fondo oscuro */
+  --acento-oscuro: #E0A97F;    /* "why" y correo sobre fondo oscuro */
+  /* --etiqueta (#8A7E6C) no alcanza contraste AA como texto pequeño (3.27:1 sobre crema,
+     2.92:1 sobre panel). Para texto de etiquetas se usa este tono, 4.5:1 sobre panel. */
+  --etiqueta-texto: #6B604F;
+}

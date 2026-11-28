@@ -1,0 +1,9 @@
+---
+/** Etiqueta de sección en consola: "01 · EL PROCESO". */
+interface Props {
+  texto: string;
+  id?: string;
+}
+const { texto, id } = Astro.props;
+---
+<p class="etiqueta-seccion" id={id}>{texto}</p>

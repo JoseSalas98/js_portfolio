@@ -1,0 +1,33 @@
+{
+  "name": "josesalas-portafolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "npm run build && playwright test --grep-invert @prueba",
+    "build:prueba3": "PROYECTOS_PRUEBA=3 astro build",
+    "build:prueba7": "PROYECTOS_PRUEBA=7 astro build",
+    "test:prueba3": "npm run build:prueba3 && playwright test --grep @prueba3",
+    "test:prueba7": "npm run build:prueba7 && playwright test --grep @prueba7",
+    "test:contenido": "node --test tests/contenido/",
+    "lighthouse": "npm run build && lhci autorun",
+    "capturas": "npm run build && playwright test tests/e2e/capturas.spec.ts --project=escritorio"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "typescript": "^6.0.3"
+  }
+}
