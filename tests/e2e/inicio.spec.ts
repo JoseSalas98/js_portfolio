@@ -43,7 +43,8 @@ test.describe('Inicio (US1)', () => {
   test('proyectos recientes y Ver todos', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.recientes')).toContainText('PROYECTOS RECIENTES');
-    await expect(page.locator('.recientes')).toContainText('Cada proyecto tiene dos versiones:');
+    await expect(page.locator('#recientes-titulo')).toHaveText('Proyectos que pueden cambiar una decisión');
+    await expect(page.locator('.recientes')).not.toContainText('Cada proyecto tiene dos versiones');
     await expect(page.locator('[data-tarjeta]').first()).toContainText('Resultado:');
     await page.getByRole('link', { name: 'Ver todos →' }).click();
     await expect(page).toHaveURL(/\/proyectos\/$/);
