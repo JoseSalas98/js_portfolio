@@ -4,8 +4,8 @@ import { test } from '@playwright/test';
 const PAGINAS = [
   ['/', '1-landing'],
   ['/proyectos/', '2-proyectos-indice'],
-  ['/proyectos/proyecto-ejemplo/', '3-proyecto-resumen-general'],
-  ['/proyectos/proyecto-ejemplo/tecnico/', '4-proyecto-resumen-tecnico'],
+  ['/proyectos/demand-driven-replenishment/', '3-proyecto-resumen-general'],
+  ['/proyectos/demand-driven-replenishment/tecnico/', '4-proyecto-resumen-tecnico'],
   ['/mi-historia/', '5-mi-historia'],
 ] as const;
 
