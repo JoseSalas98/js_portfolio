@@ -47,6 +47,33 @@ test.describe('Versión móvil a 375 px (US7)', () => {
     await expect(page.locator('[data-panel]:not([hidden])')).toContainText('capitulo_01.vhs');
   });
 
+  test('los botones de las tarjetas no parten palabras', async ({ page }) => {
+    for (const ruta of ['/', '/en/']) {
+      await page.goto(ruta);
+      const partidas = await page.locator('.tarjeta__boton').evaluateAll((botones) =>
+        botones.flatMap((b) => {
+          // Cada palabra debe caber completa en una línea: su caja no puede ocupar dos renglones.
+          const rango = document.createRange();
+          const texto = b.textContent ?? '';
+          const nodo = [...b.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+          if (!nodo) return [];
+          let i = 0;
+          const malas: string[] = [];
+          for (const palabra of (nodo.textContent ?? '').split(/(\s+)/)) {
+            if (palabra.trim()) {
+              rango.setStart(nodo, i);
+              rango.setEnd(nodo, i + palabra.length);
+              if (rango.getClientRects().length > 1) malas.push(`${palabra} (${texto.trim()})`);
+            }
+            i += palabra.length;
+          }
+          return malas;
+        }),
+      );
+      expect(partidas, ruta).toEqual([]);
+    }
+  });
+
   test('el botón Menú abre el menú con las tres secciones y el sonido', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.barra__menu')).toBeHidden();
