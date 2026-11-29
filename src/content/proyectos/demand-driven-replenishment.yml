@@ -97,8 +97,8 @@ general:
         es: Elegir con una prueba justa
         en: Choose with a fair test
       texto:
-        es: Se compararon tres formas de pronosticar y la ganadora se eligió con meses que ningún modelo había visto. Un año completo quedó guardado hasta el final para medir el resultado sin hacer trampa.
-        en: Three ways of forecasting were compared, and the winner was chosen with months no model had seen. A full year was kept aside until the end to measure the result without cheating.
+        es: Se compararon tres formas de pronosticar y la ganadora se eligió repitiendo la operación real, periodo a periodo. Un año completo quedó guardado hasta el final para medir el resultado sin hacer trampa.
+        en: Three ways of forecasting were compared, and the winner was chosen by replaying real operation, period by period. A full year was kept aside until the end to measure the result without cheating.
     - icono: entrega
       titulo:
         es: Llevarlo a dinero
@@ -221,8 +221,8 @@ tecnico:
         es: lámina 23
         en: slide 23
       lectura:
-        es: "WRMSSE: el error cuadrático de cada artículo dividido entre el que tendría repetir el año anterior en su historia, promediado según la venta en dinero del último año; menos de 1 significa que le gana a esa referencia. La diferencia de 0,033 tiene un intervalo de confianza del 95 % de 0,009 a 0,056, que no incluye el cero. El seasonal naive marca 0,827 en los periodos 8–13 y 0,894 en los 13 de validación. XGBoost, LightGBM y CatBoost quedaron casi empatados (0,506 a 0,511) y siguió CatBoost. El año de prueba no se tocó hasta el final."
-        en: "WRMSSE: each item’s squared error divided by the error that repeating last year would have had over its history, averaged by last year’s sales in dollars; below 1 means it beats that reference. The 0.033 difference has a 95% confidence interval of 0.009 to 0.056, which does not include zero. The seasonal naive scores 0.827 on periods 8–13 and 0.894 over the 13 validation periods. XGBoost, LightGBM and CatBoost came out nearly tied (0.506 to 0.511) and CatBoost went ahead. The test year was not touched until the end."
+        es: "WRMSSE: el error cuadrático de cada artículo dividido entre el que tendría repetir el año anterior en su historia, promediado según la venta en dinero del último año; menos de 1 significa que le gana a esa referencia. La diferencia de 0,033 tiene un intervalo de confianza del 95 % de 0,009 a 0,056, que no incluye el cero. El seasonal naive marca 0,827 en los periodos 8–13 y 0,894 en los 13 de validación. XGBoost, LightGBM y CatBoost quedaron casi empatados (0,506 a 0,511) y siguió CatBoost. Sus hiperparámetros se ajustaron con los 13 periodos de validación, incluidos los 8–13, lo que favorece algo a CatBoost en esta comparación. El año de prueba no se tocó hasta el final."
+        en: "WRMSSE: each item’s squared error divided by the error that repeating last year would have had over its history, averaged by last year’s sales in dollars; below 1 means it beats that reference. The 0.033 difference has a 95% confidence interval of 0.009 to 0.056, which does not include zero. The seasonal naive scores 0.827 on periods 8–13 and 0.894 over the 13 validation periods. XGBoost, LightGBM and CatBoost came out nearly tied (0.506 to 0.511) and CatBoost went ahead. Its hyperparameters were tuned on all 13 validation periods, including 8–13, which somewhat favors CatBoost in this comparison. The test year was not touched until the end."
       figuras:
         - archivo: ./demand-driven-replenishment/fig-06-validacion.webp
           nombre_ventana: fig-06-validacion.webp
@@ -241,8 +241,8 @@ tecnico:
         es: Del error al dinero
         en: From error to money
       decision:
-        es: "Un error menor solo importa si cambia cuánto se pide. Se simuló pedir el pronóstico más un colchón proporcional al error de cada artículo, y los métodos se compararon con el mismo servicio: atender el 95 % de la demanda en dinero. A ese nivel, el sobrante del año de prueba bajó de 4,23 M a 0,95 M US$ (a precio de venta, estimado)."
-        en: "A smaller error only matters if it changes how much is ordered. Ordering the forecast plus a buffer proportional to each item's error was simulated, and the methods were compared at the same service level: meeting 95% of demand in money. At that level, the test year's surplus dropped from US$4.23M to US$0.95M (at retail price, estimated)."
+        es: "Un error menor solo importa si cambia cuánto se pide. Se simuló pedir el pronóstico más un colchón proporcional al error de cada artículo, y los métodos se compararon con el mismo servicio: atender el 95 % de la demanda en dinero. A ese nivel el CatBoost casi no necesita colchón, y el sobrante del año de prueba bajó de 4,23 M a 0,95 M US$ (a precio de venta, estimado)."
+        en: "A smaller error only matters if it changes how much is ordered. Ordering the forecast plus a buffer proportional to each item's error was simulated, and the methods were compared at the same service level: meeting 95% of demand in money. At that level CatBoost barely needs a buffer, and the test year's surplus dropped from US$4.23M to US$0.95M (at retail price, estimated)."
       dato_clave:
         es: "Exceso al 95 % de servicio: 4,23 M → 0,95 M US$ (a precio de venta)"
         en: "Surplus at 95% service: US$4.23M → US$0.95M (at retail price)"
@@ -250,8 +250,8 @@ tecnico:
         es: láminas 27 y 28
         en: slides 27 and 28
       lectura:
-        es: "Cada curva es una forma de pronosticar y cada punto, un tamaño de colchón (de 0 a 3 veces el error del artículo en validación). Más abajo y a la izquierda es mejor: menos venta perdida y menos sobrante; la estrella es el pronóstico perfecto. Los círculos marcan el 95 % de servicio, donde los tres pierden lo mismo (1,09 M US$) y solo cambia el sobrante. Encadenado: los 13 periodos pronosticados de una vez al inicio del año, cada uno a partir del anterior."
-        en: "Each curve is one way of forecasting and each point, one buffer size (from 0 to 3 times the item’s validation error). Lower and further left is better: fewer lost sales and less surplus; the star is the perfect forecast. The circles mark 95% service, where all three lose the same (US$1.09M) and only the surplus changes. Chained: the 13 periods forecast all at once at the start of the year, each from the previous one."
+        es: "Cada curva es una forma de pronosticar y cada punto, un tamaño de colchón (z, de −1 a 3 veces el error del artículo en validación). Más abajo y a la izquierda es mejor: menos venta perdida y menos sobrante; la estrella es el pronóstico perfecto. Los círculos marcan el 95 % de servicio, donde los tres pierden lo mismo (1,09 M US$) y solo cambia el sobrante. Ese 95 % es demanda atendida en dinero, no el nivel de servicio por ciclo: por eso el CatBoost lo alcanza con z ≈ 0 y el seasonal naive necesita z = 0,71. Encadenado: los 13 periodos pronosticados de una vez al inicio del año, cada uno a partir del anterior."
+        en: "Each curve is one way of forecasting and each point, one buffer size (z, from −1 to 3 times the item’s validation error). Lower and further left is better: fewer lost sales and less surplus; the star is the perfect forecast. The circles mark 95% service, where all three lose the same (US$1.09M) and only the surplus changes. That 95% is demand met in money, not the cycle service level: that is why CatBoost reaches it with z ≈ 0 while the seasonal naive needs z = 0.71. Chained: the 13 periods forecast all at once at the start of the year, each from the previous one."
       figuras:
         - archivo: ./demand-driven-replenishment/fig-08-impacto.webp
           nombre_ventana: fig-08-impacto.webp
@@ -310,12 +310,14 @@ tecnico:
         en: "WAPE: the sum of absolute errors divided by units sold; the error as a percentage of what was sold. Per item, the median is 8.7% and 9 out of 10 items stay below 15%."
       - es: "Contra qué se mide: la demanda reconstruida, en unidades, porque en los periodos con quiebre la venta registrada está recortada por falta de stock."
         en: "Measured against: reconstructed demand, in units, because in stock-out periods recorded sales are cut short by missing stock."
-      - es: "Referencia: el seasonal naive, porque representa reponer sin modelo: pedir lo mismo que el año anterior."
-        en: "Reference: the seasonal naive, because it stands for restocking without a model: ordering the same as last year."
+      - es: "Referencia: el seasonal naive, porque representa reponer sin modelo: pedir lo mismo que el año anterior. No se comparó contra repetir el periodo anterior (naive r = 1)."
+        en: "Reference: the seasonal naive, because it stands for restocking without a model: ordering the same as last year. It was not compared against repeating the previous period (naive r = 1)."
       - es: "Renovado cada mes: el modelo se reentrena y cada periodo de 4 semanas se pronostica con lo vendido hasta el anterior."
         en: "Refreshed monthly: the model is retrained and each 4-week period is forecast with sales up to the previous one."
-      - es: "Dinero: exceso en US$ a precio de venta, estimado, sobre una demanda anual de 21,86 M US$. El WRMSSE sigue el criterio de la competencia M5: el error de cada artículo se escala por la variación típica de su serie y se pondera por su venta en dinero; aquí cada serie es el total de un artículo por periodo de 4 semanas."
-        en: "Money: surplus in US$ at retail price, estimated, on annual demand of US$21.86M. The WRMSSE follows the M5 competition’s criterion: each item’s error is scaled by its series’ typical variation and weighted by its sales in dollars; here each series is one item’s total per 4-week period."
+      - es: "Dinero: exceso en US$ a precio de venta, estimado, sobre una demanda anual de 21,86 M US$."
+        en: "Money: surplus in US$ at retail price, estimated, on annual demand of US$21.86M."
+      - es: "WRMSSE: sigue el criterio de la competencia M5, con una variante: la escala de cada artículo es el error de repetir el año anterior (seasonal naive) y hay un solo nivel, el total de cada artículo por periodo de 4 semanas."
+        en: "WRMSSE: follows the M5 competition’s criterion, with one variant: each item’s scale is the error of repeating last year (seasonal naive), and there is a single level, each item’s total per 4-week period."
     decision:
       es: Reponer los Vitales con el CatBoost global renovado cada mes; el encadenado a 13 periodos sirve para planear, no para reponer.
       en: Restock the Vital items with the global CatBoost refreshed every month; the 13-period chained forecast is for planning, not for restocking.
@@ -323,8 +325,8 @@ tecnico:
       es: "Renovado cada mes, reduce el error a la mitad frente a repetir el año anterior y, al 95 % de servicio, deja 3,28 M US$ menos de inventario sobrante (a precio de venta, estimado; 15 % de la demanda del año). Mejora en 490 de los 517 Vitales, y los 27 que empeoran lo hacen por montos pequeños. Frente al encadenado ahorra otros 2,27 M US$ (a precio de venta, estimado); el encadenado queda peor que el naive en 143 artículos."
       en: "Refreshed monthly, it halves the error against repeating last year and, at 95% service, leaves US$3.28M less surplus stock (at retail price, estimated; 15% of the year's demand). It improves 490 of the 517 Vital items, and the 27 that get worse do so by small amounts. Against the chained forecast it saves another US$2.27M (at retail price, estimated); the chained forecast does worse than the naive on 143 items."
   limites:
-    - es: "Las cifras en dinero son una estimación histórica a precio de venta, no ganancia: los datos no traen costo ni margen. En los periodos con quiebre se usa la demanda reconstruida, y la venta registrada es 9,3 % menor (15,6 % en los Vitales ocasionales)."
-      en: "The money figures are a historical estimate at retail price, not profit: the data has no cost or margin. Stock-out periods use reconstructed demand, and recorded sales are 9.3% lower (15.6% for occasional Vital items)."
+    - es: "Las cifras en dinero son una estimación histórica a precio de venta, no ganancia: los datos no traen costo ni margen. En los periodos con quiebre se usa la demanda reconstruida; la venta registrada queda 9,3 % por debajo de ella (15,6 % en los Vitales ocasionales), una cifra distinta del WAPE."
+      en: "The money figures are a historical estimate at retail price, not profit: the data has no cost or margin. Stock-out periods use reconstructed demand; recorded sales fall 9.3% short of it (15.6% for occasional Vital items), a figure unrelated to the WAPE."
     - es: Solo se pronosticaron los 517 Vitales (52 % de la venta); los Útiles y los Complementarios quedan fuera. Además, se pronostica el total de cada artículo en las 10 tiendas, como si compartieran inventario.
       en: Only the 517 Vital items (52% of sales) were forecast; Useful and Complementary items are left out. Also, each item’s total across the 10 stores is forecast, as if they shared inventory.
     - es: Cada periodo se evalúa por separado, sin tiempos de entrega, stock inicial ni sobrantes que pasen al siguiente. Antes de operar haría falta un piloto con inventario real.
