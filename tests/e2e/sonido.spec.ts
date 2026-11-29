@@ -12,7 +12,9 @@ test.describe('Sonido (US6)', () => {
     const boton = page.locator('.barra__derecha > [data-sonido-toggle]');
     await expect(boton).toHaveAttribute('aria-pressed', 'false');
     await expect(boton).toContainText('Sonido: no');
-    await expect(boton).toContainText('activar');
+    // A la vista solo la acción; el estado queda para lectores de pantalla.
+    await expect(boton).toHaveText(/Activar sonido/);
+    await expect(boton.locator('[data-sonido-estado]')).toHaveClass(/solo-lectores/);
   });
 
   test('activar conserva el estado al navegar y se reinicia en una visita nueva', async ({ page, browser }) => {
@@ -21,6 +23,7 @@ test.describe('Sonido (US6)', () => {
     await boton.click();
     await expect(boton).toHaveAttribute('aria-pressed', 'true');
     await expect(boton).toContainText('Sonido: sí');
+    await expect(boton).toContainText('Apagar sonido');
     // Navegación interna con ClientRouter (el índice llega en US4; aquí, una tarjeta).
     await page.locator('[data-tarjeta]').first().getByRole('link', { name: 'Resumen general', exact: true }).click();
     await expect(page).toHaveURL(/\/proyectos\/[^/]+\/$/);

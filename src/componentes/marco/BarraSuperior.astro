@@ -48,8 +48,8 @@ const menu = [
             data-accion-apagar={tui('sonido.apagar', idioma)}
           >
             <span aria-hidden="true">♪</span>
-            <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
-            <span aria-hidden="true">·</span>
+            {/* El estado queda para lectores de pantalla (con aria-pressed); a la vista solo la acción. */}
+            <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
             <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
           </button>
         </div>
@@ -83,8 +83,8 @@ const menu = [
         data-accion-apagar={tui('sonido.apagar', idioma)}
       >
         <span aria-hidden="true">♪</span>
-        <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
-        <span aria-hidden="true">·</span>
+        {/* El estado queda para lectores de pantalla (con aria-pressed); a la vista solo la acción. */}
+        <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
         <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
       </button>
       <nav class="barra__idiomas" aria-label={tui('menu.idioma', idioma)}>
