@@ -84,11 +84,15 @@ const anio = new Date().getFullYear();
   }
   .pie__correo {
     font-size: 22px;
-    color: var(--acento-oscuro);
-    text-decoration: none;
+    /* Crema para máximo contraste; el acento queda en el subrayado. */
+    color: var(--crema);
+    text-decoration: underline;
+    text-decoration-color: var(--acento-oscuro);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
   .pie__correo:hover {
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
   .pie__columna ul {
     display: flex;
