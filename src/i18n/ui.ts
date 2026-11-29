@@ -43,12 +43,17 @@ const ui = {
   'version.tecnico': { es: 'Resumen técnico', en: 'Technical summary' },
   'version.etiqueta': { es: 'Versión del resumen', en: 'Summary version' },
 
-  'seccion.problema': { es: '01 · EL PROBLEMA', en: '01 · THE PROBLEM' },
-  'seccion.camino': { es: '02 · EL CAMINO', en: '02 · THE PATH' },
-  'seccion.usalo': { es: '03 · ÚSALO', en: '03 · USE IT' },
-  'seccion.proceso': { es: '01 · EL PROCESO', en: '01 · THE PROCESS' },
-  'seccion.resultados': { es: '02 · RESULTADOS', en: '02 · RESULTS' },
-  'seccion.limites': { es: '03 · LÍMITES', en: '03 · LIMITS' },
+  // Las secciones de proyecto se numeran al armar la página (una sección sin contenido no aparece).
+  'seccion.problema': { es: 'EL PROBLEMA', en: 'THE PROBLEM' },
+  'seccion.camino': { es: 'EL CAMINO', en: 'THE PATH' },
+  'seccion.usalo': { es: 'ÚSALO', en: 'USE IT' },
+  'seccion.proceso': { es: 'EL PROCESO', en: 'THE PROCESS' },
+  'seccion.resultados': { es: 'RESULTADOS', en: 'RESULTS' },
+  'seccion.limites': { es: 'LÍMITES', en: 'LIMITS' },
+  'cabecera.individual': { es: 'Proyecto individual', en: 'Solo project' },
+  'ficha.con-ia': { es: 'CON IA', en: 'WITH AI' },
+  'fuente': { es: 'fuente', en: 'source' },
+  'resultados.ventana': { es: 'medido en', en: 'measured on' },
   'seccion.capitulos': { es: '01 · CAPÍTULOS', en: '01 · CHAPTERS' },
   'seccion.llevo': { es: '02 · LO QUE ME LLEVO', en: '02 · WHAT I TAKE WITH ME' },
 

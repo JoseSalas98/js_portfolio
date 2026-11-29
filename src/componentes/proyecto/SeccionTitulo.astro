@@ -4,11 +4,13 @@ interface Props {
   etiqueta: string;
   titulo: string;
   id: string;
+  /** Posición de la sección en la página (1, 2, 3…); se muestra como "01 · ETIQUETA". */
+  numero?: number;
 }
-const { etiqueta, titulo, id } = Astro.props;
+const { etiqueta, titulo, id, numero } = Astro.props;
 ---
 <div class="seccion-titulo">
-  <p class="etiqueta-seccion">{etiqueta}</p>
+  <p class="etiqueta-seccion">{numero ? `${String(numero).padStart(2, '0')} · ${etiqueta}` : etiqueta}</p>
   <h2 id={id}>{titulo}</h2>
 </div>
 <style>

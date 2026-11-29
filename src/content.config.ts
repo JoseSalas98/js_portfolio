@@ -39,6 +39,8 @@ const proyectos = defineCollection({
         fecha: z.coerce.date(),
         categoria: texto,
         nombre: texto,
+        /** Trabajo de una sola persona: la cabecera dice "Proyecto individual". */
+        individual: z.boolean().default(false),
         tiene_herramienta: z.boolean(),
 
         problema: texto,
@@ -54,15 +56,24 @@ const proyectos = defineCollection({
         ficha: z.object({
           rol: texto,
           datos: texto,
+          /** Stack completo de la ficha; si falta, se usa `stack` (el de la tarjeta). */
+          stack: texto.optional(),
+          /** Herramientas de IA sin versiones, p. ej. "Claude Code · Spec Kit (la IA guía, yo decido)". */
+          con_ia: texto.optional(),
           resultado_tecnico: texto,
         }),
-        enlaces: z.object({
-          github: z.url(),
-          herramienta: z.url().optional(),
-          pdf: z.string().min(1).optional(),
-        }),
+        /** Todos opcionales: un enlace que aún no existe no se muestra. */
+        enlaces: z
+          .object({
+            github: z.url().optional(),
+            herramienta: z.url().optional(),
+            pdf: z.string().min(1).optional(),
+            flujo_ia: z.url().optional(),
+          })
+          .default({}),
 
-        video_problema: video(image).extend({ transcripcion: z.string().min(1) }),
+        /** Opcional: sin video, la sección "El problema" no aparece. */
+        video_problema: video(image).optional(),
         general: z.object({
           texto_camino: texto,
           etapas: z
@@ -81,7 +92,9 @@ const proyectos = defineCollection({
                 titulo: texto,
                 decision: texto,
                 dato_clave: texto,
-                evidencia,
+                /** Dónde se comprueba el dato ("lámina 14", "notebook 03"). Preferible a `evidencia`. */
+                fuente: texto.optional(),
+                evidencia: evidencia.optional(),
                 lectura: texto.optional(),
                 figuras: z.array(figura(image)).max(2).default([]),
               }),
@@ -91,10 +104,23 @@ const proyectos = defineCollection({
           resultados: z.object({
             metrica: texto,
             valor: z.string().min(1),
-            linea_base: z.string().min(1),
-            diferencia: z.string().min(1),
-            evidencia,
-            figura: figura(image),
+            linea_base: texto,
+            diferencia: z.string().min(1).optional(),
+            /** Ventana en la que se mide, p. ej. "año de prueba". */
+            ventana: texto.optional(),
+            fuente: texto.optional(),
+            evidencia: evidencia.optional(),
+            figura: figura(image).optional(),
+            /** Tabla comparativa: encabezados y filas del mismo largo. */
+            tabla: z
+              .object({
+                columnas: z.array(texto).min(2).max(8),
+                filas: z.array(z.array(texto)).min(1).max(12),
+              })
+              .refine((tb) => tb.filas.every((f) => f.length === tb.columnas.length), 'cada fila debe tener tantas celdas como columnas')
+              .optional(),
+            /** Definiciones y supuestos bajo la tabla (contra qué se mide, comparabilidad…). */
+            nota: texto.optional(),
             decision: texto,
             por_que: texto,
           }),
@@ -102,12 +128,7 @@ const proyectos = defineCollection({
         }),
       })
       .superRefine((p, ctx) => {
-        if (p.tiene_herramienta && !p.enlaces.herramienta) {
-          ctx.addIssue({ code: 'custom', path: ['enlaces', 'herramienta'], message: 'obligatorio si tiene_herramienta es true' });
-        }
-        if (p.tiene_herramienta && !p.video_uso) {
-          ctx.addIssue({ code: 'custom', path: ['video_uso'], message: 'obligatorio si tiene_herramienta es true' });
-        }
+        // Con herramienta, el enlace y el video de uso pueden faltar todavía: lo que falta no se muestra.
         if (!p.tiene_herramienta && p.video_uso) {
           ctx.addIssue({ code: 'custom', path: ['video_uso'], message: 'no debe existir si tiene_herramienta es false' });
         }

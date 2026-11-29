@@ -18,9 +18,11 @@ const mes = `${nombreMes.charAt(0).toUpperCase()}${nombreMes.slice(1)} · ${p.fe
 const filas = [
   [tui('ficha.rol', idioma), t(p.ficha.rol, idioma)],
   [tui('ficha.datos', idioma), t(p.ficha.datos, idioma)],
-  [tui('ficha.stack', idioma), p.stack.join(' · ')],
+  [tui('ficha.stack', idioma), p.ficha.stack ? t(p.ficha.stack, idioma) : p.stack.join(' · ')],
   [tui('ficha.fecha', idioma), mes],
 ];
+const { github, herramienta, pdf, flujo_ia } = p.enlaces;
+const conHerramienta = p.tiene_herramienta && herramienta;
 ---
 <Ventana archivo="ficha.txt" variante="oscura" class="ficha">
   <dl class="ficha__filas mono">
@@ -31,6 +33,14 @@ const filas = [
           <dd>{valor}</dd>
         </div>
       ))
+    }
+    {
+      p.ficha.con_ia && (
+        <div class="ficha__fila">
+          <dt>{tui('ficha.con-ia', idioma)}</dt>
+          <dd>{flujo_ia ? <a href={flujo_ia} target="_blank" rel="noopener">{t(p.ficha.con_ia, idioma)} ↗</a> : t(p.ficha.con_ia, idioma)}</dd>
+        </div>
+      )
     }
     {
       variante === 'tecnico' && (
@@ -44,14 +54,14 @@ const filas = [
       )
     }
   </dl>
-  <div class="ficha__botones">
-    {p.tiene_herramienta && p.enlaces.herramienta && (
-      <Boton href={p.enlaces.herramienta} tipo="primario" externo class="ficha__boton">{tui('ficha.herramienta', idioma)}</Boton>
-    )}
-    <Boton href={p.enlaces.github} externo class="ficha__boton">{tui('ficha.github', idioma)}</Boton>
-  </div>
-  {variante === 'tecnico' && p.enlaces.pdf && (
-    <a class="ficha__pdf mono" href={p.enlaces.pdf} download>{tui('ficha.pdf', idioma)} ↓</a>
+  {(conHerramienta || github) && (
+    <div class="ficha__botones">
+      {conHerramienta && <Boton href={herramienta} tipo="primario" externo class="ficha__boton">{tui('ficha.herramienta', idioma)}</Boton>}
+      {github && <Boton href={github} externo class="ficha__boton">{tui('ficha.github', idioma)}</Boton>}
+    </div>
+  )}
+  {variante === 'tecnico' && pdf && (
+    <a class="ficha__pdf mono" href={pdf} download>{tui('ficha.pdf', idioma)} ↓</a>
   )}
 </Ventana>
 <style>

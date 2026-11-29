@@ -9,13 +9,14 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const { etapas } = proyecto.data.tecnico;
 ---
 <section class="proceso" aria-labelledby="proceso-titulo">
   <div class="contenedor proceso__interior">
-    <SeccionTitulo etiqueta={tui('seccion.proceso', idioma)} titulo={tui('titulo.proceso', idioma)} id="proceso-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.proceso', idioma)} numero={numero} titulo={tui('titulo.proceso', idioma)} id="proceso-titulo" />
     <ol class="tetapas" role="list">
       {
         etapas.map((e, i) => (
@@ -31,7 +32,11 @@ const { etapas } = proyecto.data.tecnico;
                   <p class="tetapa__decision">{t(e.decision, idioma)}</p>
                   <p class="tetapa__dato">
                     <span>{t(e.dato_clave, idioma)}</span>
-                    <Evidencia valor={e.evidencia} idioma={idioma} />
+                    {e.fuente ? (
+                      <span class="tetapa__fuente mono">{tui('fuente', idioma)}: {t(e.fuente, idioma)}</span>
+                    ) : (
+                      e.evidencia && <Evidencia valor={e.evidencia} idioma={idioma} />
+                    )}
                   </p>
                   {e.lectura && <p class="tetapa__lectura mono">{t(e.lectura, idioma)}</p>}
                 </div>
@@ -119,6 +124,12 @@ const { etapas } = proyecto.data.tecnico;
     font-size: 16px;
     line-height: 1.55;
     color: var(--texto-suave);
+  }
+  .tetapa__fuente {
+    flex: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--etiqueta-texto);
   }
   .tetapa__dato {
     padding: 12px 14px;
