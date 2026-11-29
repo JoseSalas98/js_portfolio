@@ -152,6 +152,8 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
     color: var(--etiqueta-texto);
     vertical-align: bottom;
     white-space: normal;
+    /* Los encabezados parten solo entre palabras, nunca a media palabra ("recur / rente / s"). */
+    overflow-wrap: normal;
   }
   .resultados__tabla tbody tr:first-child {
     font-weight: 700;
