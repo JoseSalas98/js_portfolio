@@ -14,6 +14,10 @@ test.describe('Inicio (US1)', () => {
     await expect(page.locator('.hero__nombre')).toContainText('José Salas');
     await expect(page.locator('.hero__nombre')).toContainText('Científico de datos · ML / AI Engineer');
     await expect(page.locator('.hero__especialidad')).toContainText('decoración de oficina');
+    await expect(page.locator('.hero__trayectoria')).toContainText('7 años con datos');
+    // Botón principal hacia los proyectos; el CV queda como secundario.
+    await expect(page.locator('.hero__botones a').first()).toHaveText('Ver proyectos ↓');
+    await expect(page.locator('.hero__botones a').first()).toHaveAttribute('href', '#recientes-titulo');
     // La barra de estado de keep_calm.exe solo dice "Listo." (sin ciudad ni hora).
     await expect(consola.locator('.consola__estado')).toHaveText('Listo.');
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');

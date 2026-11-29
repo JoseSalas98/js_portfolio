@@ -16,6 +16,7 @@ const ui = {
   'sonido.activar': { es: 'activar', en: 'turn on' },
   'sonido.apagar': { es: 'apagar', en: 'turn off' },
 
+  'hero.proyectos': { es: 'Ver proyectos ↓', en: 'See projects ↓' },
   'hero.cv': { es: 'Descargar CV ↓', en: 'Download CV ↓' },
   'hero.contacto': { es: 'Contacto', en: 'Contact' },
   'hero.mas': { es: '˅ hay más por ver aquí abajo ˅', en: '˅ there is more to see down here ˅' },
