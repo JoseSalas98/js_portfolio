@@ -8,14 +8,16 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const p = proyecto.data;
 const v = p.video_problema;
 ---
+{v && (
 <section class="problema" aria-labelledby="problema-titulo">
   <div class="contenedor problema__interior">
-    <SeccionTitulo etiqueta={tui('seccion.problema', idioma)} titulo={tui('titulo.problema', idioma)} id="problema-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.problema', idioma)} numero={numero} titulo={tui('titulo.problema', idioma)} id="problema-titulo" />
     <VentanaVideo
       archivo="el_problema.avi"
       videoId={v.url.id}
@@ -30,6 +32,7 @@ const v = p.video_problema;
     </VentanaVideo>
   </div>
 </section>
+)}
 <style>
   .problema__interior {
     padding-top: 56px;

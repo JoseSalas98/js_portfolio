@@ -31,8 +31,8 @@ const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
         format="webp"
         loading={prioridad ? 'eager' : 'lazy'}
       />
-      <span class="tarjeta__play" aria-hidden="true">▶</span>
-      <span class="tarjeta__duracion mono" aria-hidden="true">{p.video_problema.duracion}</span>
+      {p.video_problema && <span class="tarjeta__play" aria-hidden="true">▶</span>}
+      {p.video_problema && <span class="tarjeta__duracion mono" aria-hidden="true">{p.video_problema.duracion}</span>}
     </a>
     <div class="tarjeta__cuerpo">
       <p class="tarjeta__meta mono">{tui('tarjeta.proyecto', idioma)} {numero} · {t(p.categoria, idioma)}</p>

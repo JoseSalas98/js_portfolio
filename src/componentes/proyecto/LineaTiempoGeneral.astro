@@ -8,14 +8,15 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const { general } = proyecto.data;
 ---
 <section class="camino" aria-labelledby="camino-titulo">
   <div class="contenedor camino__grilla">
     <div>
-      <SeccionTitulo etiqueta={tui('seccion.camino', idioma)} titulo={tui('titulo.camino', idioma)} id="camino-titulo" />
+      <SeccionTitulo etiqueta={tui('seccion.camino', idioma)} numero={numero} titulo={tui('titulo.camino', idioma)} id="camino-titulo" />
       <p class="camino__texto">{t(general.texto_camino, idioma)}</p>
     </div>
     <ol class="etapas" role="list">
