@@ -21,8 +21,8 @@ problema:
   es: Un supermercado repone repitiendo el año anterior, y los estantes vacíos esconden la demanda real.
   en: A supermarket restocks by repeating last year, and empty shelves hide real demand.
 resultado:
-  es: Error de 18,4 % a 9,3 %; 3,28 M US$ menos de sobrante (a precio de venta, estimado)
-  en: Error from 18.4% to 9.3%; US$3.28M less surplus stock (at retail price, estimated)
+  es: Error de pronóstico de 18,4 % a 9,3 %; 3,28 M US$ menos de sobrante (a precio de venta, estimado)
+  en: Forecast error from 18.4% to 9.3%; US$3.28M less surplus stock (at retail price, estimated)
 stack: [Python, CatBoost, SARIMAX]
 miniatura: ./demand-driven-replenishment/miniatura.webp
 miniatura_alt:
@@ -37,8 +37,8 @@ intro_tecnica:
   es: Pronóstico mensual de demanda para los 517 artículos de mayor gasto de una cadena de 10 tiendas. Se reconstruyó la demanda escondida por los quiebres de stock, se pronosticó el cambio frente al mes anterior y el modelo se eligió con una validación que nunca mira el futuro.
   en: Monthly demand forecast for the 517 highest-spend items of a 10-store chain. Demand hidden by stock-outs was reconstructed, the change against the previous month was forecast, and the model was chosen with a validation that never looks at the future.
 resultado_general:
-  es: Con el pronóstico renovado cada mes, el inventario sobrante del año baja de 4,23 M a 0,95 M US$ (a precio de venta, estimado), atendiendo igual el 95 % de la demanda.
-  en: With the forecast refreshed every month, the year's surplus stock drops from US$4.23M to US$0.95M (at retail price, estimated), while still meeting 95% of demand.
+  es: Con el pronóstico renovado cada mes, el inventario sobrante del año baja de 4,23 M a 0,95 M US$ (a precio de venta, estimado) sobre una demanda anual de 21,86 M US$, atendiendo igual el 95 % de ella.
+  en: With the forecast refreshed every month, the year's surplus stock drops from US$4.23M to US$0.95M (at retail price, estimated) on annual demand of US$21.86M, while still meeting 95% of it.
 nota_alcance:
   es: "Estimación histórica, no un efecto medido en operación: se simuló el año de prueba (25-may-2015 a 22-may-2016) con datos públicos de ventas, calendario y precios, sin tiempos de entrega ni stock inicial. Los montos están a precio de venta porque los datos no traen costo ni margen."
   en: "A historical estimate, not an effect measured in operation: the test year (May 25, 2015 to May 22, 2016) was simulated with public sales, calendar and price data, without lead times or opening stock. Amounts are at retail price because the data has no cost or margin."
@@ -52,8 +52,8 @@ ficha:
     en: "Public daily sales of a US supermarket chain (M5 competition): 10 stores in 3 states, 3,049 items, Jan 2011 to May 2016"
   stack: Python · CatBoost · LightGBM · XGBoost · SARIMAX
   con_ia:
-    es: Claude Code · Spec Kit (la IA guía, yo decido)
-    en: Claude Code · Spec Kit (AI guides, I decide)
+    es: "Asistido por IA: Claude Code, con el framework Spec-Driven Development"
+    en: "AI-assisted: Claude Code, with the Spec-Driven Development framework"
   resultado_tecnico:
     es: WAPE 9,3 % vs 18,4 % del seasonal naive (año de prueba)
     en: WAPE 9.3% vs 18.4% for the seasonal naive (test year)
@@ -61,6 +61,9 @@ ficha:
 enlaces:
   github: https://github.com/JoseSalas98/demand-forecasting-replenishment
   herramienta: https://josesalas98.github.io/demand-forecasting-replenishment-dash/
+  herramienta_texto:
+    es: Abrir tablero interactivo
+    en: Open interactive dashboard
 
 # ───────── Resumen general ─────────
 general:
@@ -303,8 +306,16 @@ tecnico:
           - { es: "0,868", en: "0.868" }
           - { es: "4,23 M US$ (19,3 %)", en: "US$4.23M (19.3%)" }
     nota:
-      es: "WAPE: la suma de los errores absolutos dividida entre las unidades vendidas, es decir, el error como porcentaje de lo vendido. Se mide en unidades contra la demanda reconstruida, porque en los bloques con quiebre la venta registrada está recortada por falta de stock. La referencia es el seasonal naive porque representa reponer sin modelo: pedir lo mismo que el año anterior. Renovado cada mes: el modelo se reentrena y cada bloque se pronostica con lo vendido hasta el anterior. El WRMSSE se parece al de la competencia M5, pero no es comparable con él: aquí la escala es el error del seasonal naive y cada serie es el total de un artículo por bloque de 28 días. Exceso en US$ a precio de venta, estimado; demanda del año: 21,86 M US$. Por artículo, la mediana del WAPE es 8,7 % y 9 de cada 10 artículos quedan por debajo de 15 %."
-      en: "WAPE: the sum of absolute errors divided by the units sold, that is, the error as a percentage of what was sold. It is measured in units against reconstructed demand, because in stock-out blocks recorded sales are cut short by missing stock. The reference is the seasonal naive because it stands for restocking without a model: ordering the same as last year. Refreshed monthly: the model is retrained and each block is forecast with sales up to the previous one. The WRMSSE resembles the M5 competition's but is not comparable with it: here the scale is the seasonal naive's error and each series is one item's total per 28-day block. Surplus in US$ at retail price, estimated; demand for the year: US$21.86M. Per item, the median WAPE is 8.7% and 9 out of 10 items stay below 15%."
+      - es: "WAPE: la suma de los errores absolutos dividida entre las unidades vendidas; es el error como porcentaje de lo vendido. Por artículo, la mediana es 8,7 % y 9 de cada 10 artículos quedan por debajo de 15 %."
+        en: "WAPE: the sum of absolute errors divided by units sold; the error as a percentage of what was sold. Per item, the median is 8.7% and 9 out of 10 items stay below 15%."
+      - es: "Contra qué se mide: la demanda reconstruida, en unidades, porque en los bloques con quiebre la venta registrada está recortada por falta de stock."
+        en: "Measured against: reconstructed demand, in units, because in stock-out blocks recorded sales are cut short by missing stock."
+      - es: "Referencia: el seasonal naive, porque representa reponer sin modelo: pedir lo mismo que el año anterior."
+        en: "Reference: the seasonal naive, because it stands for restocking without a model: ordering the same as last year."
+      - es: "Renovado cada mes: el modelo se reentrena y cada bloque se pronostica con lo vendido hasta el anterior."
+        en: "Refreshed monthly: the model is retrained and each block is forecast with sales up to the previous one."
+      - es: "Dinero: exceso en US$ a precio de venta, estimado, sobre una demanda anual de 21,86 M US$. El WRMSSE se parece al de la competencia M5, pero no es comparable: aquí la escala es el error del seasonal naive y cada serie es el total de un artículo por bloque de 28 días."
+        en: "Money: surplus in US$ at retail price, estimated, on annual demand of US$21.86M. The WRMSSE resembles the M5 competition's but is not comparable: here the scale is the seasonal naive's error and each series is one item's total per 28-day block."
     decision:
       es: Reponer los artículos A con el CatBoost global renovado cada mes; el encadenado a 13 bloques sirve para planear, no para reponer.
       en: Restock the A items with the global CatBoost refreshed every month; the 13-block chained forecast is for planning, not for restocking.
