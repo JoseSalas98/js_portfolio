@@ -23,7 +23,7 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
       <div class:list={['resultados__grilla', { 'resultados__grilla--sin-figura': !r.figura }]}>
         <div class="resultados__metrica hundido">
           <span class="mono resultados__rotulo">{t(r.metrica, idioma)}</span>
-          <span class="mono resultados__valor">{r.valor}</span>
+          <span class="mono resultados__valor">{t(r.valor, idioma)}</span>
           <span class="resultados__base">{tui('resultados.frente', idioma)}: {base}</span>
           {r.ventana && <span class="resultados__base">{tui('resultados.ventana', idioma)}: {t(r.ventana, idioma)}</span>}
           {r.fuente ? (

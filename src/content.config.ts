@@ -103,7 +103,8 @@ const proyectos = defineCollection({
             .max(8),
           resultados: z.object({
             metrica: texto,
-            valor: z.string().min(1),
+            /** Texto (no solo cadena) para poder escribir 9,3 % en español y 9.3% en inglés. */
+            valor: texto,
             linea_base: texto,
             diferencia: z.string().min(1).optional(),
             /** Ventana en la que se mide, p. ej. "año de prueba". */
