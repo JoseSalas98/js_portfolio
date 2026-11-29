@@ -314,8 +314,8 @@ tecnico:
         en: "Reference: the seasonal naive, because it stands for restocking without a model: ordering the same as last year."
       - es: "Renovado cada mes: el modelo se reentrena y cada periodo de 4 semanas se pronostica con lo vendido hasta el anterior."
         en: "Refreshed monthly: the model is retrained and each 4-week period is forecast with sales up to the previous one."
-      - es: "Dinero: exceso en US$ a precio de venta, estimado, sobre una demanda anual de 21,86 M US$. El WRMSSE se parece al de la competencia M5, pero no es comparable: aquí la escala es el error del seasonal naive y cada serie es el total de un artículo por periodo de 4 semanas."
-        en: "Money: surplus in US$ at retail price, estimated, on annual demand of US$21.86M. The WRMSSE resembles the M5 competition’s but is not comparable: here the scale is the seasonal naive’s error and each series is one item’s total per 4-week period."
+      - es: "Dinero: exceso en US$ a precio de venta, estimado, sobre una demanda anual de 21,86 M US$. El WRMSSE sigue el criterio de la competencia M5: el error de cada artículo se escala por la variación típica de su serie y se pondera por su venta en dinero; aquí cada serie es el total de un artículo por periodo de 4 semanas."
+        en: "Money: surplus in US$ at retail price, estimated, on annual demand of US$21.86M. The WRMSSE follows the M5 competition’s criterion: each item’s error is scaled by its series’ typical variation and weighted by its sales in dollars; here each series is one item’s total per 4-week period."
     decision:
       es: Reponer los Vitales con el CatBoost global renovado cada mes; el encadenado a 13 periodos sirve para planear, no para reponer.
       en: Restock the Vital items with the global CatBoost refreshed every month; the 13-period chained forecast is for planning, not for restocking.
