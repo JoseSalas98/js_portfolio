@@ -8,6 +8,9 @@ export const RUTAS_ES = [
   `/proyectos/${SLUG_EJEMPLO}/`,
   `/proyectos/${SLUG_EJEMPLO}/tecnico/`,
   '/mi-historia/',
+  // Primer proyecto real: formato con fuente, tabla y videos/enlaces pendientes ocultos.
+  '/proyectos/demand-driven-replenishment/',
+  '/proyectos/demand-driven-replenishment/tecnico/',
 ];
 
 export const RUTAS_EN = RUTAS_ES.map((r) => (r === '/' ? '/en/' : `/en${r}`));
