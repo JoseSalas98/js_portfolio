@@ -146,6 +146,8 @@ const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
     .tarjeta__botones :global(.tarjeta__boton) {
       min-width: 0;
       white-space: normal;
+      /* El body móvil usa overflow-wrap: anywhere; aquí se corta solo entre palabras. */
+      overflow-wrap: normal;
       text-align: center;
       line-height: 1.2;
     }
