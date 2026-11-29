@@ -45,6 +45,8 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
       </div>
       {
         r.tabla && (
+          <>
+          <p class="resultados__desliza mono" aria-hidden="true">{tui('resultados.desliza', idioma)}</p>
           <div class="resultados__tabla-marco hundido" role="region" aria-label={tui('resultados.tabla', idioma)} tabindex="0">
             <table class="resultados__tabla">
               <thead>
@@ -57,9 +59,19 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
               </tbody>
             </table>
           </div>
+          </>
         )
       }
-      {r.nota && <p class="resultados__nota">{t(r.nota, idioma)}</p>}
+      {
+        r.nota &&
+          (Array.isArray(r.nota) ? (
+            <ul class="resultados__nota resultados__nota--lista" role="list">
+              {r.nota.map((n) => <li>{t(n, idioma)}</li>)}
+            </ul>
+          ) : (
+            <p class="resultados__nota">{t(r.nota, idioma)}</p>
+          ))
+      }
     </Ventana>
   </div>
 </section>
@@ -132,6 +144,9 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
     white-space: normal;
     min-width: 180px;
   }
+  .resultados__desliza {
+    display: none;
+  }
   .resultados__tabla thead th {
     font: 400 14px/1.3 var(--f-consola);
     color: var(--etiqueta-texto);
@@ -141,6 +156,14 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
   .resultados__tabla tbody tr:first-child {
     font-weight: 700;
     background: var(--resaltado);
+  }
+  .resultados__nota--lista {
+    display: grid;
+    gap: 6px;
+  }
+  .resultados__nota--lista li {
+    padding-left: 12px;
+    border-left: 2px solid var(--linea);
   }
   .resultados__nota {
     margin: 0 18px 18px;
@@ -184,6 +207,25 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
     .resultados__tabla-marco,
     .resultados__nota {
       margin-inline: 10px;
+    }
+    /* En móvil la tabla se desliza: aviso visible y primera columna fija. */
+    .resultados__desliza {
+      display: block;
+      margin: 0 10px 6px;
+      font-size: 14px;
+      color: var(--etiqueta-texto);
+    }
+    .resultados__tabla th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 140px;
+      max-width: 160px;
+      background: var(--crema);
+      box-shadow: 2px 0 0 var(--linea);
+    }
+    .resultados__tabla tbody tr:first-child th:first-child {
+      background: var(--resaltado);
     }
   }
 </style>

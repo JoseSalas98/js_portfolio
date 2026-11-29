@@ -54,6 +54,8 @@ const ui = {
   'ficha.con-ia': { es: 'CON IA', en: 'WITH AI' },
   'fuente': { es: 'fuente', en: 'source' },
   'resultados.ventana': { es: 'medido en', en: 'measured on' },
+  'resultados.desliza': { es: 'Desliza la tabla para ver todas las columnas →', en: 'Swipe the table to see every column →' },
+  'figura.ampliar': { es: 'ver en tamaño completo', en: 'view full size' },
   'resultados.tabla': { es: 'Tabla comparativa de resultados (desliza para ver todas las columnas)', en: 'Results comparison table (scroll to see every column)' },
   'seccion.capitulos': { es: '01 · CAPÍTULOS', en: '01 · CHAPTERS' },
   'seccion.llevo': { es: '02 · LO QUE ME LLEVO', en: '02 · WHAT I TAKE WITH ME' },

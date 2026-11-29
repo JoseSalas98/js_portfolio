@@ -56,7 +56,11 @@ const conHerramienta = p.tiene_herramienta && herramienta;
   </dl>
   {(conHerramienta || github) && (
     <div class="ficha__botones">
-      {conHerramienta && <Boton href={herramienta} tipo="primario" externo class="ficha__boton">{tui('ficha.herramienta', idioma)}</Boton>}
+      {conHerramienta && (
+        <Boton href={herramienta} tipo="primario" externo class="ficha__boton">
+          {p.enlaces.herramienta_texto ? `${t(p.enlaces.herramienta_texto, idioma)} ↗` : tui('ficha.herramienta', idioma)}
+        </Boton>
+      )}
       {github && <Boton href={github} externo class="ficha__boton">{tui('ficha.github', idioma)}</Boton>}
     </div>
   )}
