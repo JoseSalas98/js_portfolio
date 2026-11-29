@@ -1,8 +1,8 @@
 # Modelo de reposición por pronóstico de demanda (Demand Driven Replenishment).
 # Fuente: pronostico_reposicion.pptx (30 láminas, 11-nov-2026). Informe de brechas en
 # /home/airman/airman_workspace/proyectos/portafolio-demand-driven-replenishment/informe-brechas.md
-# Pendientes (no se muestran hasta tenerlos): video del problema, video de uso, enlaces a
-# GitHub, al tablero, al PDF y al flujo con IA.
+# Pendientes (no se muestran hasta tenerlos): video del problema, video de uso, enlaces al
+# PDF y al flujo con IA.
 
 slug: demand-driven-replenishment
 fecha: 2026-11-11
@@ -13,7 +13,7 @@ nombre:
   es: Modelo de reposición por pronóstico de demanda
   en: Demand Driven Replenishment
 individual: true
-# Hay tablero (demand-forecasting-replenishment-dash); su enlace y su video se agregan al tenerlos.
+# Hay tablero publicado (enlaces.herramienta); su video de uso se agrega al tenerlo.
 tiene_herramienta: true
 
 # ───────── Tarjeta ─────────
@@ -57,6 +57,10 @@ ficha:
   resultado_tecnico:
     es: WAPE 9,3 % vs 18,4 % del seasonal naive (año de prueba)
     en: WAPE 9.3% vs 18.4% for the seasonal naive (test year)
+
+enlaces:
+  github: https://github.com/JoseSalas98/demand-forecasting-replenishment
+  herramienta: https://josesalas98.github.io/demand-forecasting-replenishment-dash/
 
 # ───────── Resumen general ─────────
 general:
