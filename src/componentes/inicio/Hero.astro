@@ -33,7 +33,14 @@ const cv = await cvPara(idioma);
           </span>
         </h1>
         <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
-        {persona.trayectoria && <p class="hero__trayectoria mono">{t(persona.trayectoria, idioma)}</p>}
+        {
+          persona.trayectoria && (
+            <p class="hero__trayectoria mono">
+              {/* Primera línea (años · modalidad) destacada; el resto, sectores. */}
+              {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span>{linea}</span>))}
+            </p>
+          )
+        }
         <div class="hero__botones">
           <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
           <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
@@ -96,11 +103,16 @@ const cv = await cvPara(idioma);
     color: var(--texto-suave);
   }
   .hero__trayectoria {
-    /* Cada línea del YAML se muestra en su propia línea. */
-    white-space: pre-line;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     font-size: 15px;
-    line-height: 1.5;
-    color: var(--etiqueta-texto);
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+  .hero__trayectoria strong {
+    color: var(--tinta);
+    font-weight: 700;
   }
   .hero__botones {
     display: flex;
@@ -159,6 +171,20 @@ const cv = await cvPara(idioma);
     }
     .hero__especialidad {
       font-size: 17px;
+    }
+    .hero__trayectoria {
+      font-size: 15px;
+    }
+    /* Botones del mismo ancho, uno debajo del otro; Contacto centrado debajo. */
+    .hero__botones {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .hero__enlace {
+      align-self: center;
+      position: relative;
+      background: var(--crema);
     }
   }
 </style>
