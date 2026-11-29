@@ -6,13 +6,13 @@
       "url": [
         "http://localhost/",
         "http://localhost/proyectos/",
-        "http://localhost/proyectos/proyecto-ejemplo/",
-        "http://localhost/proyectos/proyecto-ejemplo/tecnico/",
+        "http://localhost/proyectos/demand-driven-replenishment/",
+        "http://localhost/proyectos/demand-driven-replenishment/tecnico/",
         "http://localhost/mi-historia/",
         "http://localhost/en/",
         "http://localhost/en/proyectos/",
-        "http://localhost/en/proyectos/proyecto-ejemplo/",
-        "http://localhost/en/proyectos/proyecto-ejemplo/tecnico/",
+        "http://localhost/en/proyectos/demand-driven-replenishment/",
+        "http://localhost/en/proyectos/demand-driven-replenishment/tecnico/",
         "http://localhost/en/mi-historia/"
       ]
     },

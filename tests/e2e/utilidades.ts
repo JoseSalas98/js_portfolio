@@ -1,16 +1,14 @@
 import type { Page } from '@playwright/test';
 
-export const SLUG_EJEMPLO = 'proyecto-ejemplo';
+/** Proyecto real que recorren las pruebas (el sitio ya no tiene proyecto de ejemplo). */
+export const SLUG_PROYECTO = 'demand-driven-replenishment';
 
 export const RUTAS_ES = [
   '/',
   '/proyectos/',
-  `/proyectos/${SLUG_EJEMPLO}/`,
-  `/proyectos/${SLUG_EJEMPLO}/tecnico/`,
+  `/proyectos/${SLUG_PROYECTO}/`,
+  `/proyectos/${SLUG_PROYECTO}/tecnico/`,
   '/mi-historia/',
-  // Primer proyecto real: formato con fuente, tabla y videos/enlaces pendientes ocultos.
-  '/proyectos/demand-driven-replenishment/',
-  '/proyectos/demand-driven-replenishment/tecnico/',
 ];
 
 export const RUTAS_EN = RUTAS_ES.map((r) => (r === '/' ? '/en/' : `/en${r}`));
