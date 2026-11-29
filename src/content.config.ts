@@ -67,6 +67,8 @@ const proyectos = defineCollection({
           .object({
             github: z.url().optional(),
             herramienta: z.url().optional(),
+            /** Texto del botón de la herramienta (p. ej. "Abrir tablero"); por defecto "Abrir herramienta". */
+            herramienta_texto: texto.optional(),
             pdf: z.string().min(1).optional(),
             flujo_ia: z.url().optional(),
           })
@@ -120,8 +122,9 @@ const proyectos = defineCollection({
               })
               .refine((tb) => tb.filas.every((f) => f.length === tb.columnas.length), 'cada fila debe tener tantas celdas como columnas')
               .optional(),
-            /** Definiciones y supuestos bajo la tabla (contra qué se mide, comparabilidad…). */
-            nota: texto.optional(),
+            /** Definiciones y supuestos bajo la tabla (contra qué se mide, comparabilidad…).
+             *  Una lista se muestra como definiciones cortas, una por línea. */
+            nota: z.union([z.array(texto).min(1), texto]).optional(),
             decision: texto,
             por_que: texto,
           }),
