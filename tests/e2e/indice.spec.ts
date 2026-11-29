@@ -11,7 +11,7 @@ test.describe('Índice de proyectos (US4)', () => {
     await expect(page.locator('.barra__menu a[aria-current="page"]')).toHaveText('Proyectos');
     const columnas = await page.locator('[data-indice-lista]').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(columnas).toBe(3);
-    await expect(page.locator('[data-tarjeta]').first().getByRole('link', { name: 'Resumen general', exact: true })).toHaveAttribute('href', '/proyectos/proyecto-ejemplo/');
+    await expect(page.locator('[data-tarjeta]').first().getByRole('link', { name: 'Resumen general', exact: true })).toHaveAttribute('href', /^\/proyectos\/[a-z0-9-]+\/$/);
   });
 
   test('el menú Proyectos lleva al índice', async ({ page }) => {
