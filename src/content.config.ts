@@ -154,7 +154,7 @@ const sitio = defineCollection({
   loader: glob({ base: './src/content/sitio', pattern: 'sitio.yml' }),
   schema: ({ image }) =>
     z.object({
-      persona: z.object({ nombre: z.string().min(1), rol: texto, especialidad: texto }),
+      persona: z.object({ nombre: z.string().min(1), rol: texto, especialidad: texto, trayectoria: texto.optional() }),
       contacto: z.object({
         correo: z.email(),
         llamado: texto,

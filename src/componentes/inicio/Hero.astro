@@ -21,18 +21,23 @@ const cv = await cvPara(idioma);
       <Consola idioma={idioma} />
       <div class="hero__texto">
         <h1 class="hero__nombre" id="hero-nombre">
-          {/* Cada parte ("José Salas", "Científico de datos", "ML / AI Engineer") se corta entera, nunca por dentro. */}
-          {[persona.nombre, ...t(persona.rol, idioma).split(' · ')].map((parte, i) => (
-            <>
-              {i > 0 && ' · '}
-              <span class="hero__parte">{parte}</span>
-            </>
-          ))}
+          {persona.nombre}
+          {/* El cargo va en su propia línea; cada parte ("Científico de datos", "ML / AI Engineer") se corta entera. */}
+          <span class="hero__cargo">
+            {t(persona.rol, idioma).split(' · ').map((parte, i) => (
+              <>
+                {i > 0 && ' · '}
+                <span class="hero__parte">{parte}</span>
+              </>
+            ))}
+          </span>
         </h1>
         <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
+        {persona.trayectoria && <p class="hero__trayectoria mono">{t(persona.trayectoria, idioma)}</p>}
         <div class="hero__botones">
-          <Boton href={cv} tipo="primario" descarga>{tui('hero.cv', idioma)}</Boton>
-          <Boton href="#contacto">{tui('hero.contacto', idioma)}</Boton>
+          <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
+          <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
+          <a class="hero__enlace" href="#contacto">{tui('hero.contacto', idioma)}</a>
         </div>
       </div>
     </div>
@@ -58,7 +63,7 @@ const cv = await cvPara(idioma);
     padding-bottom: 96px;
   }
   .hero__izquierda {
-    margin-top: 80px;
+    margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 36px;
@@ -70,8 +75,17 @@ const cv = await cvPara(idioma);
     padding-left: 4px;
   }
   .hero__nombre {
-    font-size: 34px;
-    line-height: 1.15;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .hero__cargo {
+    display: block;
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: var(--texto-suave);
   }
   .hero__parte {
     white-space: nowrap;
@@ -81,11 +95,27 @@ const cv = await cvPara(idioma);
     line-height: 1.5;
     color: var(--texto-suave);
   }
+  .hero__trayectoria {
+    /* Cada línea del YAML se muestra en su propia línea. */
+    white-space: pre-line;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--etiqueta-texto);
+  }
   .hero__botones {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
     margin-top: 6px;
+  }
+  .hero__enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+    font: 700 16px/1 var(--f-texto);
+    text-underline-offset: 4px;
   }
   .hero__mas {
     position: absolute;
@@ -122,7 +152,10 @@ const cv = await cvPara(idioma);
       gap: 24px;
     }
     .hero__nombre {
-      font-size: 28px;
+      font-size: 36px;
+    }
+    .hero__cargo {
+      font-size: 20px;
     }
     .hero__especialidad {
       font-size: 17px;

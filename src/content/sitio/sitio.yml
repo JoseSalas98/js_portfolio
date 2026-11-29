@@ -10,6 +10,14 @@ persona:
   especialidad:
     es: Un modelo que no cambia ninguna decisión es decoración de oficina. Déjame mostrarte cómo los míos mueven la aguja.
     en: A model that changes no decision is office decoration. Let me show you how mine move the needle.
+  # Credibilidad bajo la frase (opcional). Cada línea del texto se muestra en su propia línea.
+  trayectoria:
+    es: |-
+      7 años con datos · Remoto
+      Aviación y BPO: finanzas, salud, retención de clientes, moderación
+    en: |-
+      7 years in data · Remote
+      Aviation & BPO: finance, healthcare, customer retention, moderation
 
 contacto:
   correo: hola@example.com
