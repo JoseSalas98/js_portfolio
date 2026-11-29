@@ -1,6 +1,5 @@
 ---
 import Resaltado from '../base/Resaltado.astro';
-import Icono from '../../iconos/Icono.astro';
 import { tui } from '../../i18n/ui';
 import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
 
@@ -20,9 +19,9 @@ const menu = [
 <header class="barra">
   <div class="contenedor barra__fila">
     <div class="barra__izquierda">
-      <button type="button" class="barra__inicio bisel" popovertarget="menu-movil" aria-label={`${tui('menu.inicio', idioma)} · ${tui('menu.principal', idioma)}`}>
-        <Icono nombre="avion" tamano={18} />
-        <span>{tui('menu.inicio', idioma)}</span>
+      <button type="button" class="barra__inicio bisel" popovertarget="menu-movil">
+        <span class="barra__hamburguesa" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>{tui('menu.boton', idioma)}</span>
       </button>
       <nav id="menu-movil" class="barra__popover bisel" popover aria-label={tui('menu.principal', idioma)} data-menu-movil>
         <ul role="list">
@@ -36,6 +35,24 @@ const menu = [
             ))
           }
         </ul>
+        {/* En móvil el sonido vive dentro del menú; sonido.ts sincroniza todos los [data-sonido-toggle]. */}
+        <div class="barra__popover-sonido">
+          <button
+            type="button"
+            class="barra__sonido barra__sonido--menu"
+            data-sonido-toggle
+            aria-pressed="false"
+            data-texto-no={tui('sonido.no', idioma)}
+            data-texto-si={tui('sonido.si', idioma)}
+            data-accion-activar={tui('sonido.activar', idioma)}
+            data-accion-apagar={tui('sonido.apagar', idioma)}
+          >
+            <span aria-hidden="true">♪</span>
+            <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
+            <span aria-hidden="true">·</span>
+            <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
+          </button>
+        </div>
       </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
         <Resaltado>josesalas</Resaltado>
@@ -180,7 +197,8 @@ const menu = [
     color: var(--texto-tenue);
   }
   .barra__inicio,
-  .barra__popover {
+  .barra__popover,
+  .barra__popover-sonido {
     display: none;
   }
   .barra__popover:popover-open {
@@ -211,8 +229,16 @@ const menu = [
       font: 700 15px/1 var(--f-texto);
       cursor: pointer;
     }
-    .barra__inicio :global(svg) {
-      fill: #fffdf7;
+    .barra__hamburguesa {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .barra__hamburguesa i {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: currentColor;
     }
     .barra__popover {
       position: fixed;
@@ -243,11 +269,17 @@ const menu = [
       display: inline-flex;
       align-items: center;
     }
-    .barra__derecha {
-      width: 100%;
-      justify-content: space-between;
+    .barra__fila {
+      flex-wrap: nowrap;
+    }
+    .barra__derecha > .barra__sonido {
+      display: none;
+    }
+    .barra__popover-sonido {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 14px 0;
       border-top: 1px solid var(--linea);
-      margin-top: 8px;
     }
     .barra__idiomas a {
       min-width: 44px;

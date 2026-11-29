@@ -5,7 +5,7 @@ const ui = {
   'menu.historia': { es: 'Mi historia', en: 'My story' },
   'menu.proyectos': { es: 'Proyectos', en: 'Projects' },
   'menu.contacto': { es: 'Contacto', en: 'Contact' },
-  'menu.inicio': { es: 'Inicio', en: 'Start' },
+  'menu.boton': { es: 'Menú', en: 'Menu' },
   'menu.principal': { es: 'Menú principal', en: 'Main menu' },
   'menu.idioma': { es: 'Idioma', en: 'Language' },
   'logo.inicio': { es: 'Ir al inicio', en: 'Go to home' },
