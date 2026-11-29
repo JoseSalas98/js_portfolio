@@ -47,12 +47,19 @@ test.describe('Versión móvil a 375 px (US7)', () => {
     await expect(page.locator('[data-panel]:not([hidden])')).toContainText('capitulo_01.vhs');
   });
 
-  test('el botón Inicio abre el menú con las tres secciones', async ({ page }) => {
+  test('el botón Menú abre el menú con las tres secciones y el sonido', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.barra__menu')).toBeHidden();
-    await page.locator('[popovertarget="menu-movil"]').click();
+    // La barra es una sola fila: el sonido de la barra se oculta y vive en el menú.
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toBeHidden();
+    await page.getByRole('button', { name: 'Menú' }).click();
     const menu = page.locator('#menu-movil');
     await expect(menu).toBeVisible();
     for (const n of ['Mi historia', 'Proyectos', 'Contacto']) await expect(menu.getByRole('link', { name: n })).toBeVisible();
+    const sonido = menu.locator('[data-sonido-toggle]');
+    await expect(sonido).toBeVisible();
+    await sonido.click();
+    await expect(sonido).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'true');
   });
 });

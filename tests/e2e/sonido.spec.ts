@@ -9,7 +9,7 @@ test.describe('Sonido (US6)', () => {
     await expect(audio).toHaveCount(1);
     expect(await audio.evaluate((a: HTMLAudioElement) => a.paused)).toBe(true);
     expect(await audio.evaluate((a: HTMLAudioElement) => a.autoplay)).toBe(false);
-    const boton = page.locator('[data-sonido-toggle]');
+    const boton = page.locator('.barra__derecha > [data-sonido-toggle]');
     await expect(boton).toHaveAttribute('aria-pressed', 'false');
     await expect(boton).toContainText('Sonido: no');
     await expect(boton).toContainText('activar');
@@ -17,30 +17,30 @@ test.describe('Sonido (US6)', () => {
 
   test('activar conserva el estado al navegar y se reinicia en una visita nueva', async ({ page, browser }) => {
     await page.goto('/');
-    const boton = page.locator('[data-sonido-toggle]');
+    const boton = page.locator('.barra__derecha > [data-sonido-toggle]');
     await boton.click();
     await expect(boton).toHaveAttribute('aria-pressed', 'true');
     await expect(boton).toContainText('Sonido: sí');
     // Navegación interna con ClientRouter (el índice llega en US4; aquí, una tarjeta).
     await page.locator('[data-tarjeta]').first().getByRole('link', { name: 'Resumen general', exact: true }).click();
     await expect(page).toHaveURL(/\/proyectos\/[^/]+\/$/);
-    await expect(page.locator('[data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'true');
     const guardado = await page.evaluate(() => JSON.parse(sessionStorage.getItem('js:sonido') ?? '{}'));
     expect(guardado.activo).toBe(true);
     await boton.click();
-    await expect(page.locator('[data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'false');
 
     const nueva = await browser.newContext();
     const otra = await nueva.newPage();
     await otra.goto('/');
-    await expect(otra.locator('[data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(otra.locator('.barra__derecha > [data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'false');
     await nueva.close();
   });
 
   test('reproducir la TV apaga la música', async ({ page }) => {
     await page.route(/youtube-nocookie\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>video</p>' }));
     await page.goto('/');
-    const boton = page.locator('[data-sonido-toggle]');
+    const boton = page.locator('.barra__derecha > [data-sonido-toggle]');
     await boton.click();
     await expect(boton).toHaveAttribute('aria-pressed', 'true');
     await page.locator('.tv').getByRole('button', { name: /Reproducir con sonido/ }).click();

@@ -24,7 +24,7 @@ test.describe('Inglés y selector de idioma (US8)', () => {
     await expect(page.locator('.barra__menu')).toContainText('My story');
     await expect(page.locator('.barra__menu')).toContainText('Projects');
     await expect(page.getByRole('link', { name: 'Download CV ↓' }).first()).toHaveAttribute('href', '/descargas/cv-en.pdf');
-    await expect(page.locator('[data-sonido-toggle]')).toContainText('Sound: off');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toContainText('Sound: off');
     await expect(page.getByRole('link', { name: 'See all →' })).toHaveAttribute('href', '/en/proyectos/');
   });
 
