@@ -45,7 +45,7 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
       </div>
       {
         r.tabla && (
-          <div class="resultados__tabla-marco hundido">
+          <div class="resultados__tabla-marco hundido" role="region" aria-label={tui('resultados.tabla', idioma)} tabindex="0">
             <table class="resultados__tabla">
               <thead>
                 <tr>{r.tabla.columnas.map((c) => <th scope="col">{t(c, idioma)}</th>)}</tr>
