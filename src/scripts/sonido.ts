@@ -34,7 +34,7 @@ function pintar(activo: boolean): void {
     const estado = boton.querySelector('[data-sonido-estado]');
     const accion = boton.querySelector('[data-sonido-accion]');
     if (estado) estado.textContent = activo ? boton.dataset.textoSi ?? 'Sonido: sí' : boton.dataset.textoNo ?? 'Sonido: no';
-    if (accion) accion.textContent = activo ? boton.dataset.accionApagar ?? 'apagar' : boton.dataset.accionActivar ?? 'activar';
+    if (accion) accion.textContent = activo ? boton.dataset.accionApagar ?? 'Apagar sonido' : boton.dataset.accionActivar ?? 'Activar sonido';
   });
 }
 

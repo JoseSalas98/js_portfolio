@@ -13,8 +13,8 @@ const ui = {
 
   'sonido.no': { es: 'Sonido: no', en: 'Sound: off' },
   'sonido.si': { es: 'Sonido: sí', en: 'Sound: on' },
-  'sonido.activar': { es: 'activar', en: 'turn on' },
-  'sonido.apagar': { es: 'apagar', en: 'turn off' },
+  'sonido.activar': { es: 'Activar sonido', en: 'Turn sound on' },
+  'sonido.apagar': { es: 'Apagar sonido', en: 'Turn sound off' },
 
   'hero.proyectos': { es: 'Ver proyectos ↓', en: 'See projects ↓' },
   'hero.cv': { es: 'Descargar CV ↓', en: 'Download CV ↓' },
