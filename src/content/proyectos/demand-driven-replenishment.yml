@@ -23,7 +23,7 @@ resultado:
   es: Error de pronóstico de 18,4 % a 9,3 %; 3,28 M US$ menos de sobrante (a precio de venta, estimado)
   en: Forecast error from 18.4% to 9.3%; US$3.28M less surplus stock (at retail price, estimated)
 stack: [Python, CatBoost, SARIMAX]
-miniatura: ./demand-driven-replenishment/miniatura.webp
+miniatura: ./demand-driven-replenishment/miniatura-video.webp
 miniatura_alt:
   es: "Miniatura del video: «¿Cuánto pedir?», una compradora preocupada entre yogures de más y un estante agotado."
   en: "Video thumbnail: “How much to order?”, a worried buyer between surplus yogurt and a sold-out shelf."
