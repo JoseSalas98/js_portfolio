@@ -25,8 +25,8 @@ resultado:
 stack: [Python, CatBoost, SARIMAX]
 miniatura: ./demand-driven-replenishment/miniatura.webp
 miniatura_alt:
-  es: Venta mensual de un artículo antes y después de completar los días sin stock.
-  en: Monthly sales of one item before and after filling in the out-of-stock days.
+  es: "Miniatura del video: «¿Cuánto pedir?», una compradora preocupada entre yogures de más y un estante agotado."
+  en: "Video thumbnail: “How much to order?”, a worried buyer between surplus yogurt and a sold-out shelf."
 
 # ───────── Cabecera ─────────
 intro_general:
