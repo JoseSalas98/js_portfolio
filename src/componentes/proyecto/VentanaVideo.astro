@@ -34,12 +34,16 @@ const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } =
   <slot />
 </Ventana>
 <style>
+  /* Pantalla 16:9, como el video y su miniatura: nada se recorta. */
+  .ventana-video {
+    max-width: 880px;
+  }
   .ventana-video__marco {
     padding: 14px;
   }
   .ventana-video :global(.ventana-video__pantalla) {
     position: relative;
-    height: 470px;
+    aspect-ratio: 16 / 9;
   }
   .ventana-video :global(.video-ligero),
   .ventana-video :global(.video-ligero__marco) {
@@ -70,10 +74,6 @@ const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } =
   @media (max-width: 767.98px) {
     .ventana-video__marco {
       padding: 8px;
-    }
-    .ventana-video :global(.ventana-video__pantalla) {
-      height: auto;
-      aspect-ratio: 16 / 9;
     }
     .ventana-video :global(.vhs) {
       font-size: 14px;

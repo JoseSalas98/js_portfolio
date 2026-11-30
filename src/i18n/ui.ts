@@ -77,7 +77,7 @@ const ui = {
   'navegacion.anterior': { es: '← anterior', en: '← previous' },
   'navegacion.siguiente': { es: 'siguiente →', en: 'next →' },
   'navegacion.etiqueta': { es: 'Otros proyectos', en: 'Other projects' },
-  'titulo.problema': { es: 'En un minuto', en: 'In one minute' },
+  'titulo.problema': { es: 'En pocos minutos', en: 'In a few minutes' },
   'titulo.camino': { es: 'Cómo lo resolví', en: 'How I solved it' },
   'titulo.usalo': { es: 'Cómo usar la herramienta', en: 'How to use the tool' },
   'titulo.proceso': { es: 'Etapas, decisiones y figuras', en: 'Stages, decisions and figures' },
