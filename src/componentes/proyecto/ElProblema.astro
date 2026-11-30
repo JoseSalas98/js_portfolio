@@ -3,6 +3,7 @@ import SeccionTitulo from './SeccionTitulo.astro';
 import VentanaVideo from './VentanaVideo.astro';
 import { tui } from '../../i18n/ui';
 import { t, type Idioma } from '../../i18n/idioma';
+import { segundos } from '../../lib/esquemas';
 import type { Proyecto } from '../../lib/contenido';
 
 interface Props {
@@ -13,11 +14,14 @@ interface Props {
 const { proyecto, idioma, numero } = Astro.props;
 const p = proyecto.data;
 const v = p.video_problema;
+// Título con la duración real, redondeada a minutos (5:34 → «en 6 minutos»).
+const minutos = v ? Math.max(1, Math.round(segundos(v.duracion) / 60)) : 0;
+const titulo = minutos <= 1 ? tui('titulo.problema-uno', idioma) : tui('titulo.problema', idioma).replace('{n}', String(minutos));
 ---
 {v && (
 <section class="problema" aria-labelledby="problema-titulo">
   <div class="contenedor problema__interior">
-    <SeccionTitulo etiqueta={tui('seccion.problema', idioma)} numero={numero} titulo={tui('titulo.problema', idioma)} id="problema-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.problema', idioma)} numero={numero} titulo={titulo} id="problema-titulo" />
     <VentanaVideo
       archivo="el_problema.avi"
       videoId={v.url.id}
@@ -27,6 +31,7 @@ const v = p.video_problema;
       duracion={v.duracion}
       idioma={idioma}
       domId="video-problema"
+      subtitulosIncrustados={v.subtitulos_incrustados}
     >
       {v.transcripcion && <a slot="barra" href={v.transcripcion}>{tui('problema.transcripcion', idioma)}</a>}
     </VentanaVideo>

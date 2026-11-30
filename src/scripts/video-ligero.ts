@@ -20,9 +20,12 @@ class VideoLigero extends HTMLElement {
   urlEmbed(inicio = 0, autoplay = true): string {
     const id = this.dataset.id ?? '';
     const idioma = this.dataset.idioma === 'en' ? 'en' : 'es';
+    // Si el video ya trae subtítulos en español quemados, en español no se encienden los de YouTube
+    // (se verían dos líneas encimadas); en inglés sí, para traducir.
+    const forzarSubtitulos = !(this.hasAttribute('data-subtitulos-incrustados') && idioma === 'es');
     const params = new URLSearchParams({
       autoplay: autoplay ? '1' : '0',
-      cc_load_policy: '1',
+      cc_load_policy: forzarSubtitulos ? '1' : '0',
       cc_lang_pref: idioma,
       hl: idioma,
       rel: '0',
