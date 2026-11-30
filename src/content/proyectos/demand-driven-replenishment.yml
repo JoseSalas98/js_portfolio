@@ -1,8 +1,7 @@
 # Modelo de reposición por pronóstico de demanda (Demand Driven Replenishment).
 # Fuente: pronostico_reposicion.pptx (30 láminas, 11-nov-2026). Informe de brechas en
 # /home/airman/airman_workspace/proyectos/portafolio-demand-driven-replenishment/informe-brechas.md
-# Pendientes (no se muestran hasta tenerlos): video del problema, video de uso, enlaces al
-# PDF y al flujo con IA.
+# Pendientes (no se muestran hasta tenerlos): video de uso, enlaces al PDF y al flujo con IA.
 
 slug: demand-driven-replenishment
 fecha: 2026-11-11
@@ -26,8 +25,8 @@ resultado:
 stack: [Python, CatBoost, SARIMAX]
 miniatura: ./demand-driven-replenishment/miniatura.webp
 miniatura_alt:
-  es: Venta mensual de un artículo antes y después de completar los días sin stock.
-  en: Monthly sales of one item before and after filling in the out-of-stock days.
+  es: "Miniatura del video: «¿Cuánto pedir?», una compradora preocupada entre yogures de más y un estante agotado."
+  en: "Video thumbnail: “How much to order?”, a worried buyer between surplus yogurt and a sold-out shelf."
 
 # ───────── Cabecera ─────────
 intro_general:
@@ -64,6 +63,11 @@ enlaces:
   herramienta_texto:
     es: Abrir tablero interactivo
     en: Open interactive dashboard
+
+# Video del problema: «Pronóstico de demanda con ML | Pedir como el año pasado sale caro».
+video_problema:
+  url: https://www.youtube.com/watch?v=r52ZaoXPOpA
+  duracion: "5:34"
 
 # ───────── Resumen general ─────────
 general:
