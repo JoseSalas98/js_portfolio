@@ -6,6 +6,11 @@ class VideoLigero extends HTMLElement {
   connectedCallback(): void {
     const boton = this.querySelector<HTMLButtonElement>('[data-video-boton]');
     boton?.addEventListener('click', () => this.cargar(), { once: true });
+    // Toda la pantalla reproduce, no solo el botón del centro (el botón sigue siendo el control accesible).
+    this.querySelector<HTMLElement>('[data-video-marco]')?.addEventListener('click', (evento) => {
+      if (this.cargado || (evento.target as Element).closest('a, button')) return;
+      this.cargar();
+    });
   }
 
   get cargado(): boolean {
