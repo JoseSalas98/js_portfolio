@@ -20,8 +20,8 @@ problema:
   es: Un supermercado repone repitiendo el año anterior, y los estantes vacíos esconden la demanda real.
   en: A supermarket restocks by repeating last year, and empty shelves hide real demand.
 resultado:
-  es: Error de pronóstico de 18,4 % a 9,3 %; 3,28 M US$ menos de sobrante (a precio de venta, estimado)
-  en: Forecast error from 18.4% to 9.3%; US$3.28M less surplus stock (at retail price, estimated)
+  es: Error de pronóstico de 18,4 % (repetir el año anterior) a 9,3 %; 3,28 M US$ menos de sobrante (a precio de venta, estimado)
+  en: Forecast error from 18.4% (repeating last year) to 9.3%; US$3.28M less surplus stock (at retail price, estimated)
 stack: [Python, CatBoost, SARIMAX]
 miniatura: ./demand-driven-replenishment/miniatura-video.webp
 miniatura_alt:
@@ -51,8 +51,8 @@ ficha:
     en: "Public daily sales from 10 Walmart stores in 3 US states (M5 competition): 3,049 items, Jan 2011 to May 2016"
   stack: Python · CatBoost · LightGBM · XGBoost · SARIMAX
   con_ia:
-    es: "Asistido por IA: Claude Code, con el framework Spec-Driven Development"
-    en: "AI-assisted: Claude Code, with the Spec-Driven Development framework"
+    es: "Asistido por IA: Claude Code, con el framework Spec-Driven Development. El análisis, el modelo y el guion son míos; la IA no hizo el pronóstico."
+    en: "AI-assisted: Claude Code, with the Spec-Driven Development framework. The analysis, the model and the script are mine; AI did not make the forecast."
   resultado_tecnico:
     es: WAPE 9,3 % vs 18,4 % del seasonal naive (año de prueba)
     en: WAPE 9.3% vs 18.4% for the seasonal naive (test year)
@@ -68,6 +68,8 @@ enlaces:
 video_problema:
   url: https://www.youtube.com/watch?v=r52ZaoXPOpA
   duracion: "5:34"
+  # El video trae subtítulos en español quemados: en español no se encienden los de YouTube.
+  subtitulos_incrustados: true
 
 # ───────── Resumen general ─────────
 general:
@@ -248,14 +250,14 @@ tecnico:
         es: "Un error menor solo importa si cambia cuánto se pide. Se simuló pedir el pronóstico más un colchón proporcional al error de cada artículo, y los métodos se compararon con el mismo servicio: atender el 95 % de la demanda en dinero. A ese nivel el CatBoost casi no necesita colchón, y el sobrante del año de prueba bajó de 4,23 M a 0,95 M US$ (a precio de venta, estimado)."
         en: "A smaller error only matters if it changes how much is ordered. Ordering the forecast plus a buffer proportional to each item's error was simulated, and the methods were compared at the same service level: meeting 95% of demand in money. At that level CatBoost barely needs a buffer, and the test year's surplus dropped from US$4.23M to US$0.95M (at retail price, estimated)."
       dato_clave:
-        es: "Exceso al 95 % de servicio: 4,23 M → 0,95 M US$ (a precio de venta)"
-        en: "Surplus at 95% service: US$4.23M → US$0.95M (at retail price)"
+        es: "Exceso al 95 % de demanda atendida: 4,23 M → 0,95 M US$ (a precio de venta)"
+        en: "Surplus at 95% of demand met: US$4.23M → US$0.95M (at retail price)"
       fuente:
         es: láminas 27 y 28
         en: slides 27 and 28
       lectura:
-        es: "Cada curva es una forma de pronosticar y cada punto, un tamaño de colchón (z, de −1 a 3 veces el error del artículo en validación). Más abajo y a la izquierda es mejor: menos venta perdida y menos sobrante; la estrella es el pronóstico perfecto. Los círculos marcan el 95 % de servicio, donde los tres pierden lo mismo (1,09 M US$) y solo cambia el sobrante. Ese 95 % es demanda atendida en dinero, no el nivel de servicio por ciclo: por eso el CatBoost lo alcanza con z ≈ 0 y el seasonal naive necesita z = 0,71. Encadenado: los 13 periodos pronosticados de una vez al inicio del año, cada uno a partir del anterior."
-        en: "Each curve is one way of forecasting and each point, one buffer size (z, from −1 to 3 times the item’s validation error). Lower and further left is better: fewer lost sales and less surplus; the star is the perfect forecast. The circles mark 95% service, where all three lose the same (US$1.09M) and only the surplus changes. That 95% is demand met in money, not the cycle service level: that is why CatBoost reaches it with z ≈ 0 while the seasonal naive needs z = 0.71. Chained: the 13 periods forecast all at once at the start of the year, each from the previous one."
+        es: "Cada curva es una forma de pronosticar y cada punto, un tamaño de colchón (z, de −1 a 3 veces el error del artículo en validación). Más abajo y a la izquierda es mejor: menos venta perdida y menos sobrante; la estrella es el pronóstico perfecto. Los círculos marcan el 95 % de demanda atendida, donde los tres pierden lo mismo (1,09 M US$) y solo cambia el sobrante. Ese 95 % es demanda atendida en dinero, no el nivel de servicio por ciclo: por eso el CatBoost lo alcanza con z ≈ 0 y el seasonal naive necesita z = 0,71. Encadenado: los 13 periodos pronosticados de una vez al inicio del año, cada uno a partir del anterior."
+        en: "Each curve is one way of forecasting and each point, one buffer size (z, from −1 to 3 times the item’s validation error). Lower and further left is better: fewer lost sales and less surplus; the star is the perfect forecast. The circles mark 95% of demand met, where all three lose the same (US$1.09M) and only the surplus changes. That 95% is demand met in money, not the cycle service level: that is why CatBoost reaches it with z ≈ 0 while the seasonal naive needs z = 0.71. Chained: the 13 periods forecast all at once at the start of the year, each from the previous one."
       figuras:
         - archivo: ./demand-driven-replenishment/fig-08-impacto.webp
           nombre_ventana: fig-08-impacto.webp
@@ -286,7 +288,7 @@ tecnico:
         - { es: WAPE ocasionales, en: WAPE occasional }
         - { es: WAPE total, en: Total WAPE }
         - WRMSSE
-        - { es: Exceso al 95 % de servicio, en: Surplus at 95% service }
+        - { es: Exceso al 95 % de demanda atendida, en: Surplus at 95% of demand met }
       filas:
         - - { es: CatBoost renovado cada mes, en: CatBoost refreshed monthly }
           - { es: "7,5 %", en: "7.5%" }
@@ -326,8 +328,8 @@ tecnico:
       es: Reponer los Vitales con el CatBoost global renovado cada mes; el encadenado a 13 periodos sirve para planear, no para reponer.
       en: Restock the Vital items with the global CatBoost refreshed every month; the 13-period chained forecast is for planning, not for restocking.
     por_que:
-      es: "Renovado cada mes, reduce el error a la mitad frente a repetir el año anterior y, al 95 % de servicio, deja 3,28 M US$ menos de inventario sobrante (a precio de venta, estimado; 15 % de la demanda del año). Mejora en 490 de los 517 Vitales, y los 27 que empeoran lo hacen por montos pequeños. Frente al encadenado ahorra otros 2,27 M US$ (a precio de venta, estimado); el encadenado queda peor que el naive en 143 artículos."
-      en: "Refreshed monthly, it halves the error against repeating last year and, at 95% service, leaves US$3.28M less surplus stock (at retail price, estimated; 15% of the year's demand). It improves 490 of the 517 Vital items, and the 27 that get worse do so by small amounts. Against the chained forecast it saves another US$2.27M (at retail price, estimated); the chained forecast does worse than the naive on 143 items."
+      es: "Renovado cada mes, reduce el error a la mitad frente a repetir el año anterior (no se comparó con repetir el periodo anterior, que usa la misma información reciente) y, al 95 % de demanda atendida, deja 3,28 M US$ menos de inventario sobrante (a precio de venta, estimado; 15 % de la demanda del año). Mejora en 490 de los 517 Vitales, y los 27 que empeoran lo hacen por montos pequeños. Frente al encadenado, el sobrante es 2,27 M US$ menor (a precio de venta, estimado); el encadenado queda peor que el naive en 143 artículos."
+      en: "Refreshed monthly, it halves the error against repeating last year (it was not compared with repeating the previous period, which uses the same recent information) and, meeting 95% of demand, leaves US$3.28M less surplus stock (at retail price, estimated; 15% of the year's demand). It improves 490 of the 517 Vital items, and the 27 that get worse do so by small amounts. Against the chained forecast, surplus is US$2.27M lower (at retail price, estimated); the chained forecast does worse than the naive on 143 items."
   limites:
     - es: "Las cifras en dinero son una estimación histórica a precio de venta, no ganancia: los datos no traen costo ni margen. En los periodos con quiebre se usa la demanda reconstruida; la venta registrada queda 9,3 % por debajo de ella (15,6 % en los Vitales ocasionales), una cifra distinta del WAPE."
       en: "The money figures are a historical estimate at retail price, not profit: the data has no cost or margin. Stock-out periods use reconstructed demand; recorded sales fall 9.3% short of it (15.6% for occasional Vital items), a figure unrelated to the WAPE."
