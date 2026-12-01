@@ -46,13 +46,12 @@ descargas:
 
 tv:
   video:
-    # Video de ejemplo; se reemplaza por el video de la historia de José.
-    url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
-    duracion: "1:30"
+    url: https://youtu.be/OpfsIp8wJjI
+    duracion: "1:48"
     poster: ./img/tv-poster.webp
   subtitulo:
-    es: Mi historia en noventa segundos, con subtítulos.
-    en: My story in ninety seconds, with subtitles.
+    es: Soltar para volar, mi historia en menos de dos minutos.
+    en: Letting go to fly, my story in under two minutes.
 
 inicio:
   titulo_proyectos:
@@ -107,11 +106,11 @@ principios:
       es: Antes de abrir los datos, escribo en una línea qué decisión van a cambiar. Lo aprendí revisando fallas en hangares.
       en: Before opening the data, I write in one line which decision it will change. I learned it reviewing failures in hangars.
   - titulo:
-      es: Lo simple que se entiende
-      en: Simple and understood
+      es: Si no se entiende, no sirve
+      en: If it is not understood, it is useless
     texto:
-      es: Un modelo que nadie entiende no se usa. Prefiero uno un poco peor que la gente pueda discutir.
-      en: A model nobody understands is not used. I prefer a slightly worse one that people can argue with.
+      es: De nada sirve un modelo complejo o un análisis brillante si no se es capaz de explicarlo para que cualquier audiencia lo entienda. Lo que no se entiende no genera valor.
+      en: A complex model or a brilliant analysis is worthless if it cannot be explained so any audience understands it. What is not understood creates no value.
   - titulo:
       es: Decir lo que no sé
       en: Say what I don't know

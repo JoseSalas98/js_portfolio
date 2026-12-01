@@ -152,8 +152,8 @@ const capitulos = defineCollection({
     z.object({
       numero: z.number().int().min(1).max(99),
       titulo: texto,
-      lugar: texto,
-      anio: z.union([z.number().int(), z.string().min(1)]),
+      /** Línea breve bajo el título, en el lomo del casete. */
+      bajada: texto,
       medio: z.discriminatedUnion('tipo', [
         z.object({ tipo: z.literal('imagen'), archivo: image(), alt: texto }),
         z.object({ tipo: z.literal('video'), url: urlYouTube, poster: image(), alt: texto }),

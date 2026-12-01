@@ -1,22 +1,21 @@
-# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
 numero: 4
 titulo:
-  es: Primer equipo de datos
-  en: First data team
-lugar:
-  es: Empresa de logística
-  en: Logistics company
-anio: "2021"
+  es: Lo que hago hoy
+  en: What I do today
+bajada:
+  es: "Pronósticos, cartera y agentes de IA"
+  en: "Forecasts, collections, AI agents"
 medio:
-  tipo: imagen
-  archivo: ./img/cap04.webp
+  tipo: video
+  url: https://youtu.be/RJF_8LBgKTY
+  poster: ./img/cap04.webp
   alt:
-    es: Ilustración de relleno del capítulo 4.
-    en: Placeholder illustration for chapter 4.
+    es: "Portada del capítulo 4: Lo que hago hoy, con una gráfica de barras y la cifra 3,28 M US$."
+    en: "Chapter 4 cover: What I do today, with a bar chart and the figure US$3.28M."
 texto:
-  es: Trabajé con personas que no eran técnicas y aprendí a explicar un modelo en una página.
-  en: I worked with non-technical people and learned to explain a model on one page.
+  es: "Hago pronósticos de demanda, recuperación de cartera y agentes de IA. Dicho en simple: cuánto pedir, cuánto vas a recuperar y qué merece tu atención primero."
+  en: "I build demand forecasts, collections recovery models and AI agents. Put simply: how much to order, how much you will recover and what deserves your attention first."
 aprendizaje:
-  es: Si no se entiende, no se usa.
-  en: If it is not understood, it is not used.
+  es: "Un resultado sirve si la gerencia lo entiende y el equipo lo puede auditar."
+  en: "Useful if management gets it and the team can audit it."
 abre_por_defecto: false
