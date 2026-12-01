@@ -102,6 +102,7 @@ const ui = {
   'perfil.formacion': { es: 'FORMACIÓN', en: 'EDUCATION' },
   'perfil.foco': { es: 'FOCO', en: 'FOCUS' },
   'perfil.idiomas': { es: 'IDIOMAS', en: 'LANGUAGES' },
+  'perfil.disponible': { es: 'BUSCO', en: 'OPEN TO' },
   'perfil.linkedin': { es: 'LinkedIn ↗', en: 'LinkedIn ↗' },
 
   'filtros.todas': { es: 'Todos', en: 'All' },
