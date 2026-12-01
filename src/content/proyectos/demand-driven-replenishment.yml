@@ -11,7 +11,7 @@ categoria:
 nombre:
   es: Modelo de reposición por pronóstico de demanda
   en: Demand Driven Replenishment
-individual: true
+individual: false
 # Hay tablero publicado (enlaces.herramienta); su video de uso se agrega al tenerlo.
 tiene_herramienta: true
 
