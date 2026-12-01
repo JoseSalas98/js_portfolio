@@ -46,9 +46,7 @@ const total = nn(lista.length);
                       <span class="lomo__titulo">
                         {tui('historia.cap', idioma)} {nn(n)} · {t(c.data.titulo, idioma)}
                       </span>
-                      <span class="lomo__lugar mono">
-                        {t(c.data.lugar, idioma)} · {c.data.anio}
-                      </span>
+                      <span class="lomo__bajada mono">{t(c.data.bajada, idioma)}</span>
                     </span>
                     <span class="lomo__carrete" aria-hidden="true" />
                   </button>
@@ -83,9 +81,7 @@ const total = nn(lista.length);
                           <span>
                             {tui('historia.cap', idioma)} {n} ▶
                           </span>
-                          <span>
-                            {t(d.lugar, idioma)} · {d.anio}
-                          </span>
+                          <span>SP</span>
                         </div>
                       </Pantalla>
                     </div>
@@ -181,7 +177,7 @@ const total = nn(lista.length);
     text-decoration: underline;
   }
   .lomo__titulo,
-  .lomo__lugar {
+  .lomo__bajada {
     max-width: 100%;
     overflow: hidden;
     white-space: nowrap;
@@ -190,7 +186,7 @@ const total = nn(lista.length);
   .lomo__titulo {
     font: 800 16px/1.2 var(--f-titulos);
   }
-  .lomo__lugar {
+  .lomo__bajada {
     flex: none;
     font-size: 14px;
     color: var(--texto-suave);
@@ -204,25 +200,44 @@ const total = nn(lista.length);
   .panel__marco {
     padding: 14px 14px 0;
   }
+  /* Tubo de TV antigua: un poco más alto que el video, que va completo al centro
+     con franjas oscuras arriba y abajo; el rótulo VHS vive en la franja de arriba. */
   .videoteca :global(.panel__pantalla) {
     position: relative;
-    height: 330px;
+    aspect-ratio: 16 / 11;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: inset 0 0 0 2px #1a1512;
   }
-  .videoteca :global(.video-ligero),
-  .videoteca :global(.video-ligero__marco) {
-    height: 100%;
-    aspect-ratio: auto;
+  .videoteca :global(.panel__pantalla::after) {
+    z-index: 3;
+    background-image:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  }
+  .panel:has(video-ligero[data-reproduciendo]) :global(.panel__pantalla::after) {
+    display: none;
+  }
+  .videoteca :global(.video-ligero) {
+    width: 100%;
   }
   .videoteca :global(.panel__imagen),
   .videoteca :global(.video-ligero__poster) {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
     object-fit: cover;
-    opacity: 0.55;
+    opacity: 0.85;
+    filter: saturate(0.85) contrast(1.05);
   }
   .panel__vhs {
     position: absolute;
-    inset: 12px 16px auto;
+    inset: 0 16px auto;
+    /* Franja superior: (11 − 9) / 2 = 1/11 del alto del tubo. */
+    height: calc(100% / 11);
+    align-items: center;
     display: flex;
     justify-content: space-between;
     gap: 12px;
@@ -243,12 +258,21 @@ const total = nn(lista.length);
   .panel__titulo {
     font: 900 26px/1.15 var(--f-titulos);
   }
+  /* Mismo alto en todos los capítulos: el texto ocupa siempre 3 líneas y la frase 1,
+     para que al cambiar de cinta nada salte. */
   .panel__cuerpo {
     font-size: 16px;
     line-height: 1.55;
     color: var(--texto-suave);
+    height: calc(3 * 1.55em);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
   }
   .panel__aprendizaje {
+    min-height: calc(1.4em + 24px);
     padding: 12px 14px;
     background: var(--crema);
     border-left: 4px solid var(--oxido);
@@ -284,6 +308,17 @@ const total = nn(lista.length);
     color: var(--texto-suave);
   }
 
+  /* Escritorio angosto: el panel es más estrecho, se reservan 4 líneas y 2 para la frase. */
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .panel__cuerpo {
+      height: calc(4 * 1.55em);
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+    }
+    .panel__aprendizaje {
+      min-height: calc(2 * 1.4em + 24px);
+    }
+  }
   @media (max-width: 1023.98px) {
     .videoteca__grilla {
       grid-template-columns: minmax(0, 1fr);
@@ -320,10 +355,6 @@ const total = nn(lista.length);
     .lomo__titulo {
       font-size: 15px;
     }
-    .videoteca :global(.panel__pantalla) {
-      height: auto;
-      aspect-ratio: 4 / 3;
-    }
     .panel__marco {
       padding: 8px 8px 0;
     }
@@ -332,6 +363,17 @@ const total = nn(lista.length);
     }
     .panel__titulo {
       font-size: 22px;
+    }
+    .panel__cuerpo {
+      height: calc(6 * 1.55em);
+      -webkit-line-clamp: 6;
+      line-clamp: 6;
+    }
+    .panel__aprendizaje {
+      min-height: calc(2 * 1.4em + 24px);
+    }
+    .panel__vhs {
+      font-size: 12px;
     }
     .panel__navegacion {
       flex-wrap: wrap;
