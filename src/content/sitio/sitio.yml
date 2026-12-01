@@ -8,18 +8,18 @@ persona:
     en: Data Scientist · ML / AI Engineer
   especialidad:
     es: Un modelo que no cambia ninguna decisión es decoración de oficina. Déjame mostrarte cómo los míos mueven la aguja.
-    en: A model that changes no decision is office decoration. Let me show you how mine move the needle.
+    en: A model that doesn't change a decision is just office decor. Let me show you how mine move the needle.
   # Credibilidad bajo la frase (opcional): la primera línea es el encabezado y cada
   # línea siguiente es un logro, en su propia línea.
   trayectoria:
     es: |-
       En 6 años con datos:
-      Error de pronóstico (MAPE) de 22 % a 7,6 % y de 18 % a 5 %
+      Error de pronóstico (MAPE) de 22 % a 7,6 % en una financiera y de 18 % a 5 % en TP
       NLP con Azure OpenAI: ~4.000 llamadas al mes en producción
       Riesgo crediticio y segmentación (Gini > 0,50 y 0,60) con MLflow
     en: |-
       In 6 years with data:
-      Cut forecast error (MAPE) from 22% to 7.6% and from 18% to 5%
+      Cut forecast error (MAPE) from 22% to 7.6% at a consumer lender and from 18% to 5% at TP
       NLP with Azure OpenAI: ~4,000 calls a month in production
       Credit risk and segmentation (Gini above 0.50 and 0.60) with MLflow
 
@@ -55,7 +55,7 @@ tv:
     poster: ./img/tv-poster.webp
   subtitulo:
     es: Soltar para volar, mi historia en menos de dos minutos.
-    en: Letting go to fly, my story in under two minutes.
+    en: "Let go and take off: my story in under two minutes (in Spanish)."
 
 inicio:
   titulo_proyectos:
@@ -79,7 +79,7 @@ historia:
     en: I started among airplanes and ended up among data. On both sides I learned to ask why before touching anything.
   nota_contexto:
     es: La cuento por capítulos porque cada cambio me dejó una forma de trabajar.
-    en: I tell it in chapters because each change left me with a way of working.
+    en: I tell it in chapters because each change taught me a way of working. The videos are in Spanish, with Spanish subtitles.
   titulo_capitulos:
     es: Cinco cintas, un mismo hilo
     en: Five tapes, one thread
@@ -120,7 +120,7 @@ principios:
       en: Before opening the data, I write in one line which decision it will change. I learned it reviewing failures in hangars.
   - titulo:
       es: Si no se entiende, no sirve
-      en: If it is not understood, it is useless
+      en: If no one understands it, it's useless
     texto:
       es: De nada sirve un modelo complejo o un análisis brillante si no se es capaz de explicarlo para que cualquier audiencia lo entienda. Lo que no se entiende no genera valor.
       en: A complex model or a brilliant analysis is worthless if it cannot be explained so any audience understands it. What is not understood creates no value.
