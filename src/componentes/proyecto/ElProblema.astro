@@ -14,8 +14,8 @@ interface Props {
 const { proyecto, idioma, numero } = Astro.props;
 const p = proyecto.data;
 const v = p.video_problema;
-// Título con la duración real, redondeada a minutos (5:34 → «en 6 minutos»).
-const minutos = v ? Math.max(1, Math.round(segundos(v.duracion) / 60)) : 0;
+// Título con la duración real, redondeada hacia arriba (5:34 → «en menos de 6 minutos»).
+const minutos = v ? Math.max(1, Math.ceil(segundos(v.duracion) / 60)) : 0;
 const titulo = minutos <= 1 ? tui('titulo.problema-uno', idioma) : tui('titulo.problema', idioma).replace('{n}', String(minutos));
 ---
 {v && (

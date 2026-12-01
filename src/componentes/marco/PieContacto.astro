@@ -18,7 +18,6 @@ const anio = new Date().getFullYear();
     <div class="pie__principal">
       <p class="pie__etiqueta mono">{tui('pie.contacto', idioma)}</p>
       <h2 class="pie__llamado">{t(datos.contacto.llamado, idioma)}</h2>
-      <p class="pie__disponible mono"><span class="pie__punto" aria-hidden="true"></span>{t(datos.contacto.disponibilidad, idioma)} · {t(datos.contacto.ciudad, idioma)}</p>
       <a class="pie__correo mono" href={`mailto:${datos.contacto.correo}`}>{datos.contacto.correo}</a>
       <Boton href={`mailto:${datos.contacto.correo}`} class="pie__boton">
         <Icono nombre="avion" tamano={18} />{tui('pie.escribeme', idioma)}
@@ -80,22 +79,6 @@ const anio = new Date().getFullYear();
     font-size: 44px;
     line-height: 1.08;
     max-width: 14ch;
-  }
-  .pie__disponible {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 15px;
-    color: var(--estela);
-  }
-  .pie__punto {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    margin-top: 0.4em;
-    border-radius: 50%;
-    background: #8FA05A;
-    box-shadow: 0 0 0 3px rgba(143, 160, 90, 0.25);
   }
   .pie__correo {
     font-size: 22px;
