@@ -9,14 +9,19 @@ persona:
   especialidad:
     es: Un modelo que no cambia ninguna decisión es decoración de oficina. Déjame mostrarte cómo los míos mueven la aguja.
     en: A model that changes no decision is office decoration. Let me show you how mine move the needle.
-  # Credibilidad bajo la frase (opcional). Cada línea del texto se muestra en su propia línea.
+  # Credibilidad bajo la frase (opcional): la primera línea es el encabezado y cada
+  # línea siguiente es un logro, en su propia línea.
   trayectoria:
     es: |-
-      6 años con datos · Remoto
-      Aviación y BPO: finanzas, salud, retención de clientes, moderación
+      En 6 años con datos:
+      Error de pronóstico (MAPE) de 22 % a 7,6 % y de 18 % a 5 %
+      NLP con Azure OpenAI: ~4.000 llamadas al mes en producción
+      Riesgo crediticio y segmentación (Gini > 0,50 y 0,60) con MLflow
     en: |-
-      6 years in data · Remote
-      Aviation & outsourcing (BPO): finance, health, retention, moderation
+      In 6 years with data:
+      Cut forecast error (MAPE) from 22% to 7.6% and from 18% to 5%
+      NLP with Azure OpenAI: ~4,000 calls a month in production
+      Credit risk and segmentation (Gini above 0.50 and 0.60) with MLflow
 
 contacto:
   correo: josesalasbolivar98@gmail.com

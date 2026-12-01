@@ -36,8 +36,8 @@ const cv = await cvPara(idioma);
         {
           persona.trayectoria && (
             <p class="hero__trayectoria mono">
-              {/* Primera línea (años · modalidad) destacada; el resto, sectores. */}
-              {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span>{linea}</span>))}
+              {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
+              {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
             </p>
           )
         }
@@ -113,6 +113,16 @@ const cv = await cvPara(idioma);
   .hero__trayectoria strong {
     color: var(--tinta);
     font-weight: 700;
+  }
+  .hero__logro {
+    position: relative;
+    padding-left: 1.2em;
+  }
+  .hero__logro::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--oxido);
   }
   .hero__botones {
     display: flex;
