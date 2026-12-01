@@ -1,6 +1,5 @@
 # Datos personales y textos generales del sitio.
 # Todo texto admite `texto` (solo español) o `{ es: ..., en: ... }`.
-# CONTENIDO DE EJEMPLO: José lo reemplaza con sus datos reales.
 
 persona:
   nombre: José Salas
@@ -13,10 +12,10 @@ persona:
   # Credibilidad bajo la frase (opcional). Cada línea del texto se muestra en su propia línea.
   trayectoria:
     es: |-
-      7 años con datos · Remoto
+      6 años con datos · Remoto
       Aviación y BPO: finanzas, salud, retención de clientes, moderación
     en: |-
-      7 years in data · Remote
+      6 years in data · Remote
       Aviation & outsourcing (BPO): finance, health, retention, moderation
 
 contacto:
@@ -25,8 +24,8 @@ contacto:
     es: ¿Qué decisión necesitas tomar con datos?
     en: What decision do you need to make with data?
   ciudad:
-    es: Ciudad de ejemplo, País
-    en: Sample City, Country
+    es: Cali, Colombia
+    en: Cali, Colombia
   disponibilidad:
     es: Disponible para proyectos nuevos
     en: Open to new projects
@@ -85,17 +84,26 @@ historia:
 
 perfil:
   base:
-    es: Ciudad de ejemplo, País
-    en: Sample City, Country
+    es: Cali, Colombia · Remoto
+    en: Cali, Colombia · Remote
+  # Una titulación por línea, como en el CV.
   formacion:
-    es: Ingeniería aeronáutica · Maestría en ciencia de datos
-    en: Aeronautical engineering · MSc in data science
+    es: |-
+      Ingeniería de Datos e IA (en curso)
+      Bootcamp Data Science, Henry
+      Diplomatura en Gestión Industrial
+      TSU en Mantenimiento Aeronáutico
+    en: |-
+      Data Engineering and AI (in progress)
+      Data Science Bootcamp, Henry
+      Diploma in Industrial Management
+      Associate degree in Aircraft Maintenance
   foco:
     es: Modelos interpretables y pronóstico
     en: Interpretable models and forecasting
   idiomas:
-    es: Español (nativo) · Inglés (avanzado)
-    en: Spanish (native) · English (advanced)
+    es: Español (nativo) · Inglés (B1)
+    en: Spanish (native) · English (B1)
   linkedin: https://www.linkedin.com/in/josesalasbolivar/
 
 principios:

@@ -24,7 +24,7 @@ const filas = [
       filas.map(([clave, valor]) => (
         <div class="perfil__fila">
           <dt>{clave}</dt>
-          <dd>{valor}</dd>
+          <dd>{valor.split('\n').map((linea) => <span class="perfil__linea">{linea}</span>)}</dd>
         </div>
       ))
     }
@@ -52,6 +52,13 @@ const filas = [
   }
   .perfil__fila dd {
     margin: 0;
+  }
+  /* Cada línea del texto (p. ej. cada titulación) va en su propia línea. */
+  .perfil__linea {
+    display: block;
+  }
+  .perfil__linea + .perfil__linea {
+    margin-top: 6px;
   }
   .perfil__botones {
     padding: 0 18px 18px;
