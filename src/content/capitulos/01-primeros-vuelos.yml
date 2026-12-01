@@ -18,4 +18,4 @@ texto:
 aprendizaje:
   es: "Un dato vale cuando cambia una decisión."
   en: "Data is worth it when it changes a decision."
-abre_por_defecto: false
+abre_por_defecto: true
