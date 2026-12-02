@@ -120,6 +120,9 @@ const ui = {
   'pie.cv': { es: 'CV en PDF ↓', en: 'CV in PDF ↓' },
   'pie.arriba': { es: 'volver arriba ↑', en: 'back to top ↑' },
   'pie.lema': { es: '# keep calm and ask why.', en: '# keep calm and ask why.' },
+  'pie.musica': { es: 'Música', en: 'Music' },
+  'pie.musicaDe': { es: 'de', en: 'by' },
+  'pie.musicaVia': { es: 'vía', en: 'via' },
 
   'ruta.inicio': { es: '← inicio', en: '← home' },
   'ruta.proyectos': { es: 'proyectos', en: 'projects' },
