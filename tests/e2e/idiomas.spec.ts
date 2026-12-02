@@ -38,8 +38,8 @@ test.describe('Inglés y selector de idioma (US8)', () => {
   test('el selector de versión se queda en /en/ y el proyecto se lee en inglés', async ({ page }) => {
     await page.goto(`/en/proyectos/${SLUG_PROYECTO}/`);
     await expect(page.locator('.version__pastilla').getByRole('link', { name: 'Technical summary' })).toHaveAttribute('href', `/en/proyectos/${SLUG_PROYECTO}/tecnico/`);
-    await expect(page.locator('h1')).toHaveText('Demand Driven Replenishment');
-    await expect(page.locator('.cabecera__tipo')).toHaveText('2026 · Solo project · Forecasting');
+    await expect(page.locator('h1')).toHaveText('Demand-Driven Replenishment');
+    await expect(page.locator('.cabecera__tipo')).toHaveText('2026 · Forecasting');
     await expect(page.locator('.ficha')).toContainText('November · 2026');
   });
 });
