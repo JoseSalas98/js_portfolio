@@ -5,7 +5,10 @@
 class VideoLigero extends HTMLElement {
   connectedCallback(): void {
     const boton = this.querySelector<HTMLButtonElement>('[data-video-boton]');
-    boton?.addEventListener('click', () => this.cargar(), { once: true });
+    // Sin `once`: tras detener() el mismo botón vuelve a reproducir.
+    boton?.addEventListener('click', () => {
+      if (!this.cargado) this.cargar();
+    });
     // Toda la pantalla reproduce, no solo el botón del centro (el botón sigue siendo el control accesible).
     this.querySelector<HTMLElement>('[data-video-marco]')?.addEventListener('click', (evento) => {
       if (this.cargado || (evento.target as Element).closest('a, button')) return;
@@ -50,6 +53,13 @@ class VideoLigero extends HTMLElement {
     this.setAttribute('data-reproduciendo', '');
     iframe.focus();
     this.dispatchEvent(new CustomEvent('video-ligero:play', { bubbles: true, detail: { tv: this.hasAttribute('data-tv') } }));
+  }
+
+  /** Corta el sonido quitando el reproductor; vuelve el póster y el botón de reproducir. */
+  detener(): void {
+    if (!this.cargado) return;
+    this.querySelector('iframe')?.remove();
+    this.removeAttribute('data-reproduciendo');
   }
 }
 

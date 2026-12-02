@@ -559,4 +559,5 @@ que la página (y el proyecto, si aplica) se conserva.
 - **Historia de la TV** (aclarado con José, opción A): es un video de YouTube con su propio audio
   y subtítulos. Su URL, duración y la línea de subtítulo visible previa se definen en los datos del
   sitio.
-- **Música y TV a la vez**: si la música ambiente suena y se reproduce la TV, la música se pausa.
+- **Música y video a la vez**: si la música ambiente suena y se reproduce un video (la TV, un
+  capítulo de Mi historia o el video de un proyecto), la música se pausa.
