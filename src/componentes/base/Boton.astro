@@ -1,0 +1,59 @@
+---
+/** Botón con bisel. Renderiza <a> si recibe href; si no, <button>. */
+interface Props {
+  href?: string;
+  tipo?: 'primario' | 'oscuro' | 'normal';
+  descarga?: boolean;
+  externo?: boolean;
+  class?: string;
+  [atributo: string]: unknown;
+}
+const { href, tipo = 'normal', descarga = false, externo = false, class: clase, ...resto } = Astro.props;
+const clases = ['boton', 'bisel', `boton--${tipo}`, clase];
+---
+{
+  href ? (
+    <a
+      href={href}
+      class:list={clases}
+      download={descarga ? '' : undefined}
+      target={externo ? '_blank' : undefined}
+      rel={externo ? 'noopener' : undefined}
+      {...resto}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class:list={clases} {...resto}>
+      <slot />
+    </button>
+  )
+}
+<style>
+  .boton {
+    min-height: 48px;
+    min-width: 44px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--panel);
+    color: var(--tinta);
+    font: 700 15px/1.2 var(--f-texto);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .boton:active {
+    border-color: var(--bisel-oscuro) var(--bisel-claro) var(--bisel-claro) var(--bisel-oscuro);
+  }
+  .boton--primario {
+    background: var(--oxido);
+    color: var(--texto-claro);
+  }
+  .boton--oscuro {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+</style>

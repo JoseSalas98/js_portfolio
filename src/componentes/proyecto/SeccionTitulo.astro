@@ -1,0 +1,32 @@
+---
+/** Etiqueta mono numerada + h2 de las secciones de proyecto. */
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  id: string;
+  /** Posición de la sección en la página (1, 2, 3…); se muestra como "01 · ETIQUETA". */
+  numero?: number;
+}
+const { etiqueta, titulo, id, numero } = Astro.props;
+---
+<div class="seccion-titulo">
+  <p class="etiqueta-seccion">{numero ? `${String(numero).padStart(2, '0')} · ${etiqueta}` : etiqueta}</p>
+  <h2 id={id}>{titulo}</h2>
+</div>
+<style>
+  .seccion-titulo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .seccion-titulo h2 {
+    font-size: 34px;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 767.98px) {
+    .seccion-titulo h2 {
+      font-size: 28px;
+    }
+  }
+</style>

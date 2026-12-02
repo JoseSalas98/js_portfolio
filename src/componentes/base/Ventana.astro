@@ -1,0 +1,19 @@
+---
+/** Ventana tipo Windows 95: barra de título con nombre de archivo y tres botoncitos. */
+interface Props {
+  archivo: string;
+  variante?: 'oxido' | 'oliva' | 'oscura';
+  etiqueta?: 'section' | 'div' | 'figure' | 'article';
+  class?: string;
+  id?: string;
+  'aria-labelledby'?: string;
+}
+const { archivo, variante = 'oxido', etiqueta: Etiqueta = 'div', class: clase, ...resto } = Astro.props;
+---
+<Etiqueta class:list={['ventana', 'bisel', `ventana--${variante}`, clase]} {...resto}>
+  <div class="ventana__barra">
+    <span class="ventana__archivo">{archivo}</span>
+    <span class="ventana__botones" aria-hidden="true"><span class="bisel"></span><span class="bisel"></span><span class="bisel"></span></span>
+  </div>
+  <div class="ventana__cuerpo"><slot /></div>
+</Etiqueta>

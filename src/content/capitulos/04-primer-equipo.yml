@@ -1,0 +1,21 @@
+numero: 4
+titulo:
+  es: Lo que hago hoy
+  en: What I do today
+bajada:
+  es: "Pronósticos, cartera y agentes de IA"
+  en: "Forecasts, collections, AI agents"
+medio:
+  tipo: video
+  url: https://youtu.be/RJF_8LBgKTY
+  poster: ./img/cap04.webp
+  alt:
+    es: "Portada del capítulo 4: Lo que hago hoy, con una gráfica de barras y la cifra 3,28 M US$."
+    en: "Chapter 4 cover: What I do today, with a bar chart and the figure US$3.28M."
+texto:
+  es: "Hago pronósticos de demanda, recuperación de cartera y agentes de IA. Dicho en simple: cuánto pedir, cuánto vas a recuperar y qué merece tu atención primero."
+  en: "I build demand forecasts, collections recovery models and AI agents. Put simply: how much to order, how much you will recover and what deserves your attention first."
+aprendizaje:
+  es: "Un resultado sirve si la gerencia lo entiende y el equipo lo puede auditar."
+  en: "A result is only useful if management gets it and the team can audit it."
+abre_por_defecto: false

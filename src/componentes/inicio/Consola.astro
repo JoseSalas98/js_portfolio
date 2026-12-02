@@ -1,0 +1,124 @@
+---
+/** Ventana keep_calm.exe con el lema escrito letra por letra (research R9). */
+import Ventana from '../base/Ventana.astro';
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+---
+<Ventana archivo="keep_calm.exe" class="consola">
+  <div class="consola__marco">
+    <div class="consola__pantalla hundido">
+      <p class="consola__linea1 mono"><span class="escribir escribir--1">&gt; assert understood(problem)</span></p>
+      <p class="consola__linea2 mono">
+        <span class="escribir escribir--2"># Keep calm and ask{' '}<mark class="consola__why">why</mark>.</span><span class="consola__cursor" aria-hidden="true"></span>
+      </p>
+    </div>
+  </div>
+  <div class="consola__estado mono">
+    <span>{tui('consola.listo', idioma)}</span>
+  </div>
+</Ventana>
+<style>
+  .consola__marco {
+    padding: 16px;
+  }
+  .consola__pantalla {
+    background: var(--tinta);
+    padding: 24px 24px 28px;
+  }
+  .consola__linea1 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--estela);
+  }
+  .consola__linea2 {
+    display: flex;
+    align-items: center;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--crema);
+    white-space: nowrap;
+  }
+  .consola__why {
+    background: none;
+    color: var(--acento-oscuro);
+  }
+  .consola__cursor {
+    display: inline-block;
+    width: 16px;
+    height: 38px;
+    margin-left: 6px;
+    background: #F3D9C2;
+    flex: none;
+  }
+  .escribir {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .consola__estado {
+    min-height: 26px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--etiqueta);
+    font-size: 14px;
+    color: var(--texto-suave);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .escribir--1 {
+      width: 0;
+      animation: escribir 1.4s steps(28, end) 0.3s forwards;
+    }
+    .escribir--2 {
+      width: 0;
+      animation: escribir2 1.3s steps(24, end) 1.9s forwards;
+    }
+    .consola__cursor {
+      animation: parpadeo 1s steps(1, end) infinite;
+    }
+  }
+  @keyframes escribir {
+    to {
+      width: 28ch;
+    }
+  }
+  @keyframes escribir2 {
+    to {
+      width: calc(24ch + 6px);
+    }
+  }
+  @keyframes parpadeo {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .consola__linea1 {
+      font-size: 15px;
+    }
+    .consola__linea2 {
+      font-size: clamp(16px, 5.4vw, 38px);
+    }
+    .consola__cursor {
+      width: 10px;
+      height: 1.1em;
+    }
+    .consola__pantalla {
+      padding: 18px 14px 20px;
+    }
+    .consola__marco {
+      padding: 10px;
+    }
+  }
+</style>

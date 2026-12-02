@@ -1,0 +1,83 @@
+---
+import SeccionTitulo from './SeccionTitulo.astro';
+import VentanaVideo from './VentanaVideo.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { segundos } from '../../lib/esquemas';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+  numero: number;
+}
+const { proyecto, idioma, numero } = Astro.props;
+const p = proyecto.data;
+const v = p.video_uso;
+---
+{
+  p.tiene_herramienta && v && (
+    <section class="usalo" aria-labelledby="usalo-titulo" data-usalo>
+      <div class="contenedor usalo__interior">
+        <SeccionTitulo etiqueta={tui('seccion.usalo', idioma)} numero={numero} titulo={tui('titulo.usalo', idioma)} id="usalo-titulo" />
+        <VentanaVideo
+          archivo="como_usarla.avi"
+          videoId={v.url.id}
+          titulo={`${tui('titulo.usalo', idioma)} · ${t(p.nombre, idioma)}`}
+          poster={v.poster ?? p.miniatura}
+          posterAlt={t(p.miniatura_alt, idioma)}
+          duracion={v.duracion}
+          idioma={idioma}
+          domId="video-uso"
+          subtitulosIncrustados={v.subtitulos_incrustados}
+        >
+          <nav class="capitulos-video" aria-label={tui('usalo.capitulos', idioma)}>
+            <ol role="list">
+              {(v.capitulos ?? []).map((c) => (
+                <li>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${v.url.id}&t=${segundos(c.inicio)}s`}
+                    data-video-capitulo
+                    data-inicio={segundos(c.inicio)}
+                    aria-controls="video-uso"
+                  >
+                    <span class="mono">{c.inicio}</span> {t(c.titulo, idioma)}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </VentanaVideo>
+      </div>
+    </section>
+  )
+}
+<style>
+  .usalo {
+    border-top: 1px solid var(--linea);
+  }
+  .usalo__interior {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .capitulos-video {
+    border-top: 1px solid var(--etiqueta);
+    padding: 6px 12px 10px;
+  }
+  .capitulos-video ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+  .capitulos-video a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 15px/1.2 var(--f-texto);
+  }
+  .capitulos-video .mono {
+    font-size: 14px;
+    color: var(--oxido);
+  }
+</style>

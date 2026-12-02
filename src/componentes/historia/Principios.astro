@@ -1,0 +1,72 @@
+---
+import SeccionTitulo from '../proyecto/SeccionTitulo.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { principios, historia } = await sitio();
+---
+<section class="principios" aria-labelledby="principios-titulo">
+  <div class="contenedor principios__interior">
+    <SeccionTitulo etiqueta={tui('seccion.llevo', idioma)} titulo={t(historia.titulo_principios, idioma)} id="principios-titulo" />
+    <ul class="principios__grilla" role="list">
+      {
+        principios.map((p, i) => (
+          <li class="principio" data-principio>
+            <p class="principio__rotulo mono">
+              {tui('historia.principio', idioma)} {String(i + 1).padStart(2, '0')}
+            </p>
+            {p.titulo && <h3 class="principio__titulo">{t(p.titulo, idioma)}</h3>}
+            <p class="principio__texto">{t(p.texto, idioma)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<style>
+  .principios {
+    border-top: 1px solid var(--linea);
+  }
+  .principios__interior {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .principios__grilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .principio {
+    padding: 20px;
+    background: var(--panel);
+    border: 1.5px solid var(--tinta);
+  }
+  .principio__rotulo {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--etiqueta-texto);
+  }
+  .principio__titulo {
+    margin-bottom: 6px;
+    font: 800 19px/1.2 var(--f-titulos);
+  }
+  .principio__texto {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  @media (max-width: 767.98px) {
+    .principios__interior {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+    .principios__grilla {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

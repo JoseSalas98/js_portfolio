@@ -1,0 +1,123 @@
+---
+import SeccionTitulo from './SeccionTitulo.astro';
+import Icono from '../../iconos/Icono.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import type { Proyecto } from '../../lib/contenido';
+
+interface Props {
+  proyecto: Proyecto;
+  idioma: Idioma;
+  numero: number;
+}
+const { proyecto, idioma, numero } = Astro.props;
+const { general } = proyecto.data;
+---
+<section class="camino" aria-labelledby="camino-titulo">
+  <div class="contenedor camino__grilla">
+    <div>
+      <SeccionTitulo etiqueta={tui('seccion.camino', idioma)} numero={numero} titulo={tui('titulo.camino', idioma)} id="camino-titulo" />
+      <p class="camino__texto">{t(general.texto_camino, idioma)}</p>
+    </div>
+    <ol class="etapas" role="list">
+      {
+        general.etapas.map((e, i) => (
+          <li class="etapa">
+            <span class="etapa__nodo" aria-hidden="true">
+              <Icono nombre={e.icono} tamano={22} />
+            </span>
+            <div class="etapa__cuerpo">
+              <h3 class="etapa__titulo">
+                <span class="etapa__numero mono">{String(i + 1).padStart(2, '0')}</span>
+                {t(e.titulo, idioma)}
+              </h3>
+              <p class="etapa__texto">{t(e.texto, idioma)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+<style>
+  .camino {
+    border-top: 1px solid var(--linea);
+  }
+  .camino__grilla {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 64px;
+  }
+  .camino__texto {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+  }
+  .etapa {
+    position: relative;
+    display: flex;
+    gap: 22px;
+    padding-bottom: 30px;
+  }
+  .etapa:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 52px;
+    bottom: -8px;
+    width: 2px;
+    background: var(--tinta);
+  }
+  .etapa__nodo {
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .etapa__cuerpo {
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .etapa__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font: 800 21px/1.2 var(--f-titulos);
+  }
+  .etapa__numero {
+    flex: none;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--etiqueta-texto);
+  }
+  .etapa__texto {
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--texto-suave);
+  }
+  @media (max-width: 1023.98px) {
+    .camino__grilla {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 767.98px) {
+    .camino__grilla {
+      padding-top: 40px;
+      padding-bottom: 32px;
+    }
+    .etapa {
+      gap: 16px;
+    }
+  }
+</style>

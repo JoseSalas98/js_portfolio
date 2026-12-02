@@ -1,0 +1,21 @@
+numero: 5
+titulo:
+  es: Por qué contactarme
+  en: Why contact me
+bajada:
+  es: "Rigor, traducción y criterio"
+  en: "Rigor, translation and judgment"
+medio:
+  tipo: video
+  url: https://youtu.be/KJn7DebaSis
+  poster: ./img/cap05.webp
+  alt:
+    es: "Portada del capítulo 5: ¿Por qué yo?, con rigor, traducción y criterio, y la invitación a hablar."
+    en: "Chapter 5 cover: Why me?, with rigor, translation and judgment, and an invitation to talk."
+texto:
+  es: "Tres razones: rigor de aviación, modelos traducidos a dinero y criterio con la IA. Si tienes datos y una decisión difícil por delante, hablemos."
+  en: "Three reasons: aviation rigor, models translated into money and judgment with AI. If you have data and a hard decision ahead, let's talk."
+aprendizaje:
+  es: "La IA me ayuda a decidir, pero no decide por mí."
+  en: "AI helps me decide, but it does not decide for me."
+abre_por_defecto: false

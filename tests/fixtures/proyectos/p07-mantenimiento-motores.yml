@@ -1,0 +1,53 @@
+# Proyecto de PRUEBA (solo modo PROYECTOS_PRUEBA). No se publica.
+# Usa el formato del primer proyecto real: individual, fuente por dato, tabla y nota en
+# resultados, fila CON IA, y sin videos ni enlaces todavía (lo que falta no se muestra).
+slug: p07-mantenimiento-motores
+fecha: 2025-06-01
+categoria: Clasificación
+nombre:
+  es: Proyecto de prueba 7
+  en: Test project 7
+individual: true
+tiene_herramienta: true
+problema: Problema de prueba número 7.
+resultado: Resultado de prueba número 7.
+stack: [Python, SQL]
+miniatura: ./img/miniatura-2.webp
+miniatura_alt: Miniatura de prueba 7.
+intro_general: Introducción general de prueba.
+intro_tecnica: Introducción técnica de prueba.
+resultado_general: Resultado general de prueba.
+nota_alcance: Nota de alcance de prueba.
+ficha:
+  rol: Científico de datos
+  datos: Datos de prueba
+  stack: Python · SQL · CatBoost
+  con_ia: Claude Code · Spec Kit (la IA guía, yo decido)
+  resultado_tecnico: Métrica 0.9 vs. 0.8 base
+general:
+  texto_camino: Camino de prueba.
+  etapas:
+    - { titulo: Etapa uno, texto: Texto de la etapa uno. }
+    - { titulo: Etapa dos, texto: Texto de la etapa dos. }
+tecnico:
+  etapas:
+    - { titulo: Etapa A, decision: Decisión A., dato_clave: Dato A., fuente: lámina 4 }
+    - { titulo: Etapa B, decision: Decisión B., dato_clave: Dato B., fuente: notebook 03 }
+  resultados:
+    metrica: WAPE
+    valor: "9,3 %"
+    linea_base: "18,4 % (seasonal naive)"
+    ventana: año de prueba
+    fuente: lámina 24
+    tabla:
+      columnas: [Pronóstico, WAPE, Exceso]
+      filas:
+        - [Modelo, "9,3 %", "0,95 M"]
+        - [Base, "18,4 %", "4,23 M"]
+    nota: Nota bajo la tabla de prueba.
+    decision: Decisión de prueba.
+    por_que: Porque es una prueba.
+  limites:
+    - Límite uno.
+    - Límite dos.
+    - Límite tres.

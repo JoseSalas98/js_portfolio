@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import { tui } from '../../i18n/ui';
+import { t, url, type Idioma } from '../../i18n/idioma';
+import { vecinos } from '../../lib/contenido';
+
+interface Props {
+  slug: string;
+  variante: 'general' | 'tecnico';
+  idioma: Idioma;
+}
+const { slug, variante, idioma } = Astro.props;
+const { anterior, siguiente } = await vecinos(slug);
+const ruta = (s: string) => url(idioma, `/proyectos/${s}/${variante === 'tecnico' ? 'tecnico/' : ''}`);
+---
+{
+  (anterior || siguiente) && (
+    <nav class="nav-proyectos" aria-label={tui('navegacion.etiqueta', idioma)}>
+      <div class="contenedor nav-proyectos__interior">
+        {anterior ? (
+          <a class="nav-proyectos__enlace" href={ruta(anterior.data.slug)} rel="prev" data-nav-anterior>
+            <Image src={anterior.data.miniatura} alt="" width={120} height={72} format="webp" class="nav-proyectos__mini" />
+            <span>
+              <span class="nav-proyectos__dir mono">{tui('navegacion.anterior', idioma)}</span>
+              <span class="nav-proyectos__nombre">{t(anterior.data.nombre, idioma)}</span>
+            </span>
+          </a>
+        ) : (
+          <span />
+        )}
+        {siguiente && (
+          <a class="nav-proyectos__enlace nav-proyectos__enlace--sig" href={ruta(siguiente.data.slug)} rel="next" data-nav-siguiente>
+            <span>
+              <span class="nav-proyectos__dir mono">{tui('navegacion.siguiente', idioma)}</span>
+              <span class="nav-proyectos__nombre">{t(siguiente.data.nombre, idioma)}</span>
+            </span>
+            <Image src={siguiente.data.miniatura} alt="" width={120} height={72} format="webp" class="nav-proyectos__mini" />
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}
+<style>
+  .nav-proyectos {
+    border-top: 1.5px solid var(--tinta);
+  }
+  .nav-proyectos__interior {
+    padding-top: 28px;
+    padding-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-proyectos__enlace {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+  }
+  .nav-proyectos__enlace--sig {
+    text-align: right;
+  }
+  .nav-proyectos__mini {
+    width: 120px;
+    height: 72px;
+    object-fit: cover;
+    flex: none;
+  }
+  .nav-proyectos__dir {
+    display: block;
+    font-size: 14px;
+    color: var(--etiqueta-texto);
+  }
+  .nav-proyectos__nombre {
+    display: block;
+    margin-top: 4px;
+    font: 800 19px/1.2 var(--f-titulos);
+  }
+  .nav-proyectos__enlace:hover .nav-proyectos__nombre {
+    text-decoration: underline;
+  }
+  @media (max-width: 767.98px) {
+    .nav-proyectos__mini {
+      display: none;
+    }
+    .nav-proyectos__nombre {
+      font-size: 16px;
+    }
+  }
+</style>

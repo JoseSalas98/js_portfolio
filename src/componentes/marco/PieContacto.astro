@@ -1,0 +1,180 @@
+---
+import Boton from '../base/Boton.astro';
+import Icono from '../../iconos/Icono.astro';
+import { tui } from '../../i18n/ui';
+import { t, type Idioma } from '../../i18n/idioma';
+import { cvPara, sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const datos = await sitio();
+const cv = await cvPara(idioma);
+const anio = new Date().getFullYear();
+---
+<footer id="contacto" class="pie" tabindex="-1">
+  <div class="contenedor pie__grilla">
+    <div class="pie__principal">
+      <p class="pie__etiqueta mono">{tui('pie.contacto', idioma)}</p>
+      <h2 class="pie__llamado">{t(datos.contacto.llamado, idioma)}</h2>
+      <a class="pie__correo mono" href={`mailto:${datos.contacto.correo}`}>{datos.contacto.correo}</a>
+      <Boton href={`mailto:${datos.contacto.correo}`} class="pie__boton">
+        <Icono nombre="avion" tamano={18} />{tui('pie.escribeme', idioma)}
+      </Boton>
+    </div>
+    <div class="pie__columna">
+      <h3 class="pie__etiqueta mono">{tui('pie.redes', idioma)}</h3>
+      <ul role="list">
+        {datos.redes.map((red) => <li><a href={red.url} target="_blank" rel="noopener">{red.nombre} ↗</a></li>)}
+      </ul>
+    </div>
+    <div class="pie__columna">
+      <h3 class="pie__etiqueta mono">{tui('pie.descargas', idioma)}</h3>
+      <ul role="list">
+        <li><a href={cv} download>{tui('pie.cv', idioma)}</a></li>
+        {datos.descargas.otros.map((d) => <li><a href={d.ruta} download>{t(d.nombre, idioma)} ↓</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="pie__barra">
+    <div class="contenedor pie__barra-fila mono">
+      <p>© {anio} {datos.persona.nombre} · {tui('pie.lema', idioma)}</p>
+      <a href="#arriba">{tui('pie.arriba', idioma)}</a>
+    </div>
+    <!-- Atribución exigida por la licencia CC BY-ND 3.0 de la música ambiente. -->
+    <p class="contenedor pie__credito mono">
+      {tui('pie.musica', idioma)}: “Purple Dream” {tui('pie.musicaDe', idioma)}{' '}
+      <a href="https://bit.ly/ghostrifter-yt" target="_blank" rel="noopener">Ghostrifter</a>{' · '}
+      <a href="https://creativecommons.org/licenses/by-nd/3.0/" target="_blank" rel="noopener license">CC BY-ND 3.0</a>{' · '}
+      {tui('pie.musicaVia', idioma)}{' '}
+      <a href="https://www.chosic.com/free-music/all/" target="_blank" rel="noopener">Chosic</a>
+    </p>
+  </div>
+</footer>
+<style>
+  .pie {
+    background: var(--tinta);
+    color: var(--crema);
+  }
+  .pie:focus {
+    outline: none;
+  }
+  .pie__grilla {
+    padding-block: 72px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+  }
+  .pie__principal {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+  }
+  .pie__etiqueta {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--estela);
+  }
+  .pie__principal .pie__etiqueta {
+    font-size: 16px;
+    margin: 0;
+  }
+  .pie__llamado {
+    font-size: 44px;
+    line-height: 1.08;
+    max-width: 14ch;
+  }
+  .pie__correo {
+    font-size: 22px;
+    /* Crema para máximo contraste; el acento queda en el subrayado. */
+    color: var(--crema);
+    text-decoration: underline;
+    text-decoration-color: var(--acento-oscuro);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .pie__correo:hover {
+    text-decoration-color: currentColor;
+  }
+  .pie__columna ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pie__columna a {
+    font: 600 17px/1.3 var(--f-texto);
+    text-decoration: none;
+  }
+  .pie__columna a:hover {
+    text-decoration: underline;
+  }
+  .pie__barra {
+    border-top: 1px solid var(--texto-suave);
+  }
+  .pie__barra-fila {
+    padding-block: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+    color: var(--estela);
+  }
+  .pie__barra-fila a {
+    text-decoration: none;
+  }
+  .pie__barra-fila a:hover {
+    text-decoration: underline;
+  }
+  .pie__credito {
+    /* Solo el margen vertical: el horizontal lo pone .contenedor para centrar como la fila del ©. */
+    margin-block: 0;
+    padding-block: 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--estela);
+  }
+  .pie__credito a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  .pie :focus-visible {
+    outline-color: var(--acento-oscuro);
+  }
+  @media (max-width: 767.98px) {
+    .pie__grilla {
+      padding-block: 48px 32px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .pie__llamado {
+      font-size: 34px;
+    }
+    .pie__correo {
+      font-size: 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    .pie__columna ul {
+      gap: 4px;
+    }
+    .pie__columna a,
+    .pie__barra-fila a,
+    .pie__credito a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pie__barra-fila {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding-block: 12px;
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import ProyectoTecnico from '../../../../vistas/ProyectoTecnico.astro';
+import { proyectos, type Proyecto } from '../../../../lib/contenido';
+
+export async function getStaticPaths() {
+  return (await proyectos()).map((proyecto) => ({ params: { slug: proyecto.data.slug }, props: { proyecto } }));
+}
+const { proyecto } = Astro.props as { proyecto: Proyecto };
+---
+<ProyectoTecnico proyecto={proyecto} idioma="en" />

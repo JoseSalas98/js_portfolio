@@ -1,0 +1,21 @@
+numero: 2
+titulo:
+  es: Mis inicios en aviación
+  en: My start in aviation
+bajada:
+  es: "Mantenimiento aeronáutico"
+  en: "Aircraft maintenance"
+medio:
+  tipo: video
+  url: https://youtu.be/EwOsJ2-MRio
+  poster: ./img/cap02.webp
+  alt:
+    es: "Portada del capítulo 2: Empecé en aviones, con una lista de chequeo y un avión."
+    en: "Chapter 2 cover: I started in airplanes, with a checklist and an airplane."
+texto:
+  es: "Antes de los modelos hubo aviones. En mantenimiento aeronáutico aprendí que el papeleo, por aburrido que sea, existe porque alguien se equivocó antes."
+  en: "Before models there were airplanes. In aircraft maintenance I learned that paperwork, however boring, exists because someone got it wrong before."
+aprendizaje:
+  es: "«Más o menos» no es una medida."
+  en: "“More or less” is not a measurement."
+abre_por_defecto: false

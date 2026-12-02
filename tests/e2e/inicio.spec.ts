@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Inicio (US1)', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio', 'escenarios de escritorio'));
+
+  test('muestra quién es José sin interactuar', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('header.barra')).toBeVisible();
+    const consola = page.locator('.consola');
+    await expect(consola).toContainText('keep_calm.exe');
+    await expect(consola).toContainText('> assert understood(problem)');
+    await expect(consola).toContainText('# Keep calm and ask why.');
+    await expect(consola.locator('mark', { hasText: 'why' })).toHaveCount(1);
+    await expect(page.locator('.hero__nombre')).toContainText('José Salas');
+    await expect(page.locator('.hero__nombre')).toContainText('Científico de datos · ML / AI Engineer');
+    await expect(page.locator('.hero__especialidad')).toContainText('decoración de oficina');
+    await expect(page.locator('.hero__trayectoria')).toContainText('6 años con datos');
+    // Botón principal hacia los proyectos; el CV queda como secundario.
+    await expect(page.locator('.hero__botones a').first()).toHaveText('Ver proyectos ↓');
+    await expect(page.locator('.hero__botones a').first()).toHaveAttribute('href', '#recientes-titulo');
+    // La barra de estado de keep_calm.exe solo dice "Listo." (sin ciudad ni hora).
+    await expect(consola.locator('.consola__estado')).toHaveText('Listo.');
+    await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
+  });
+
+  test('Contacto baja al pie sin cambiar de página', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.hero').getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/#contacto$/);
+    await expect(page.locator('#contacto')).toBeInViewport();
+    await page.goto('/');
+    await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
+    await expect(page).toHaveURL(/\/#contacto$/);
+  });
+
+  test('la TV no carga YouTube antes del clic', async ({ page }) => {
+    const peticiones: string[] = [];
+    page.on('request', (r) => {
+      if (/youtube|ytimg/.test(r.url())) peticiones.push(r.url());
+    });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.tv iframe')).toHaveCount(0);
+    await expect(page.locator('.tv')).toContainText('▶ Reproducir con sonido');
+    await expect(page.locator('.tv__subtitulo')).toBeVisible();
+    expect(peticiones).toEqual([]);
+  });
+
+  test('proyectos recientes y Ver todos', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.recientes')).toContainText('PROYECTOS RECIENTES');
+    await expect(page.locator('#recientes-titulo')).toHaveText('Proyectos que pueden cambiar una decisión');
+    await expect(page.locator('.recientes')).not.toContainText('Cada proyecto tiene dos versiones');
+    await expect(page.locator('[data-tarjeta]').first()).toContainText('Resultado:');
+    await page.getByRole('link', { name: 'Ver todos →' }).click();
+    await expect(page).toHaveURL(/\/proyectos\/$/);
+  });
+
+  test('pie de contacto completo', async ({ page }) => {
+    await page.goto('/');
+    const pie = page.locator('#contacto');
+    await expect(pie.locator('h2')).toHaveText('¿Qué decisión necesitas tomar con datos?');
+    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', 'mailto:josesalasbolivar98@gmail.com');
+    for (const titulo of ['REDES', 'DESCARGAS']) await expect(pie).toContainText(titulo);
+    // Sin bloque "Dónde estoy" ni reloj.
+    await expect(pie).not.toContainText('DÓNDE ESTOY');
+    await expect(pie.locator('time[data-hora-local]')).toHaveCount(0);
+    await expect(pie).toContainText('volver arriba ↑');
+  });
+});
