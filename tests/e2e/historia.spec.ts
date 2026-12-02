@@ -54,4 +54,29 @@ test.describe('Mi historia (US5)', () => {
     await expect(page.locator('[data-panel]:visible')).toHaveCount(5);
     await ctx.close();
   });
+  test('cambiar de cinta detiene el video que sonaba (lomo, siguiente y anterior)', async ({ page }) => {
+    await page.route(/youtube-nocookie\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>video</p>' }));
+    await page.goto('/mi-historia/');
+    const visible = () => page.locator('[data-panel]:not([hidden])');
+    const reproducir = async () => {
+      await visible().locator('[data-video-boton]').click();
+      await expect(visible().locator('iframe')).toHaveCount(1);
+    };
+    const sinVideos = () => expect(page.locator('[data-panel] iframe')).toHaveCount(0);
+
+    await reproducir();
+    await visible().getByRole('button', { name: /Capítulo siguiente/ }).click();
+    await sinVideos();
+
+    await reproducir();
+    await visible().getByRole('button', { name: /Capítulo anterior/ }).click();
+    await sinVideos();
+
+    await reproducir();
+    await page.getByRole('tab').last().click();
+    await sinVideos();
+
+    // La cinta detenida se puede volver a reproducir.
+    await reproducir();
+  });
 });

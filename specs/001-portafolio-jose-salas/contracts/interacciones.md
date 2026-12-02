@@ -14,7 +14,8 @@ que usan las pruebas.
 
 Reglas: nunca se llama `play()` sin un clic previo en la pestaña; al cargar una visita nueva el
 estado es apagado; si `play()` falla, `aria-pressed` vuelve a `false` sin error visible; al
-reproducirse un `<video-ligero data-tv>`, se pausa la música (evento `video-ligero:play`).
+reproducirse cualquier `<video-ligero>` (TV, Mi historia o proyecto), se pausa la música (evento
+`video-ligero:play`).
 
 ## Video ligero (`src/scripts/video-ligero.ts`)
 
@@ -54,6 +55,7 @@ reproducirse un `<video-ligero data-tv>`, se pausa la música (evento `video-lig
 | `<button data-capitulo-prev>` / `<button data-capitulo-next>` | Desactivados en el primero y el último. |
 | `<p data-capitulo-contador>` | "03 / 05". |
 | Teclado | ← ↑ / → ↓ mueven entre lomos, Inicio/Fin al primero/último. |
+| Cambio de capítulo | Por lomo, teclado o anterior/siguiente: el panel que se oculta llama `detener()` en su `<video-ligero>` (quita el iframe y vuelve el póster), así no sigue sonando. |
 
 ## Hora local (retirada)
 
