@@ -10,7 +10,7 @@ categoria:
   en: Forecasting
 nombre:
   es: Modelo de reposición por pronóstico de demanda
-  en: Demand Driven Replenishment
+  en: Demand-Driven Replenishment
 individual: false
 # Hay tablero publicado (enlaces.herramienta); su video de uso se agrega al tenerlo.
 tiene_herramienta: true
@@ -147,7 +147,7 @@ tecnico:
         en: "Atypical periods: 118 → 28 (−76%); +11.3% units filled in"
       lectura:
         es: "La unidad de todo el análisis es el periodo de 4 semanas: un bloque de 28 días, el equivalente a un mes (en las figuras aparece como «bloque»). Arriba, el artículo FOODS_3_655 por tienda: entre los periodos 15 y 25, siete tiendas de California y Wisconsin se quedan sin stock con el precio publicado, mientras Texas sigue vendiendo; por eso la suma nunca llega a cero. Abajo, la suma observada (gris) frente a la serie tratada (verde). El umbral de cada tienda es la racha de ceros con menos de 1 % de probabilidad de darse al azar; atípico es un periodo que cae a menos de la mitad o más que duplica el anterior sin un cambio real. Costo del método: suaviza 14 cambios reales de nivel, que se vigilaron al validar."
-        en: "The unit of the whole analysis is the 4-week period: a 28-day block, the equivalent of a month (the figures call it a “block”). Top: item FOODS_3_655 by store. Between periods 15 and 25, seven stores in California and Wisconsin run out of stock while the price is still listed, and Texas keeps selling; that is why the total never reaches zero. Bottom: the observed total (grey) against the treated series (green). Each store’s threshold is the run of zeros with less than a 1% chance of happening by chance; an atypical period is one that falls below half, or more than doubles, the previous one without a real change. Cost of the method: it smooths 14 real level shifts, which were monitored during validation."
+        en: "The unit of the whole analysis is the 4-week period: a 28-day block, the equivalent of a month (the figures call it a “block”). Top: item FOODS_3_655 by store. Between periods 15 and 25, seven stores in California and Wisconsin run out of stock while the price is still listed, and Texas keeps selling; that is why the total never reaches zero. Bottom: the observed total (grey) against the treated series (green). Each store’s threshold is the run of zeros with less than a 1% probability of occurring at random; an atypical period is one that falls below half, or more than doubles, the previous one without a real change. Cost of the method: it smooths 14 real level shifts, which were monitored during validation."
       figuras:
         - archivo: ./demand-driven-replenishment/fig-02-quiebre-por-tienda.webp
           nombre_ventana: fig-02-quiebre-por-tienda.webp

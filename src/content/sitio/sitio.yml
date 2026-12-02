@@ -14,14 +14,14 @@ persona:
   trayectoria:
     es: |-
       En 6 años con datos:
-      Error de pronóstico (MAPE) de 22 % a 7,6 % en una financiera y de 18 % a 5 % en TP
+      Error de pronóstico (MAPE) de 22 % a 7,6 % en una financiera y de 18 % a 5 % en un BPO
       NLP con Azure OpenAI: ~4.000 llamadas al mes en producción
       Riesgo crediticio y segmentación (Gini > 0,50 y 0,60) con MLflow
     en: |-
-      In 6 years with data:
-      Cut forecast error (MAPE) from 22% to 7.6% at a consumer lender and from 18% to 5% at TP
+      Six years in data:
+      Cut forecast error (MAPE) from 22% to 7.6% at a consumer lender and from 18% to 5% at a BPO
       NLP with Azure OpenAI: ~4,000 calls a month in production
-      Credit risk and segmentation (Gini above 0.50 and 0.60) with MLflow
+      Credit-risk and segmentation models (Gini above 0.50 and 0.60), tracked in MLflow
 
 contacto:
   correo: josesalasbolivar98@gmail.com
@@ -76,7 +76,7 @@ historia:
     en: My story
   intro:
     es: Empecé entre aviones y terminé entre datos. En ambos lados aprendí a preguntar por qué antes de tocar nada.
-    en: I started among airplanes and ended up among data. On both sides I learned to ask why before touching anything.
+    en: I started out around airplanes and ended up in data. Both taught me to ask why before touching anything.
   nota_contexto:
     es: La cuento por capítulos porque cada cambio me dejó una forma de trabajar.
     en: I tell it in chapters because each change taught me a way of working. The videos are in Spanish, with Spanish subtitles.
@@ -94,7 +94,7 @@ perfil:
   # Una titulación por línea, como en el CV.
   formacion:
     es: |-
-      Ingeniería de Datos e IA (en curso)
+      Ingeniería de Datos e IA (cursando)
       Bootcamp Data Science, Henry
       Diplomatura en Gestión Industrial
       TSU en Mantenimiento Aeronáutico

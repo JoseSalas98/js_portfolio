@@ -18,16 +18,18 @@ test.describe('Mi historia (US5)', () => {
     await expect(page.locator('[data-principio]')).toHaveCount(3);
   });
 
-  test('abre en el capítulo 03 y se navega con clic, botones y teclado', async ({ page }) => {
+  test('abre en el capítulo 01 y se navega con clic, botones y teclado', async ({ page }) => {
     await page.goto('/mi-historia/');
     const lomos = page.getByRole('tab');
     const visible = page.locator('[data-panel]:not([hidden])');
     await expect(lomos).toHaveCount(5);
-    await expect(lomos.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(lomos.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(visible).toHaveCount(1);
-    await expect(visible).toContainText('capitulo_03.vhs');
-    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('03 / 05');
+    await expect(visible).toContainText('capitulo_01.vhs');
+    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('01 / 05');
 
+    await lomos.nth(2).click();
+    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('03 / 05');
     await lomos.nth(0).click();
     await expect(visible.locator('[data-capitulo-contador]')).toHaveText('01 / 05');
     await expect(visible.locator('[data-capitulo-prev]')).toBeDisabled();
