@@ -18,6 +18,25 @@ export function t(texto: Texto | string | undefined, idioma: Idioma): string {
   return idioma === 'en' && texto.en ? texto.en : texto.es;
 }
 
+/**
+ * Subcarpeta donde vive el sitio publicado (GitHub Pages: "/js_portfolio"); vacía en local.
+ * Las rutas internas se escriben siempre desde la raíz ("/proyectos/") y se les antepone esta
+ * base solo al convertirlas en href/src.
+ */
+const BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
+
+/** Antepone la base a una ruta absoluta del sitio ("/descargas/cv-es.pdf"). Deja igual "#…" y URLs externas. */
+export function conBase(ruta: string): string {
+  return ruta.startsWith('/') && !ruta.startsWith('//') ? `${BASE}${ruta}` : ruta;
+}
+
+/** Quita la base de una ruta pedida (Astro.url.pathname) para trabajarla desde la raíz. */
+export function sinBase(ruta: string): string {
+  if (!BASE) return ruta;
+  if (ruta === BASE) return '/';
+  return ruta.startsWith(`${BASE}/`) ? ruta.slice(BASE.length) : ruta;
+}
+
 /** Normaliza una ruta para que termine en "/" (trailingSlash: 'always'). */
 function conBarra(ruta: string): string {
   if (ruta === '') return '/';
@@ -44,9 +63,9 @@ export function rutaEnIdioma(ruta: string, idioma: Idioma): string {
   return (camino === '/' ? '/en/' : `/en${camino}`) + fragmento;
 }
 
-/** Construye un enlace interno en el idioma indicado a partir de una ruta en español. */
+/** Construye un enlace interno (href, con base) en el idioma indicado a partir de una ruta en español. */
 export function url(idioma: Idioma, ruta: string): string {
-  return rutaEnIdioma(ruta.startsWith('/') ? ruta : `/${ruta}`, idioma);
+  return conBase(rutaEnIdioma(ruta.startsWith('/') ? ruta : `/${ruta}`, idioma));
 }
 
 /** Idioma a partir de una ruta. */
