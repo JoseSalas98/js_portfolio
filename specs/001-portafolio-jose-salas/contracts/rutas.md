@@ -1,7 +1,14 @@
 # Contrato: rutas, anclas e idiomas
 
-Base: `https://josesalas98.github.io` (sitio de usuario, sin prefijo). Todas las rutas terminan en
-`/` (`trailingSlash: 'always'`).
+Base publicada: `https://josesalas98.github.io/js_portfolio/` (sitio de proyecto en GitHub Pages,
+repositorio `js_portfolio`). Todas las rutas terminan en `/` (`trailingSlash: 'always'`).
+
+Las rutas de esta tabla se escriben desde la raíz (`/proyectos/`). La subcarpeta la pone Astro con
+`base: process.env.BASE_PATH`: vacía en local y en las pruebas, `/js_portfolio` en
+`npm run build:pages` y en el workflow `.github/workflows/despliegue-pages.yml`. En el código,
+todo enlace o recurso interno pasa por `url()` o `conBase()` (`src/i18n/idioma.ts`), y la ruta pedida
+se lee con `sinBase(Astro.url.pathname)`. `npm run test:base` construye con la base y falla si un
+`href`/`src`/`srcset` interno queda sin ella o apunta a un archivo que no existe.
 
 ## Páginas
 
