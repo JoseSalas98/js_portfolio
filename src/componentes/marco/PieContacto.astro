@@ -2,7 +2,7 @@
 import Boton from '../base/Boton.astro';
 import Icono from '../../iconos/Icono.astro';
 import { tui } from '../../i18n/ui';
-import { t, type Idioma } from '../../i18n/idioma';
+import { conBase, t, type Idioma } from '../../i18n/idioma';
 import { cvPara, sitio } from '../../lib/contenido';
 
 interface Props {
@@ -33,7 +33,7 @@ const anio = new Date().getFullYear();
       <h3 class="pie__etiqueta mono">{tui('pie.descargas', idioma)}</h3>
       <ul role="list">
         <li><a href={cv} download>{tui('pie.cv', idioma)}</a></li>
-        {datos.descargas.otros.map((d) => <li><a href={d.ruta} download>{t(d.nombre, idioma)} ↓</a></li>)}
+        {datos.descargas.otros.map((d) => <li><a href={conBase(d.ruta)} download>{t(d.nombre, idioma)} ↓</a></li>)}
       </ul>
     </div>
   </div>
