@@ -72,3 +72,66 @@ propio. En ≥ 768 px el botón se oculta y el menú se muestra en línea.
 Escritura de la consola, cursor, aviones de papel y estelas: solo dentro de
 `@media (prefers-reduced-motion: no-preference)`. Con movimiento reducido se muestra el estado
 final, sin movimiento.
+
+---
+
+## Revisión 2 (2026-12-06)
+
+Todos los scripts nuevos se inician en `astro:page-load` y se desmontan en `astro:before-swap`.
+Ninguno funciona con movimiento reducido salvo el modo, la barra y el formulario, que no animan.
+
+### Modo claro/oscuro (`<head>` en línea + `src/scripts/tema.ts`)
+
+| Elemento | Contrato |
+|---|---|
+| `html[data-tema]` | `claro` \| `oscuro` \| ausente (sigue al sistema). Lo pone el script en línea antes de pintar y se copia al documento nuevo en `astro:before-swap`. |
+| `[data-tema-toggle]` | `<button>` con `aria-pressed="true"` si el modo efectivo es oscuro, y `aria-label` con la acción ("Activar modo oscuro" / "Activar modo claro"). Puede haber varios (barra y menú móvil); se sincronizan. Se renderiza `hidden` y el script lo muestra. |
+| `localStorage['tema']` | Se escribe solo al pulsar el botón. Si falla (modo privado, bloqueo), el cambio vale para la visita. |
+| `.paleta-clara` | Contenedor que fija `color-scheme: light`: pie, cuerpo de `logros.txt` y contenido interior de pantallas. |
+
+### Estado de desplazamiento (`src/scripts/desplazamiento.ts`)
+
+| Elemento | Contrato |
+|---|---|
+| `#arriba` | Centinela observado (ya existe en `Base.astro`). |
+| `html[data-desplazado]` | Presente cuando `#arriba` sale de pantalla. CSS: borde de la barra y aviso oculto. |
+
+### Escritura de logros (`src/scripts/escritura.ts`)
+
+| Elemento | Contrato |
+|---|---|
+| `[data-escribir]` | Contenedor del texto real; el script crea una copia `aria-hidden` encima y escribe sus líneas en orden. |
+| `data-escribir-despues="consola"` | Espera el `animationend` de la consola (o 3,4 s). |
+| `data-escritura` | `pendiente` → `escribiendo` → `terminada`. |
+
+### Profundidad (`src/scripts/profundidad.ts`)
+
+| Elemento | Contrato |
+|---|---|
+| `[data-profundidad]` | En la raíz de la vista. Sin él, el script no hace nada. Lo llevan solo `Inicio` y `ProyectoTecnico`. |
+| `[data-capa]` | `fondo` (40 px máx.), `medio` (24 px), `texto` (8 px); la mitad por debajo de 768 px. Solo `transform`. |
+| `[data-aparece]` | Visible por defecto. Con `html.profundidad`, los que están fuera de pantalla al cargar empiezan con `opacity: 0` y 16 px de desplazamiento y aparecen una vez al entrar. |
+
+Para heredar el efecto, un componente nuevo solo agrega `data-capa` o `data-aparece`.
+
+### Formulario (`src/scripts/formulario.ts`, rama `feature_012/formulario_contacto`)
+
+| Elemento | Contrato |
+|---|---|
+| `form[data-formulario]` | `method="POST"`, `action` del servicio; funciona sin JS (envío nativo). |
+| `data-estado` | `inactivo` \| `enviando` \| `enviado` \| `error`. |
+| `[data-formulario-estado]` | `role="status"`; anuncia el estado en el idioma de la página. |
+| Campo trampa | Fuera de pantalla, `tabindex="-1"`, `autocomplete="off"`, `aria-hidden="true"`. |
+| Petición | `fetch` POST con `Accept: application/json`, 15 s máx. Respuesta 2xx → `enviado`; otro caso o red caída → `error` con el correo como alternativa. |
+
+### Videoteca (cambios)
+
+Sin botones anterior/siguiente ni contador. Además del clic y las flechas en los lomos, el hash
+`#capitulo-NN` selecciona ese capítulo al cargar y al cambiar.
+
+### Aviso y tarjetas "Próximamente" (sin JS propio)
+
+El rebote del aviso es CSS bajo `prefers-reduced-motion: no-preference` y se oculta con
+`html[data-desplazado]`. Las tarjetas vacías se renderizan en build; `filtros.ts` las oculta
+mientras un filtro distinto de "todas" está activo.
+

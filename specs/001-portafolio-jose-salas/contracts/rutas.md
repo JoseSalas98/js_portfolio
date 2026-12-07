@@ -52,3 +52,16 @@ El fragmento (`#…`) se conserva al cambiar de idioma.
 - `<link rel="canonical">` absoluto.
 - `<title>` y `<meta name="description">` desde el contenido (nombre e intro del proyecto, o
   textos del sitio).
+
+## Revisión 2 (2026-12-06)
+
+- **Sin rutas nuevas.** El formulario envía a un dominio externo (el del servicio elegido); no
+  hay página de "gracias" propia.
+- **Anclas y barra fija**: todo destino de ancla (`#contacto`, `#recientes-titulo`,
+  `#resultados`, `#capitulos-titulo` y los que se agreguen) queda bajo la barra gracias a
+  `scroll-padding-top` en `html`; no hace falta marcar cada destino.
+- **Ancla nueva**: `/mi-historia/#capitulo-NN` (y `/en/mi-historia/#capitulo-NN`) abre la videoteca
+  en ese capítulo, si la maqueta de Mi historia confirma la lista de capítulos.
+- **Héroe**: ya no enlaza a `#contacto`; el menú sí.
+- **Metadatos**: dos `<meta name="theme-color">` con `media="(prefers-color-scheme: …)"`
+  (`#F1E8D8` y `#211A16`); el script de modo los ajusta a la elección guardada.
