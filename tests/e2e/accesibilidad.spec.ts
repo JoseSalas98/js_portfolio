@@ -27,7 +27,7 @@ test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
           clave: el.matches('[data-sonido-toggle]') ? 'sonido'
             : el.closest('.barra__idiomas') ? 'idioma'
             : el.matches('.hero a[download]') ? 'cv'
-            : el.closest('.hero') && el.textContent?.includes('Contacto') ? 'contacto'
+            : el.matches('.hero__botones a.boton--primario') ? 'proyectos'
             : el.closest('.tv') ? 'tv'
             : el.closest('[data-tarjeta]') ? 'tarjeta'
             : 'otro',
@@ -38,6 +38,6 @@ test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
       expect(datos.foco, `foco visible en ${datos.clave}`).toBe(true);
       visitados.push(datos.clave);
     }
-    for (const c of ['sonido', 'idioma', 'cv', 'contacto', 'tv', 'tarjeta']) expect(visitados).toContain(c);
+    for (const c of ['sonido', 'idioma', 'proyectos', 'cv', 'tv', 'tarjeta']) expect(visitados).toContain(c);
   });
 });

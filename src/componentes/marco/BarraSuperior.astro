@@ -116,9 +116,18 @@ const menu = [
   });
 </script>
 <style>
+  /* Fija arriba al hacer scroll (FR-002). La línea de 1,5 px es del mockup; al bajar aparece
+     además una sombra dura, sin difuminar (constitución I), que separa la barra del contenido. */
   .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1.5px solid var(--tinta);
     background: var(--crema);
+    box-shadow: none;
+  }
+  :global(html[data-desplazado]) .barra {
+    box-shadow: 0 3px 0 0 var(--linea);
   }
   .barra__fila {
     min-height: 76px;

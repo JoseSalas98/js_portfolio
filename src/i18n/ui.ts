@@ -18,7 +18,6 @@ const ui = {
 
   'hero.proyectos': { es: 'Ver proyectos ↓', en: 'See projects ↓' },
   'hero.cv': { es: 'Descargar CV ↓', en: 'Download CV ↓' },
-  'hero.contacto': { es: 'Contacto', en: 'Contact' },
   'hero.mas': { es: '˅ hay más por ver aquí abajo ˅', en: '˅ scroll for more ˅' },
   'consola.listo': { es: 'Listo.', en: 'Ready.' },
 
