@@ -1,5 +1,8 @@
 ---
-/** Ventana ficha.txt con rol, datos, stack, fecha y (en técnico) resultado y PDF. */
+/**
+ * Ventana ficha.txt con rol, datos, stack, fecha y (en técnico) resultado y PDF. Desde 1024 px es
+ * horizontal (revisión 2, maqueta aprobada): una columna por fila de datos y los botones a la derecha.
+ */
 import Ventana from '../base/Ventana.astro';
 import Boton from '../base/Boton.astro';
 import { tui } from '../../i18n/ui';
@@ -23,9 +26,14 @@ const filas = [
 ];
 const { github, herramienta, pdf, flujo_ia } = p.enlaces;
 const conHerramienta = p.tiene_herramienta && herramienta;
+// Ancho relativo de cada columna en la versión horizontal: las de texto largo ocupan más.
+const pesos = ['0.8fr', '1.7fr', '1.1fr', '0.8fr'];
+if (p.ficha.con_ia) pesos.push('1.7fr');
+if (variante === 'tecnico') pesos.push('1.1fr');
 ---
 <Ventana archivo="ficha.txt" variante="oscura" class="ficha">
-  <dl class="ficha__filas mono">
+  <div class="ficha__contenido">
+  <dl class="ficha__filas mono" style={`--columnas: ${pesos.join(' ')}`}>
     {
       filas.map(([clave, valor]) => (
         <div class="ficha__fila">
@@ -54,7 +62,7 @@ const conHerramienta = p.tiene_herramienta && herramienta;
       )
     }
   </dl>
-  {(conHerramienta || github) && (
+  {(conHerramienta || github || (variante === 'tecnico' && pdf)) && (
     <div class="ficha__botones">
       {conHerramienta && (
         <Boton href={herramienta} tipo="primario" externo class="ficha__boton">
@@ -62,11 +70,12 @@ const conHerramienta = p.tiene_herramienta && herramienta;
         </Boton>
       )}
       {github && <Boton href={github} externo class="ficha__boton">{tui('ficha.github', idioma)}</Boton>}
+      {variante === 'tecnico' && pdf && (
+        <a class="ficha__pdf mono" href={pdf} download>{tui('ficha.pdf', idioma)} ↓</a>
+      )}
     </div>
   )}
-  {variante === 'tecnico' && pdf && (
-    <a class="ficha__pdf mono" href={pdf} download>{tui('ficha.pdf', idioma)} ↓</a>
-  )}
+  </div>
 </Ventana>
 <style>
   .ficha__filas {
@@ -105,10 +114,33 @@ const conHerramienta = p.tiene_herramienta && herramienta;
     font-size: 14px;
   }
   .ficha__pdf {
-    display: inline-block;
-    margin: -6px 18px 16px;
+    flex-basis: 100%;
     padding: 6px 0;
     font-size: 14px;
+  }
+  @media (min-width: 1024px) {
+    .ficha__contenido {
+      display: flex;
+      align-items: center;
+    }
+    .ficha__filas {
+      flex: 1;
+      grid-template-columns: var(--columnas);
+      column-gap: 26px;
+      padding: 18px 22px 16px;
+    }
+    .ficha__fila {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 6px;
+    }
+    .ficha__botones {
+      flex: none;
+      padding: 18px 22px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
   }
   @media (max-width: 767.98px) {
     .ficha__resultado a,
@@ -116,9 +148,6 @@ const conHerramienta = p.tiene_herramienta && herramienta;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
-    }
-    .ficha__pdf {
-      margin-top: -10px;
     }
     .ficha__resultado a {
       min-width: 48px;
