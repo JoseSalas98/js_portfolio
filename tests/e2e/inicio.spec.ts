@@ -23,14 +23,11 @@ test.describe('Inicio (US1)', () => {
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
   });
 
-  test('Contacto baja al pie sin cambiar de página', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.hero').getByRole('link', { name: 'Contacto' }).click();
-    await expect(page).toHaveURL(/\/#contacto$/);
-    await expect(page.locator('#contacto')).toBeInViewport();
+  test('Contacto del menú baja al pie sin cambiar de página', async ({ page }) => {
     await page.goto('/');
     await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/#contacto$/);
+    await expect(page.locator('#contacto')).toBeInViewport();
   });
 
   test('la TV no carga YouTube antes del clic', async ({ page }) => {
@@ -68,3 +65,17 @@ test.describe('Inicio (US1)', () => {
     await expect(pie).toContainText('volver arriba ↑');
   });
 });
+
+test.describe('Héroe sin enlace "Contacto" (revisión 2, FR-006)', () => {
+  for (const ruta of ['/', '/en/']) {
+    test(`botones del héroe: Ver proyectos (primario) y Descargar CV, sin #contacto: ${ruta}`, async ({ page }) => {
+      await page.goto(ruta);
+      const botones = page.locator('.hero__botones');
+      await expect(botones.locator('a.boton--primario')).toHaveCount(1);
+      await expect(botones.locator('a.boton--primario')).toHaveAttribute('href', /#recientes-titulo$/);
+      await expect(botones.locator('a[download]')).toHaveCount(1);
+      await expect(page.locator('.hero a[href$="#contacto"]')).toHaveCount(0);
+    });
+  }
+});
+

@@ -73,6 +73,7 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
     <PieContacto idioma={idioma} />
     <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? conBase(AUDIO) : undefined} preload="none" loop transition:persist></audio>
     <script src="../scripts/sonido.ts"></script>
+    <script src="../scripts/desplazamiento.ts"></script>
   </body>
 </html>
 <style>

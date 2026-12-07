@@ -459,9 +459,9 @@ José tenga la cuenta del servicio.**
 
 **Purpose**: dejar listas las herramientas que usan todas las fases siguientes.
 
-- [ ] T110 Ampliar `tests/e2e/capturas.spec.ts` para que cada captura se genere en los dos modos: recorrer `['claro', 'oscuro']`, fijar `localStorage.tema` con `page.addInitScript` antes de `goto` y guardar como `tests/capturas/<nombre>-<modo>.png` (mientras no exista el modo oscuro, las dos capturas salen iguales; no debe fallar)
-- [ ] T111 [P] Crear `tests/e2e/utilidades-revision2.ts` con ayudantes compartidos: `altoBarra(page)` (alto de `header.barra`), `medirCLS(page, recorrido)` (registra `PerformanceObserver({ type: 'layout-shift', buffered: true })` con `addInitScript`, ejecuta el recorrido con `page.mouse.wheel` en pasos de 400 px y devuelve la suma de `value` sin `hadRecentInput`) y `fijarTema(page, 'claro' | 'oscuro')`
-- [ ] T112 [P] Crear `scripts/contraste.mjs` (Node, sin dependencias) que calcula la razón de contraste WCAG entre pares de colores dados en un arreglo y termina con código 1 si alguno de texto normal baja de 4,5:1; cargar en él los pares de FR-071/FR-072 y de research R17 (texto sobre `--crema`, `--crema-claro` y `--panel` en oscuro; botón primario; consola en oscuro) y agregar el script `"contraste": "node scripts/contraste.mjs"` a `package.json`
+- [X] T110 Ampliar `tests/e2e/capturas.spec.ts` para que cada captura se genere en los dos modos: recorrer `['claro', 'oscuro']`, fijar `localStorage.tema` con `page.addInitScript` antes de `goto` y guardar como `tests/capturas/<nombre>-<modo>.png` (mientras no exista el modo oscuro, las dos capturas salen iguales; no debe fallar)
+- [X] T111 [P] Crear `tests/e2e/utilidades-revision2.ts` con ayudantes compartidos: `altoBarra(page)` (alto de `header.barra`), `medirCLS(page, recorrido)` (registra `PerformanceObserver({ type: 'layout-shift', buffered: true })` con `addInitScript`, ejecuta el recorrido con `page.mouse.wheel` en pasos de 400 px y devuelve la suma de `value` sin `hadRecentInput`) y `fijarTema(page, 'claro' | 'oscuro')`
+- [X] T112 [P] Crear `scripts/contraste.mjs` (Node, sin dependencias) que calcula la razón de contraste WCAG entre pares de colores dados en un arreglo y termina con código 1 si alguno de texto normal baja de 4,5:1; cargar en él los pares de FR-071/FR-072 y de research R17 (texto sobre `--crema`, `--crema-claro` y `--panel` en oscuro; botón primario; consola en oscuro) y agregar el script `"contraste": "node scripts/contraste.mjs"` a `package.json`
 
 
 ### Deuda de la primera parte (trasladada el 2026-12-06)
@@ -496,16 +496,16 @@ sigue arriba y el título de destino queda visible debajo (SC-011).
 
 ### Tests
 
-- [ ] T113 [P] [US1] Escribir `tests/e2e/barra.spec.ts`: en las 5 páginas (ES y EN), en los proyectos `escritorio` y `movil`, tras `mouse.wheel` a 3 alturas el `boundingBox().y` de `header.barra` es 0; sin bajar, `html` no tiene `data-desplazado` y la barra no muestra borde inferior; tras bajar, sí; al pulsar "Contacto" del menú, "Ver proyectos" del héroe y "ver ↓" del técnico, el `top` del destino es ≥ `altoBarra(page)`; abrir `/#contacto` directamente cumple lo mismo; con el menú móvil abierto tras bajar, todos sus enlaces son visibles
-- [ ] T114 [P] [US1] Actualizar `tests/e2e/inicio.spec.ts`: el héroe contiene **Ver proyectos** (primario) y **Descargar CV** y no contiene ningún enlace a `#contacto`; "Contacto" del menú sigue bajando a `#contacto`
+- [X] T113 [P] [US1] Escribir `tests/e2e/barra.spec.ts`: en las 5 páginas (ES y EN), en los proyectos `escritorio` y `movil`, tras `mouse.wheel` a 3 alturas el `boundingBox().y` de `header.barra` es 0; sin bajar, `html` no tiene `data-desplazado` y la barra no muestra la sombra de separación; tras bajar, sí (sombra dura, sin difuminar; la línea de 1,5 px del mockup está siempre); al pulsar "Contacto" del menú, "Ver proyectos" del héroe y "ver ↓" del técnico, el `top` del destino es ≥ `altoBarra(page)`; abrir `/#contacto` directamente cumple lo mismo; con el menú móvil abierto tras bajar, todos sus enlaces son visibles
+- [X] T114 [P] [US1] Actualizar `tests/e2e/inicio.spec.ts`: el héroe contiene **Ver proyectos** (primario) y **Descargar CV** y no contiene ningún enlace a `#contacto`; "Contacto" del menú sigue bajando a `#contacto`
 
 ### Implementation
 
-- [ ] T115 [P] [US1] Definir `--alto-barra` en `src/estilos/tokens.css` (medir el alto real de `.barra` a 1440 px y por debajo de 768 px; un valor por breakpoint con `@media`) y en `src/estilos/base.css` agregar `html { scroll-padding-top: calc(var(--alto-barra) + 16px); }` (research R13)
-- [ ] T116 [P] [US1] Crear `src/scripts/desplazamiento.ts`: en `astro:page-load`, `IntersectionObserver` sobre `#arriba` que pone o quita `document.documentElement.dataset.desplazado`; desconectar en `astro:before-swap` (contracts/interacciones.md § Estado de desplazamiento)
-- [ ] T117 [US1] Incluir `<script src="../scripts/desplazamiento.ts"></script>` en `src/layouts/Base.astro`, junto al de sonido
-- [ ] T118 [US1] En `src/componentes/marco/BarraSuperior.astro`, hacer la barra `position: sticky; top: 0; z-index: 50` con fondo `var(--crema)` opaco, y agregar `html[data-desplazado] .barra { border-bottom: 2px solid var(--tinta); }` (sin sombra difusa; reservar el borde con `border-bottom: 2px solid transparent` para que no haya CLS); comprobar que el `popover` del menú móvil se sigue abriendo por encima
-- [ ] T119 [US1] Quitar el enlace `<a class="hero__enlace" href="#contacto">` y su CSS (incluida la regla móvil "Contacto centrado debajo") de `src/componentes/inicio/Hero.astro`; borrar la clave `'hero.contacto'` de `src/i18n/ui.ts` si ya no se usa en ningún archivo
+- [X] T115 [P] [US1] Definir `--alto-barra` en `src/estilos/tokens.css` (medir el alto real de `.barra` a 1440 px y por debajo de 768 px; un valor por breakpoint con `@media`) y en `src/estilos/base.css` agregar `html { scroll-padding-top: calc(var(--alto-barra) + 16px); }` (research R13)
+- [X] T116 [P] [US1] Crear `src/scripts/desplazamiento.ts`: en `astro:page-load`, `IntersectionObserver` sobre `#arriba` que pone o quita `document.documentElement.dataset.desplazado`; desconectar en `astro:before-swap` (contracts/interacciones.md § Estado de desplazamiento)
+- [X] T117 [US1] Incluir `<script src="../scripts/desplazamiento.ts"></script>` en `src/layouts/Base.astro`, junto al de sonido
+- [X] T118 [US1] En `src/componentes/marco/BarraSuperior.astro`, hacer la barra `position: sticky; top: 0; z-index: 50` con fondo `var(--crema)` opaco, conservar la línea de 1,5 px del mockup y agregar `html[data-desplazado] .barra { box-shadow: 0 3px 0 0 var(--linea); }` (sombra dura, sin difuminar; no ocupa espacio, así que no hay CLS); comprobar que el `popover` del menú móvil se sigue abriendo por encima
+- [X] T119 [US1] Quitar el enlace `<a class="hero__enlace" href="#contacto">` y su CSS (incluida la regla móvil "Contacto centrado debajo") de `src/componentes/inicio/Hero.astro`; borrar la clave `'hero.contacto'` de `src/i18n/ui.ts` si ya no se usa en ningún archivo
 
 **Checkpoint**: T113–T114 en verde; `npm test` completo en verde.
 

@@ -20,7 +20,8 @@
     "test:contenido": "node --test tests/contenido/",
     "test:base": "npm run build:pages && node --test tests/base/rutas-base.test.mjs",
     "lighthouse": "npm run build && lhci autorun",
-    "capturas": "npm run build && playwright test tests/e2e/capturas.spec.ts --project=escritorio"
+    "capturas": "npm run build && playwright test tests/e2e/capturas.spec.ts --project=escritorio",
+    "contraste": "node scripts/contraste.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
