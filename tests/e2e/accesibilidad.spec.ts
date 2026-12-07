@@ -1,10 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { RUTAS } from './utilidades';
+import { fijarTema } from './utilidades-revision2';
 
 test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
-  for (const ruta of RUTAS) {
-    test(ruta, async ({ page }) => {
+  for (const ruta of RUTAS) for (const modo of ['claro', 'oscuro'] as const) {
+    test(`${ruta} (${modo})`, async ({ page }) => {
+      await fijarTema(page, modo);
       await page.goto(ruta);
       await page.evaluate(() => document.fonts.ready);
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

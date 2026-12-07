@@ -31,6 +31,8 @@ const ui = {
   'recientes.versiones': { es: 'Cada proyecto tiene dos versiones:', en: 'Each project has two versions:' },
   'recientes.ver-todos': { es: 'Ver todos →', en: 'See all →' },
   proximamente: { es: 'Próximamente', en: 'Coming soon' },
+  'tema.activar_oscuro': { es: 'Activar modo oscuro', en: 'Switch to dark mode' },
+  'tema.activar_claro': { es: 'Activar modo claro', en: 'Switch to light mode' },
   'recientes.de': { es: 'de', en: 'of' },
   'recientes.anterior': { es: 'Proyectos anteriores', en: 'Previous projects' },
   'recientes.siguiente': { es: 'Proyectos siguientes', en: 'Next projects' },

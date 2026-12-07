@@ -115,3 +115,9 @@ ol[role="list"] {
     overflow-wrap: anywhere;
   }
 }
+
+/* Zonas que se ven igual en los dos modos (FR-072, research R17): el pie y el cuerpo de logros.txt.
+   light-dark() se resuelve en cada elemento, así que basta con fijar el esquema del contenedor. */
+.paleta-clara {
+  color-scheme: light;
+}
