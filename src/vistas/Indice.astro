@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ruta from '../componentes/marco/Ruta.astro';
-import Resaltado from '../componentes/base/Resaltado.astro';
+import Ventana from '../componentes/base/Ventana.astro';
 import TarjetaProyecto from '../componentes/base/TarjetaProyecto.astro';
 import Filtros from '../componentes/indice/Filtros.astro';
 import { tui } from '../i18n/ui';
@@ -21,14 +21,22 @@ const titulo = t(indice.titulo, idioma);
   <section class="indice-cabecera escaneo" aria-labelledby="indice-titulo">
     <div class="contenedor indice-cabecera__interior">
       <Ruta idioma={idioma} migas={[{ texto: tui('ruta.inicio', idioma), href: url(idioma, '/') }, { texto: tui('ruta.proyectos', idioma) }]} />
-      <h1 id="indice-titulo" class="indice-cabecera__titulo">{titulo}</h1>
-      <p class="indice-cabecera__intro">
-        {t(indice.intro, idioma)}{' '}
-        {tui('recientes.versiones', idioma)}{' '}
-        <Resaltado><strong>{tui('version.general', idioma)}</strong></Resaltado>{' '}
-        {tui('recientes.y', idioma)}{' '}
-        <Resaltado><strong>{tui('version.tecnico', idioma)}</strong></Resaltado>.
-      </p>
+      {/* Revisión 2 (FR-060): la frase de las dos versiones pasa a una ventana a la derecha del título. */}
+      <div class="indice-cabecera__fila">
+        <div class="indice-cabecera__texto">
+          <h1 id="indice-titulo" class="indice-cabecera__titulo">{titulo}</h1>
+          <p class="indice-cabecera__intro">{t(indice.intro, idioma)}</p>
+        </div>
+        <Ventana archivo={idioma === 'es' ? 'versiones.txt' : 'versions.txt'} variante="oscura" class="indice-cabecera__versiones">
+          <div class="versiones mono">
+            <p>{tui('recientes.versiones', idioma)}</p>
+            <ul role="list">
+              <li><strong>{tui('version.general', idioma)}</strong></li>
+              <li><strong>{tui('version.tecnico', idioma)}</strong></li>
+            </ul>
+          </div>
+        </Ventana>
+      </div>
       <Filtros idioma={idioma} />
     </div>
   </section>
@@ -62,9 +70,40 @@ const titulo = t(indice.titulo, idioma);
     line-height: 1.5;
     color: var(--texto-suave);
   }
-  .indice-cabecera__intro strong {
-    color: var(--tinta);
-    font-weight: 600;
+  .indice-cabecera__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    align-items: end;
+    gap: 48px;
+  }
+  .indice-cabecera__texto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .versiones {
+    padding: 16px 18px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .versiones p {
+    margin-bottom: 8px;
+  }
+  .versiones li {
+    position: relative;
+    padding-left: 1.2em;
+  }
+  .versiones li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--oxido);
+  }
+  @media (max-width: 1023.98px) {
+    .indice-cabecera__fila {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
   }
   .indice-lista__interior {
     padding-top: 48px;

@@ -26,11 +26,11 @@ const titulo = t(historia.titulo, idioma);
           <h1 id="historia-titulo" class="historia-cabecera__titulo">{titulo}</h1>
           <p class="historia-cabecera__intro">{t(historia.intro, idioma)}</p>
         </div>
-        <div class="historia-cabecera__perfil">
-          <Perfil idioma={idioma} />
+        <div class="historia-cabecera__nota">
+          <Nota>{t(historia.nota_contexto, idioma)}</Nota>
         </div>
       </div>
-      <Nota>{t(historia.nota_contexto, idioma)}</Nota>
+      <Perfil idioma={idioma} />
     </div>
   </section>
   <Videoteca idioma={idioma} />
@@ -50,7 +50,8 @@ const titulo = t(historia.titulo, idioma);
   .historia-cabecera__fila {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    /* Revisión 2: la nota a la derecha del título, alineada abajo; perfil.txt va debajo, a lo ancho. */
+    align-items: flex-end;
     gap: 40px;
   }
   .historia-cabecera__texto {
@@ -76,18 +77,25 @@ const titulo = t(historia.titulo, idioma);
     line-height: 1.5;
     color: var(--texto-suave);
   }
-  .historia-cabecera__perfil {
-    flex: 0 0 340px;
+  .historia-cabecera__nota {
+    flex: 0 0 420px;
+  }
+  .historia-cabecera__nota :global(.nota) {
+    margin: 0;
+  }
+  .historia-cabecera__interior :global(.perfil) {
+    margin-top: 10px;
   }
   @media (max-width: 1023.98px) {
     .historia-cabecera__fila {
       flex-direction: column;
       gap: 28px;
     }
-    .historia-cabecera__perfil {
+    .historia-cabecera__fila {
+      align-items: stretch;
+    }
+    .historia-cabecera__nota {
       flex: none;
-      width: 100%;
-      max-width: 480px;
     }
   }
   @media (max-width: 767.98px) {

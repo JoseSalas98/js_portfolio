@@ -22,7 +22,9 @@ const filas = [
   [tui('perfil.disponible', idioma), busco],
 ];
 ---
+{/* Desde 1024 px es horizontal (revisión 2): una columna por fila y los botones a la derecha. */}
 <Ventana archivo="perfil.txt" variante="oscura" class="perfil">
+  <div class="perfil__contenido">
   <dl class="perfil__filas mono">
     {
       filas.map(([clave, valor]) => (
@@ -36,6 +38,7 @@ const filas = [
   <div class="perfil__botones">
     <Boton href={cv} tipo="primario" descarga class="perfil__boton">{tui('hero.cv', idioma)}</Boton>
     <Boton href={perfil.linkedin} externo class="perfil__boton">{tui('perfil.linkedin', idioma)}</Boton>
+  </div>
   </div>
 </Ventana>
 <style>
@@ -74,5 +77,29 @@ const filas = [
     min-height: 44px;
     padding: 0 14px;
     font-size: 14px;
+  }
+  @media (min-width: 1024px) {
+    .perfil__contenido {
+      display: flex;
+      align-items: center;
+    }
+    .perfil__filas {
+      flex: 1;
+      grid-template-columns: 1fr 1.6fr 1.2fr 1fr 1fr;
+      column-gap: 28px;
+      padding: 18px 22px 14px;
+    }
+    .perfil__fila {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 6px;
+    }
+    .perfil__botones {
+      flex: none;
+      padding: 18px 22px;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
   }
 </style>
