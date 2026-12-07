@@ -17,10 +17,8 @@ interface Props {
   titulo: string;
   descripcion: string;
   seccion?: 'historia' | 'proyectos';
-  /** Activa la profundidad al recorrer (solo Inicio y ProyectoTecnico, FR-073). */
-  profundidad?: boolean;
 }
-const { idioma, titulo, descripcion, seccion, profundidad = false } = Astro.props;
+const { idioma, titulo, descripcion, seccion } = Astro.props;
 // Rutas desde la raíz del sitio; conBase() antepone la subcarpeta de Pages (/js_portfolio) al publicar.
 const ruta = sinBase(Astro.url.pathname);
 const absoluta = (r: string) => new URL(conBase(r), Astro.site).href;
@@ -82,7 +80,8 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
     <a class="saltar" href="#contenido">{tui('saltar', idioma)}</a>
     <div id="arriba"></div>
     <BarraSuperior idioma={idioma} seccion={seccion} />
-    <main id="contenido" tabindex="-1" data-profundidad={profundidad ? '' : undefined}>
+    {/* Profundidad al recorrer en todas las páginas (profundidad.ts). */}
+    <main id="contenido" tabindex="-1" data-profundidad>
       <slot />
     </main>
     <PieContacto idioma={idioma} />

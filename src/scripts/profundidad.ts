@@ -1,15 +1,46 @@
 /**
  * Profundidad al recorrer la página (revisión 2, FR-073 a FR-077, research R18,
- * contracts/interacciones.md § Profundidad). Solo actúa en vistas con [data-profundidad] y con
- * movimiento permitido; sin JS los atributos no hacen nada y todo queda opaco y quieto.
+ * contracts/interacciones.md § Profundidad). Actúa en todas las páginas (decisión de José,
+ * 2026-12-07) y solo con movimiento permitido; sin JS todo queda opaco y quieto.
+ *
+ * Además de los atributos puestos a mano, cada objeto de la página (títulos, párrafos, elementos
+ * de lista, ventanas, tarjetas, figuras, botones, casetes) recibe los dos efectos. Se marca solo el
+ * más externo, para que un bloque y su contenido no se animen dos veces.
  *
  * - [data-aparece]: lo que está fuera de pantalla al arrancar empieza transparente y aparece una
  *   vez al entrar. Lo que ya se ve al cargar (el héroe) nunca se oculta.
  * - [data-capa="fondo|medio|texto"]: se desplaza con `transform` según cuánto de su recorrido por
- *   la ventana lleva, hasta 40 / 24 / 8 px (la mitad por debajo de 768 px). En el punto de partida
+ *   la ventana lleva, hasta 48 / 32 / 16 px (la mitad por debajo de 768 px). En el punto de partida
  *   el desplazamiento es 0, así el primer cuadro coincide con la maqueta.
  */
-const AMPLITUD = { fondo: 40, medio: 24, texto: 8 } as const;
+const AMPLITUD = { fondo: 48, medio: 32, texto: 16 } as const;
+const OBJETOS = 'h1, h2, h3, h4, p, li, figure, table, .ventana, .nota, .boton, .lomo, .tarjeta-vacia, [data-tarjeta]';
+/** Objetos que van en la capa media; el resto (texto, botones) va en la de texto. */
+const MEDIOS = 'figure, table, .ventana, .nota, .lomo, .tarjeta-vacia, [data-tarjeta]';
+const MARCADOS = `${OBJETOS}, [data-aparece], [data-capa]`;
+
+/** Marca los objetos de la página que no traen atributos; devuelve los marcados para limpiarlos. */
+function marcarObjetos(): HTMLElement[] {
+  const marcados: HTMLElement[] = [];
+  const zonas = document.querySelectorAll<HTMLElement>('main, footer.pie');
+  for (const zona of zonas) {
+    for (const el of zona.querySelectorAll<HTMLElement>(OBJETOS)) {
+      if (el.closest('[data-sin-profundidad], [aria-hidden="true"]:not([data-aparece])')) continue;
+      const padre = el.parentElement?.closest(MARCADOS);
+      if (padre && zona.contains(padre)) continue;
+      if (!el.hasAttribute('data-aparece')) {
+        el.setAttribute('data-aparece', '');
+        el.dataset.autoAparece = '';
+      }
+      if (!el.hasAttribute('data-capa') && !el.querySelector('[data-capa]')) {
+        el.dataset.capa = el.matches(MEDIOS) ? 'medio' : 'texto';
+        el.dataset.autoCapa = '';
+      }
+      marcados.push(el);
+    }
+  }
+  return marcados;
+}
 type Capa = keyof typeof AMPLITUD;
 
 let limpiar: (() => void) | null = null;
@@ -20,6 +51,7 @@ function iniciar(): void {
   if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
   const raiz = document.documentElement;
   raiz.classList.add('profundidad');
+  const automaticos = marcarObjetos();
 
   // Aparición: se ocultan solo los que no intersectan la ventana ahora mismo.
   const alto = () => window.innerHeight;
@@ -101,6 +133,13 @@ function iniciar(): void {
     capas.forEach((el) => {
       el.style.transform = '';
       el.style.willChange = '';
+    });
+    // Los objetos marcados por el script vuelven a quedar sin atributos.
+    automaticos.forEach((el) => {
+      if (el.dataset.autoAparece !== undefined) el.removeAttribute('data-aparece');
+      if (el.dataset.autoCapa !== undefined) el.removeAttribute('data-capa');
+      delete el.dataset.autoAparece;
+      delete el.dataset.autoCapa;
     });
     limpiar = null;
   };

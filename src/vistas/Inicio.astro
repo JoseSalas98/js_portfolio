@@ -12,7 +12,7 @@ const { idioma } = Astro.props;
 const { persona } = await sitio();
 const titulo = `${persona.nombre} · ${t(persona.rol, idioma)}`;
 ---
-<Base idioma={idioma} titulo={titulo} descripcion={t(persona.especialidad, idioma)} profundidad>
+<Base idioma={idioma} titulo={titulo} descripcion={t(persona.especialidad, idioma)}>
   <Hero idioma={idioma} />
   <ProyectosRecientes idioma={idioma} />
 </Base>

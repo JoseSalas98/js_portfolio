@@ -5,7 +5,8 @@ import { test, type Page } from '@playwright/test';
  * existentes y se aplica la paleta oscura con CSS inyectado, sin texto de contenido nuevo.
  * Salida: kit-portafolio/maquetas-revision-2/<pagina>-<modo>.png. No forma parte de npm test.
  *
- * Uso: npm run build && npx playwright test tests/e2e/maquetas-revision2.spec.ts --project=escritorio
+ * Uso: npm run build && MAQUETAS=1 npx playwright test tests/e2e/maquetas-revision2.spec.ts --project=escritorio
+ * Ya aprobadas (2026-12-06) y desfasadas respecto de las páginas: correrlo sobrescribe los PNG.
  */
 const SALIDA = 'kit-portafolio/maquetas-revision-2';
 const GENERAL = '/proyectos/demand-driven-replenishment/';

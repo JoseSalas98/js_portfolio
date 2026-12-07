@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Las maquetas de la revisión 2 ya están aprobadas y el generador sobrescribe sus PNG: solo corre
+  // si se pide con MAQUETAS=1.
+  testIgnore: process.env.MAQUETAS ? [] : ['**/maquetas-revision2.spec.ts'],
   fullyParallel: true,
   reporter: [['list']],
   use: {
