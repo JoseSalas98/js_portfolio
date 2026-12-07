@@ -16,7 +16,6 @@ const lista = await capitulos();
 const inicial = (await capituloInicial())?.data.numero;
 const { historia } = await sitio();
 const nn = (n: number) => String(n).padStart(2, '0');
-const total = nn(lista.length);
 ---
 {
   lista.length > 0 && (
@@ -24,7 +23,7 @@ const total = nn(lista.length);
       <div class="contenedor videoteca__interior">
         <SeccionTitulo etiqueta={tui('seccion.capitulos', idioma)} titulo={t(historia.titulo_capitulos, idioma)} id="capitulos-titulo" />
         <div class="videoteca__grilla">
-          <div>
+          <div class="videoteca__columna">
             <p class="videoteca__rotulo mono" aria-hidden="true">{tui('historia.videoteca', idioma)}</p>
             <div class="lomos" role="tablist" aria-orientation="vertical" aria-label={tui('historia.capitulos', idioma)} data-videoteca>
               {lista.map((c) => {
@@ -35,7 +34,7 @@ const total = nn(lista.length);
                     type="button"
                     role="tab"
                     class="lomo"
-                    id={`lomo-${nn(n)}`}
+                    id={`capitulo-${nn(n)}`}
                     data-capitulo={n}
                     aria-selected={activo ? 'true' : 'false'}
                     aria-controls={`panel-${nn(n)}`}
@@ -60,7 +59,7 @@ const total = nn(lista.length);
               const n = nn(d.numero);
               const medio = d.medio;
               return (
-                <section class="panel" role="tabpanel" id={`panel-${n}`} aria-labelledby={`lomo-${n}`} data-panel tabindex="0">
+                <section class="panel" role="tabpanel" id={`panel-${n}`} aria-labelledby={`capitulo-${n}`} data-panel tabindex="0">
                   <Ventana archivo={`capitulo_${n}.vhs`}>
                     <div class="panel__marco">
                       <Pantalla idioma={idioma} indicadores={false} class="panel__pantalla">
@@ -85,25 +84,9 @@ const total = nn(lista.length);
                         </div>
                       </Pantalla>
                     </div>
-                    <div class="panel__texto">
-                      <h3 class="panel__titulo">{t(d.titulo, idioma)}</h3>
-                      <p class="panel__cuerpo">{t(d.texto, idioma)}</p>
-                      <p class="panel__aprendizaje">
-                        <span class="solo-lectores">{tui('historia.aprendizaje', idioma)}: </span>
-                        {t(d.aprendizaje, idioma)}
-                      </p>
-                      <div class="panel__navegacion">
-                        <button type="button" class="panel__boton bisel" data-capitulo-prev disabled={i === 0}>
-                          {tui('historia.anterior', idioma)}
-                        </button>
-                        <p class="panel__contador mono" data-capitulo-contador>
-                          {n} / {total}
-                        </p>
-                        <button type="button" class="panel__boton panel__boton--oscuro bisel" data-capitulo-next disabled={i === lista.length - 1}>
-                          {tui('historia.siguiente', idioma)}
-                        </button>
-                      </div>
-                    </div>
+                    {/* Revisión 2 (FR-027, FR-028a): el reproductor lleva solo el video y un título pequeño;
+                        los lomos son la navegación. */}
+                    <h3 class="panel__titulo">{t(d.titulo, idioma)}</h3>
                   </Ventana>
                 </section>
               );
@@ -120,11 +103,21 @@ const total = nn(lista.length);
     padding-top: 56px;
     padding-bottom: 56px;
   }
+  /* Colores propios de los lomos; la fase de modo oscuro los pasa a tokens. */
+  .videoteca {
+    --lomo-borde: #1a1512;
+    --lomo-carrete: #4a4038;
+  }
   .videoteca__grilla {
     display: grid;
     grid-template-columns: 420px minmax(0, 1fr);
     gap: 48px;
-    align-items: start;
+    /* La columna de lomos mide lo mismo que el reproductor (FR-028a, research R21). */
+    align-items: stretch;
+  }
+  .videoteca__columna {
+    display: flex;
+    flex-direction: column;
   }
   .videoteca__rotulo {
     margin-bottom: 14px;
@@ -132,11 +125,13 @@ const total = nn(lista.length);
     color: var(--etiqueta-texto);
   }
   .lomos {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
   .lomo {
+    flex: 1;
     width: calc(100% - 36px);
     min-height: 66px;
     padding: 0 10px;
@@ -144,7 +139,7 @@ const total = nn(lista.length);
     align-items: center;
     gap: 10px;
     background: var(--tinta);
-    border: 1.5px solid #1a1512;
+    border: 1.5px solid var(--lomo-borde);
     color: var(--tinta);
     text-align: left;
     cursor: pointer;
@@ -157,10 +152,12 @@ const total = nn(lista.length);
     flex: none;
     width: 10px;
     height: 40px;
-    background: #4a4038;
+    background: var(--lomo-carrete);
   }
   .lomo__etiqueta {
     flex: 1;
+    align-self: stretch;
+    margin: 12px 0;
     min-width: 0;
     min-height: 44px;
     padding: 5px 12px;
@@ -208,7 +205,7 @@ const total = nn(lista.length);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    box-shadow: inset 0 0 0 2px #1a1512;
+    box-shadow: inset 0 0 0 2px var(--lomo-borde);
   }
   .videoteca :global(.panel__pantalla::after) {
     z-index: 3;
@@ -249,76 +246,11 @@ const total = nn(lista.length);
   .panel:has(video-ligero[data-reproduciendo]) .panel__vhs {
     display: none;
   }
-  .panel__texto {
-    padding: 18px 18px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
   .panel__titulo {
-    font: 900 26px/1.15 var(--f-titulos);
-  }
-  /* Mismo alto en todos los capítulos: el texto ocupa siempre 3 líneas y la frase 1,
-     para que al cambiar de cinta nada salte. */
-  .panel__cuerpo {
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--texto-suave);
-    height: calc(3 * 1.55em);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
-  }
-  .panel__aprendizaje {
-    min-height: calc(1.4em + 24px);
-    padding: 12px 14px;
-    background: var(--crema);
-    border-left: 4px solid var(--oxido);
-    font: 600 15px/1.4 var(--f-texto);
-  }
-  .panel__navegacion {
-    margin-top: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .panel__boton {
-    min-height: 44px;
-    padding: 0 14px;
-    background: var(--panel);
-    color: var(--tinta);
-    font: 600 14px/1 var(--f-texto);
-    cursor: pointer;
-  }
-  .panel__boton--oscuro {
-    background: var(--tinta);
-    color: var(--crema);
-  }
-  .panel__boton:disabled {
-    background: var(--panel);
-    color: var(--etiqueta-texto);
-    opacity: 0.6;
-    cursor: default;
-  }
-  .panel__contador {
-    font-size: 14px;
-    color: var(--texto-suave);
+    padding: 12px 18px 14px;
+    font: 800 16px/1.3 var(--f-titulos);
   }
 
-  /* Escritorio angosto: el panel es más estrecho, se reservan 4 líneas y 2 para la frase. */
-  @media (min-width: 1024px) and (max-width: 1279.98px) {
-    .panel__cuerpo {
-      height: calc(4 * 1.55em);
-      -webkit-line-clamp: 4;
-      line-clamp: 4;
-    }
-    .panel__aprendizaje {
-      min-height: calc(2 * 1.4em + 24px);
-    }
-  }
   @media (max-width: 1023.98px) {
     .videoteca__grilla {
       grid-template-columns: minmax(0, 1fr);
@@ -350,6 +282,7 @@ const total = nn(lista.length);
     }
     .lomo__etiqueta {
       min-height: 42px;
+      margin: 6px 0;
       padding: 3px 10px;
     }
     .lomo__titulo {
@@ -358,33 +291,8 @@ const total = nn(lista.length);
     .panel__marco {
       padding: 8px 8px 0;
     }
-    .panel__texto {
-      padding: 14px 12px;
-    }
-    .panel__titulo {
-      font-size: 22px;
-    }
-    .panel__cuerpo {
-      height: calc(6 * 1.55em);
-      -webkit-line-clamp: 6;
-      line-clamp: 6;
-    }
-    .panel__aprendizaje {
-      min-height: calc(2 * 1.4em + 24px);
-    }
     .panel__vhs {
       font-size: 12px;
-    }
-    .panel__navegacion {
-      flex-wrap: wrap;
-    }
-    .panel__contador {
-      order: -1;
-      width: 100%;
-      text-align: center;
-    }
-    .panel__boton {
-      flex: 1;
     }
   }
 </style>

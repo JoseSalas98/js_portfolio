@@ -90,9 +90,6 @@ const ui = {
   'etapa.lectura': { es: 'Lectura de la figura', en: 'Reading of the figure' },
   'usalo.capitulos': { es: 'Capítulos del recorrido', en: 'Walkthrough chapters' },
 
-  'historia.anterior': { es: '◀ Capítulo anterior', en: '◀ Previous chapter' },
-  'historia.siguiente': { es: 'Capítulo siguiente ▶', en: 'Next chapter ▶' },
-  'historia.aprendizaje': { es: 'Aprendizaje clave', en: 'Key lesson' },
   'historia.cap': { es: 'CAP.', en: 'CH.' },
   'historia.videoteca': { es: 'VIDEOTECA', en: 'VIDEO LIBRARY' },
   'historia.capitulos': { es: 'Capítulos de mi historia', en: 'Chapters of my story' },
