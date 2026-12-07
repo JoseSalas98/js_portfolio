@@ -19,6 +19,9 @@
 
   /* Espaciado y ancho */
   --contenedor: 1280px;    /* con 32px de padding lateral */
+  /* Alto de la barra superior fija (revisión 2, R13). Respaldo por breakpoint;
+     desplazamiento.ts lo ajusta al alto real medido. */
+  --alto-barra: 78px;
 
   /* Derivados tomados de referencia-html/ */
   --bisel-claro: #FFFDF7;
@@ -31,4 +34,10 @@
   --etiqueta-texto: #6B604F;
   /* Oliva para texto pequeño: #5F6B34 da 4.1:1 sobre panel; este da ≥ 5.5:1 (AA). */
   --oliva-texto: #4B5528;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --alto-barra: 112px;
+  }
 }

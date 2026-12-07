@@ -1,15 +1,15 @@
 ---
 import Resaltado from '../base/Resaltado.astro';
-import Icono from '../../iconos/Icono.astro';
 import { tui } from '../../i18n/ui';
-import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
+import { IDIOMAS, IDIOMAS_PUBLICADOS, sinBase, url, type Idioma } from '../../i18n/idioma';
 
 interface Props {
   idioma: Idioma;
   seccion?: 'historia' | 'proyectos';
 }
 const { idioma, seccion } = Astro.props;
-const ruta = Astro.url.pathname;
+// Sin la base de Pages: url() la vuelve a poner al armar el enlace del otro idioma.
+const ruta = sinBase(Astro.url.pathname);
 
 const menu = [
   { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
@@ -20,9 +20,9 @@ const menu = [
 <header class="barra">
   <div class="contenedor barra__fila">
     <div class="barra__izquierda">
-      <button type="button" class="barra__inicio bisel" popovertarget="menu-movil" aria-label={`${tui('menu.inicio', idioma)} · ${tui('menu.principal', idioma)}`}>
-        <Icono nombre="avion" tamano={18} />
-        <span>{tui('menu.inicio', idioma)}</span>
+      <button type="button" class="barra__inicio bisel" popovertarget="menu-movil">
+        <span class="barra__hamburguesa" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>{tui('menu.boton', idioma)}</span>
       </button>
       <nav id="menu-movil" class="barra__popover bisel" popover aria-label={tui('menu.principal', idioma)} data-menu-movil>
         <ul role="list">
@@ -36,6 +36,24 @@ const menu = [
             ))
           }
         </ul>
+        {/* En móvil el sonido vive dentro del menú; sonido.ts sincroniza todos los [data-sonido-toggle]. */}
+        <div class="barra__popover-sonido">
+          <button
+            type="button"
+            class="barra__sonido barra__sonido--menu"
+            data-sonido-toggle
+            aria-pressed="false"
+            data-texto-no={tui('sonido.no', idioma)}
+            data-texto-si={tui('sonido.si', idioma)}
+            data-accion-activar={tui('sonido.activar', idioma)}
+            data-accion-apagar={tui('sonido.apagar', idioma)}
+          >
+            <span aria-hidden="true">♪</span>
+            {/* El estado queda para lectores de pantalla (con aria-pressed); a la vista solo la acción. */}
+            <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
+            <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
+          </button>
+        </div>
       </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
         <Resaltado>josesalas</Resaltado>
@@ -66,8 +84,8 @@ const menu = [
         data-accion-apagar={tui('sonido.apagar', idioma)}
       >
         <span aria-hidden="true">♪</span>
-        <span data-sonido-estado>{tui('sonido.no', idioma)}</span>
-        <span aria-hidden="true">·</span>
+        {/* El estado queda para lectores de pantalla (con aria-pressed); a la vista solo la acción. */}
+        <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
         <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
       </button>
       <nav class="barra__idiomas" aria-label={tui('menu.idioma', idioma)}>
@@ -76,9 +94,9 @@ const menu = [
             <>
               {i > 0 && <span class="barra__separador" aria-hidden="true">|</span>}
               {cod === idioma ? (
-                <a href={rutaEnIdioma(ruta, cod)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : IDIOMAS_PUBLICADOS.includes(cod) ? (
-                <a href={rutaEnIdioma(ruta, cod)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : (
                 <a role="link" aria-disabled="true" lang={cod} class="barra__inactivo">{cod.toUpperCase()}</a>
               )}
@@ -98,9 +116,18 @@ const menu = [
   });
 </script>
 <style>
+  /* Fija arriba al hacer scroll (FR-002). La línea de 1,5 px es del mockup; al bajar aparece
+     además una sombra dura, sin difuminar (constitución I), que separa la barra del contenido. */
   .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1.5px solid var(--tinta);
     background: var(--crema);
+    box-shadow: none;
+  }
+  :global(html[data-desplazado]) .barra {
+    box-shadow: 0 3px 0 0 var(--linea);
   }
   .barra__fila {
     min-height: 76px;
@@ -180,7 +207,8 @@ const menu = [
     color: var(--texto-tenue);
   }
   .barra__inicio,
-  .barra__popover {
+  .barra__popover,
+  .barra__popover-sonido {
     display: none;
   }
   .barra__popover:popover-open {
@@ -211,8 +239,16 @@ const menu = [
       font: 700 15px/1 var(--f-texto);
       cursor: pointer;
     }
-    .barra__inicio :global(svg) {
-      fill: #fffdf7;
+    .barra__hamburguesa {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .barra__hamburguesa i {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: currentColor;
     }
     .barra__popover {
       position: fixed;
@@ -243,11 +279,17 @@ const menu = [
       display: inline-flex;
       align-items: center;
     }
-    .barra__derecha {
-      width: 100%;
-      justify-content: space-between;
+    .barra__fila {
+      flex-wrap: nowrap;
+    }
+    .barra__derecha > .barra__sonido {
+      display: none;
+    }
+    .barra__popover-sonido {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 14px 0;
       border-top: 1px solid var(--linea);
-      margin-top: 8px;
     }
     .barra__idiomas a {
       min-width: 44px;

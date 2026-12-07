@@ -180,3 +180,201 @@ Alternativas consideradas.
 - **Razón**: cada criterio de aceptación del brief tiene una prueba automática o una captura.
 - **Alternativas**: comparación visual automática píxel a píxel con los mockups (descartada: los
   mockups tienen textos de relleno y posiciones absolutas; daría falsos fallos).
+
+---
+
+# Revisión 2 (2026-12-06)
+
+Decisiones para los hallazgos de la revisión frontend (spec revisión 2, constitución 1.1.0).
+Mismo formato: Decisión · Razón · Alternativas consideradas.
+
+## R13. Barra fija, línea al bajar y anclas
+
+- **Decisión**: `.barra { position: sticky; top: 0; z-index }` con fondo `var(--crema)` opaco.
+  `desplazamiento.ts` observa el `<div id="arriba">` que ya existe con un `IntersectionObserver`
+  y pone `html[data-desplazado]` cuando sale de pantalla; con ese atributo aparece el borde
+  inferior de la barra (2 px `var(--tinta)`, sin sombra difusa) y se oculta el aviso del hero
+  (R15). Las anclas se corrigen con `html { scroll-padding-top: calc(var(--alto-barra) + 16px) }`,
+  que también cubre las anclas que llegan desde otra página (`/#contacto`). `--alto-barra` se fija
+  por breakpoint en `tokens.css`.
+- **Razón**: sin escuchar `scroll`; el observador cuesta casi nada. `scroll-padding-top` cubre
+  todos los destinos sin marcar cada uno.
+- **Alternativas**: `scroll-margin-top` en cada destino (descartada: hay que recordar marcar los
+  nuevos); `animation-timeline: scroll()` para la línea (descartada: Firefox no lo trae estable);
+  `position: fixed` (descartada: obliga a reservar el alto a mano y causa CLS).
+
+## R14. Escritura de `logros.txt`
+
+- **Decisión**: el `<p>` real con las líneas queda en el HTML y reserva el tamaño final. Cuando
+  `escritura.ts` arranca (solo con `prefers-reduced-motion: no-preference`), crea encima una
+  copia `aria-hidden="true"` con la misma tipografía y ancho, pone el texto real en
+  `color: transparent` (sigue en el árbol de accesibilidad) y escribe la copia línea por línea a
+  la velocidad de la consola (~45 ms por carácter, sin pausas entre líneas largas). Empieza
+  cuando la ventana entra en pantalla (`IntersectionObserver`, umbral 0,5) **y** la consola emitió
+  `animationend` en su segunda línea (o pasaron 3,4 s, como respaldo). Al terminar, se quita la
+  copia y el texto real recupera su color. Se ejecuta una vez por carga de página.
+- **Razón**: cumple FR-006a: texto completo para lectores y buscadores, sin CLS (la copia es
+  absoluta sobre un bloque que ya tiene su alto) y sin dos escrituras a la vez.
+- **Alternativas**: `steps()` sobre el ancho, como la consola (descartada: las líneas se parten en
+  el celular); un `<span>` por letra (descartada: algunos lectores leen letra por letra).
+
+## R15. Aviso de desplazamiento
+
+- **Decisión**: el aviso sube de 14 a 16 px, pasa a `var(--texto-suave)` con las flechas en
+  `var(--oxido)`, y rebota 6 px con `@keyframes` (2 s, `ease-in-out`, infinito) solo bajo
+  `prefers-reduced-motion: no-preference`. Con `html[data-desplazado]` pasa a `opacity: 0` y
+  `visibility: hidden` (transición de 200 ms). Si la página carga ya desplazada, el observador
+  pone el atributo antes del primer cuadro visible y el aviso no aparece.
+- **Razón**: más visible sin agregar texto nuevo; reutiliza el estado de R13.
+- **Alternativas**: ocultarlo con JS al primer `scroll` (descartada: duplica el estado de R13).
+
+## R16. Modo claro y oscuro
+
+- **Decisión**:
+  - Cada token de color de `tokens.css` pasa a `light-dark(<claro>, <oscuro>)` con los valores de
+    FR-071. `:root { color-scheme: light dark }` sigue al sistema; `:root[data-tema="claro"]` y
+    `[data-tema="oscuro"]` fijan `color-scheme: light` o `dark`.
+  - Un `<script is:inline>` en `<head>` (antes de las hojas de estilo) lee
+    `localStorage.tema` dentro de `try` y, si existe, pone `data-tema` en `<html>`. Escucha
+    `astro:before-swap` para copiar el atributo al `newDocument` del `ClientRouter`, de modo que
+    cambiar de página no produce destello.
+  - `tema.ts` maneja los botones `[data-tema-toggle]` (barra de escritorio y menú móvil): alterna,
+    guarda, actualiza `aria-pressed` y el nombre accesible ("Activar modo oscuro" / "Activar modo
+    claro") y ajusta `<meta name="theme-color">` (hay dos, con `media` por esquema, para la
+    primera carga).
+  - Sin JS o sin almacenamiento, manda el sistema y el botón no se muestra sin JS (se renderiza
+    con `hidden` y el script lo descubre).
+- **Razón**: con `light-dark()` los componentes no se tocan para cambiar de modo; el respaldo sin
+  JS sale gratis del sistema; el script en línea evita el destello (SC-013).
+- **Alternativas**: bloque duplicado de tokens bajo `[data-tema="oscuro"]` y otro bajo
+  `@media (prefers-color-scheme: dark)` (descartada: dos copias de la paleta que mantener);
+  cookie y HTML por modo (descartada: sitio estático).
+
+## R17. Colores derivados y zonas que no cambian de modo
+
+- **Decisión**:
+  - Los derivados de `tokens.css` que no están en la tabla de FR-071 también pasan a
+    `light-dark()`. Propuesta inicial (se ajusta en la maqueta y se verifica con el script de
+    contraste): `--texto-claro` → `#211A16` (texto sobre óxido: 6,27:1); `--etiqueta-texto` →
+    `#A3957F` (4,77:1 sobre panel); `--oliva-texto` → `#A7B36A` (6,19:1); `--bisel-claro` →
+    `#4C4038`; `--bisel-oscuro` → `#120E0C`; `--estela` → `#4C4038`.
+  - Los colores sueltos en componentes (`#8E9A55` y `#5E5249` de los degradados de barra de
+    título, `#1a1512` y `#4a4038` de los lomos, `#7FA05B` y `#D6CAB5` del TV, `#C9B89C` y
+    `#FFFDF7` de los aviones) se vuelven tokens con su par oscuro.
+  - Tokens de la consola: `--consola-fondo`, `--consola-texto`, `--consola-tenue` y
+    `--consola-why`; en oscuro valen `#F1E8D8`, `#2A221D`, `#5E5249` y `#8E4424` (FR-072; "why"
+    5,75:1).
+  - Zonas fijas en claro: la clase `.paleta-clara` pone `color-scheme: light` y se aplica al pie
+    completo, al cuerpo de `logros.txt` y al contenido interior de las pantallas (TV,
+    reproductores, figuras). El fondo de cada pantalla queda fuera de esa clase para tomar
+    `--pantalla` oscuro (`#120E0C`). Las figuras y miniaturas no se invierten.
+- **Razón**: `light-dark()` se resuelve en el elemento que usa la variable, así que fijar
+  `color-scheme` en un contenedor fija todo su interior sin repetir valores.
+- **Alternativas**: invertir con `filter` (descartada: altera fotos y gráficas y no es la paleta
+  aprobada).
+
+## R18. Parallax y aparición al hacer scroll
+
+- **Decisión**: un solo módulo, `profundidad.ts`, que se activa en `astro:page-load` solo si
+  existe `[data-profundidad]` (lo ponen las vistas `Inicio` y `ProyectoTecnico`) y solo con
+  `prefers-reduced-motion: no-preference`; en `astro:before-swap` se desmonta.
+  - **Aparición**: los elementos con `data-aparece` (lo ponen por defecto `Ventana`,
+    `TarjetaProyecto`, `TarjetaVacia` y los títulos de sección) empiezan visibles. El script marca
+    `html.profundidad` y oculta (`opacity: 0; translate: 0 16px`) solo los que **no** están en
+    pantalla al arrancar; al entrar (umbral 0,15) se les quita la clase con una transición de
+    500 ms. Lo que ya está a la vista al cargar, como el hero, nunca se oculta (protege LCP).
+  - **Parallax**: `data-capa="fondo|medio|texto"` con amplitudes máximas de 40, 24 y 8 px en
+    escritorio, la mitad por debajo de 768 px. Un `IntersectionObserver` lleva la lista de capas
+    visibles y un único `requestAnimationFrame` por evento `scroll` (pasivo) aplica
+    `translate` según la posición del elemento en la ventana. Solo `transform` (sin CLS) y
+    `will-change: transform` únicamente mientras la capa está visible.
+  - Asignación: aviones y estelas → `fondo`; ventanas, TV, tarjetas y figuras → `medio`; bloques
+    de texto → `texto`. Un elemento sin `data-capa` no se mueve.
+  - Sin JS: los atributos no hacen nada; todo queda opaco y quieto.
+- **Razón**: FR-073 a FR-077 con un solo script y atributos reutilizables; el mismo patrón de
+  `IntersectionObserver` que `carrusel.ts`.
+- **Alternativas**: `animation-timeline: view()` (descartada: sin soporte estable en Firefox y
+  Safari); librerías (GSAP, Lenis) (descartadas por la constitución y porque Lenis secuestra el
+  scroll).
+
+## R19. Formulario de contacto (rama `feature_012/formulario_contacto`)
+
+- **Decisión**:
+  - Configuración opcional en `sitio.yml`: `contacto.formulario` con `servicio`
+    (`formspree` | `web3forms`) e `id` (el id de formulario de Formspree o la clave pública de
+    acceso de Web3Forms). **Si falta, el formulario no se renderiza** y el pie queda como hoy.
+  - Marcado: `<form method="POST" action="<endpoint>">` con `nombre`, `email`, `mensaje`
+    (`required`, `type="email"`, `maxlength` 100 / 254 / 5000), el idioma de la página en un campo
+    oculto y el campo trampa del servicio (`_gotcha` en Formspree, `botcheck` en Web3Forms)
+    escondido fuera de pantalla con `tabindex="-1"` y `autocomplete="off"`.
+  - `formulario.ts` intercepta el envío: `checkValidity()` y mensajes por campo
+    (`setCustomValidity` + texto bajo el campo con `aria-describedby`), luego `fetch` con
+    `Accept: application/json`. Estados en una región `role="status"`: enviando (botón
+    `disabled`), enviado (se vacía el formulario) y error (se conserva lo escrito y se ofrece el
+    correo). Tiempo máximo de 15 s con `AbortController`.
+  - Sin JS: el envío nativo al servicio funciona (ambos servicios aceptan POST de formulario y
+    muestran su página de confirmación); el correo sigue visible.
+- **Razón**: FR-064 a FR-068; el sitio no depende del servicio para construirse y la rama se puede
+  terminar antes de que exista la cuenta: al crearla, solo se llena `id` y se une la rama.
+- **Alternativas**: Netlify Forms o funciones serverless (descartadas: el sitio vive en GitHub
+  Pages); `mailto:` con cuerpo (descartada: es la fricción que se quiere quitar).
+- **Por verificar al crear la cuenta**: nombre exacto del campo trampa, límites del plan gratuito
+  y si el servicio exige confirmar el dominio `josesalas98.github.io`.
+
+## R20. Tarjetas "Próximamente"
+
+- **Decisión**: derivado en build `huecos = (3 − n mod 3) mod 3`, donde `n` es la cantidad de
+  tarjetas de la cuadrícula: en el inicio solo si no hay carrusel (n ≤ 3), en el índice siempre.
+  Se renderizan como `<li aria-hidden="true">` con `TarjetaVacia` (borde punteado de 2 px
+  `var(--linea)`, fondo transparente, texto "Próximamente" / "Coming soon" centrado en
+  `var(--etiqueta-texto)`), sin enlaces. Se ocultan por debajo de 768 px y, en el índice, mientras
+  un filtro distinto de "todas" está activo (`filtros.ts`).
+- **Razón**: regla derivada de los datos (constitución VII); no la cuentan los lectores de
+  pantalla ni la recorre el teclado.
+- **Alternativas**: rellenar con CSS (`::after` en la cuadrícula) (descartada: no permite varias
+  tarjetas ni el texto traducido).
+
+## R21. Videoteca y disposiciones sin huecos
+
+- **Decisión (videoteca)**: el panel queda con la `Ventana capitulo_NN.vhs`, el video o foto 16:9
+  y el título del capítulo en 16 px. Se retiran del marcado la descripción, el aprendizaje, el
+  contador y los botones anterior/siguiente (los campos siguen en el esquema del capítulo). La
+  grilla usa `align-items: stretch` y los lomos se reparten el alto con `flex: 1`, así la columna
+  de cintas mide lo mismo que el panel. `videoteca.ts` además selecciona el capítulo del hash
+  `#capitulo-NN` (para la lista de capítulos de Mi historia).
+- **Decisión (disposiciones)**: antes de construir, se generan capturas a 1440 px del estado
+  actual y se marcan los huecos con la definición de la especificación. Para cada página se
+  presenta una maqueta HTML estática con la opción por defecto (inicio: `logros.txt` bajo el TV;
+  índice: ventana corta con `recientes.versiones` y sus dos botones de ejemplo; Mi historia: nota y
+  lista de capítulos bajo la introducción; proyecto: lo que salga de las capturas). Se construye
+  solo lo aprobado.
+- **Razón**: FR-027, FR-028a, FR-056 a FR-062 y la regla de maqueta previa.
+- **Alternativas**: alto fijo en px para los lomos (descartada: se rompe con otro ancho de
+  contenedor).
+
+## R22. Pruebas de la revisión 2
+
+- **Decisión**:
+  - **Barra y anclas** (SC-011): a 1440 y 375 px, bajar a varias alturas y comprobar que la barra
+    sigue en `top: 0`; pulsar cada ancla y comprobar que el `top` del título de destino es mayor
+    o igual que el alto de la barra.
+  - **Escritura** (SC-016): sin movimiento reducido, el texto visible crece en orden; con
+    movimiento reducido y con `javaScriptEnabled: false`, `innerText` completo al cargar.
+  - **Modo** (SC-012, SC-013): `emulateMedia({ colorScheme })` para la preferencia inicial;
+    clic en el botón y recarga para la persistencia; `addInitScript` que registra el
+    `data-tema` en el primer `requestAnimationFrame` para comprobar que no hubo destello; axe en
+    las 5 páginas × 2 idiomas × 2 modos.
+  - **Profundidad** (SC-015): `PerformanceObserver('layout-shift')` durante un recorrido con
+    `mouse.wheel`, CLS ≤ 0,1; ningún `transform` en Mi historia, índice ni resumen general; con
+    movimiento reducido, ningún elemento con `opacity < 1` ni `transform`.
+  - **Formulario** (SC-014): `page.route` sobre el endpoint del servicio para simular 200, 4xx y
+    caída de red; envíos vacíos o con email no válido no generan petición; el campo trampa no
+    es enfocable. La entrega real a José se comprueba a mano una vez creada la cuenta.
+  - **Huecos** (SC-010): parte medible automática (diferencia de alto entre las dos columnas del
+    hero ≤ 15 %; cabecera del índice sin columna vacía); el resto se aprueba con las capturas en
+    los dos modos junto a las maquetas.
+  - **Lighthouse**: segunda pasada en modo oscuro con un `puppeteerScript` que fija
+    `localStorage.tema` antes de navegar.
+- **Razón**: cada criterio nuevo de la especificación queda con una prueba automática o una
+  captura aprobada.
+- **Alternativas**: pruebas visuales píxel a píxel (descartada por la misma razón de R12).

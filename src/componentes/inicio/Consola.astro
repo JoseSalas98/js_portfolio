@@ -2,17 +2,15 @@
 /** Ventana keep_calm.exe con el lema escrito letra por letra (research R9). */
 import Ventana from '../base/Ventana.astro';
 import { tui } from '../../i18n/ui';
-import { t, type Idioma } from '../../i18n/idioma';
-import { sitio } from '../../lib/contenido';
+import type { Idioma } from '../../i18n/idioma';
 
 interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
-const datos = await sitio();
 ---
 <Ventana archivo="keep_calm.exe" class="consola">
-  <div class="consola__marco">
+  <div class="consola__marco" data-consola>
     <div class="consola__pantalla hundido">
       <p class="consola__linea1 mono"><span class="escribir escribir--1">&gt; assert understood(problem)</span></p>
       <p class="consola__linea2 mono">
@@ -22,7 +20,6 @@ const datos = await sitio();
   </div>
   <div class="consola__estado mono">
     <span>{tui('consola.listo', idioma)}</span>
-    <span>{t(datos.contacto.ciudad, idioma)} · <time data-hora-local data-zona={datos.contacto.zona_horaria} data-idioma={idioma}>{datos.contacto.zona_horaria}</time></span>
   </div>
 </Ventana>
 <style>

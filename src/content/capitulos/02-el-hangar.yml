@@ -1,22 +1,21 @@
-# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
 numero: 2
 titulo:
-  es: El hangar
-  en: The hangar
-lugar:
-  es: Taller de mantenimiento
-  en: Maintenance shop
-anio: "2015–2018"
+  es: Mis inicios en aviación
+  en: My start in aviation
+bajada:
+  es: "Mantenimiento aeronáutico"
+  en: "Aircraft maintenance"
 medio:
-  tipo: imagen
-  archivo: ./img/cap02.webp
+  tipo: video
+  url: https://youtu.be/EwOsJ2-MRio
+  poster: ./img/cap02.webp
   alt:
-    es: Ilustración de relleno del capítulo 2.
-    en: Placeholder illustration for chapter 2.
+    es: "Portada del capítulo 2: Empecé en aviones, con una lista de chequeo y un avión."
+    en: "Chapter 2 cover: I started in airplanes, with a checklist and an airplane."
 texto:
-  es: Revisaba fallas de motores y llevaba registros a mano. Empecé a notar patrones que nadie miraba.
-  en: I reviewed engine failures and kept records by hand. I began to notice patterns nobody looked at.
+  es: "Antes de los modelos hubo aviones. En mantenimiento aeronáutico aprendí que el papeleo, por aburrido que sea, existe porque alguien se equivocó antes."
+  en: "Before models there were airplanes. In aircraft maintenance I learned that paperwork, however boring, exists because someone got it wrong before."
 aprendizaje:
-  es: Los registros cuentan una historia si alguien los lee juntos.
-  en: Records tell a story if someone reads them together.
+  es: "«Más o menos» no es una medida."
+  en: "“More or less” is not a measurement."
 abre_por_defecto: false

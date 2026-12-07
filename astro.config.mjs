@@ -3,6 +3,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://josesalas98.github.io',
+  // GitHub Pages publica el repositorio js_portfolio en /js_portfolio/; en local y en las pruebas
+  // el sitio vive en la raíz. El workflow de despliegue (y `npm run build:pages`) fija BASE_PATH.
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
   i18n: {

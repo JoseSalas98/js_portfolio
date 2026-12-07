@@ -1,5 +1,6 @@
 ---
 import Boton from '../base/Boton.astro';
+import Ventana from '../base/Ventana.astro';
 import Consola from './Consola.astro';
 import TvKeepCalm from './TvKeepCalm.astro';
 import AvionesPapel from './AvionesPapel.astro';
@@ -11,7 +12,7 @@ interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
-const { persona } = await sitio();
+const { persona, contacto } = await sitio();
 const cv = await cvPara(idioma);
 ---
 <section class="hero escaneo" aria-labelledby="hero-nombre">
@@ -20,11 +21,33 @@ const cv = await cvPara(idioma);
     <div class="hero__izquierda">
       <Consola idioma={idioma} />
       <div class="hero__texto">
-        <h1 class="hero__nombre" id="hero-nombre">{persona.nombre} · {t(persona.rol, idioma)}</h1>
+        <h1 class="hero__nombre" id="hero-nombre">
+          {persona.nombre}
+          {/* El cargo va en su propia línea; cada parte ("Científico de datos", "ML / AI Engineer") se corta entera. */}
+          <span class="hero__cargo">
+            {t(persona.rol, idioma).split(' · ').map((parte, i) => (
+              <>
+                {i > 0 && ' · '}
+                <span class="hero__parte">{parte}</span>
+              </>
+            ))}
+          </span>
+        </h1>
         <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
+        {
+          persona.trayectoria && (
+            <Ventana archivo={idioma === 'es' ? 'logros.txt' : 'track_record.txt'} variante="oliva" class="hero__logros">
+              <p class="hero__trayectoria mono" data-escribir data-escribir-despues="consola" data-escritura="pendiente">
+                {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
+                {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
+              </p>
+            </Ventana>
+          )
+        }
+        <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
         <div class="hero__botones">
-          <Boton href={cv} tipo="primario" descarga>{tui('hero.cv', idioma)}</Boton>
-          <Boton href="#contacto">{tui('hero.contacto', idioma)}</Boton>
+          <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
+          <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
         </div>
       </div>
     </div>
@@ -42,6 +65,8 @@ const cv = await cvPara(idioma);
   }
   .hero__grilla {
     position: relative;
+    /* El contenido va por encima de los aviones y sus estelas. */
+    z-index: 1;
     display: grid;
     grid-template-columns: 620px 520px;
     justify-content: space-between;
@@ -50,7 +75,7 @@ const cv = await cvPara(idioma);
     padding-bottom: 96px;
   }
   .hero__izquierda {
-    margin-top: 80px;
+    margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 36px;
@@ -62,17 +87,96 @@ const cv = await cvPara(idioma);
     padding-left: 4px;
   }
   .hero__nombre {
-    font-size: 34px;
-    line-height: 1.15;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .hero__cargo {
+    display: block;
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    color: var(--texto-suave);
+  }
+  .hero__parte {
+    white-space: nowrap;
   }
   .hero__especialidad {
     font-size: 20px;
     line-height: 1.5;
     color: var(--texto-suave);
   }
+  /* Los logros van en su propia ventana (logros.txt): ninguna estela ni avión cruza el texto. */
+  .hero :global(.hero__logros) {
+    align-self: flex-start;
+    margin-block: 4px;
+  }
+  .hero__trayectoria {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--tinta);
+  }
+  /* Escritura de logros (FR-006a, research R14): mientras se escribe, el texto real queda
+     transparente debajo (reserva el tamaño y lo leen los lectores) y la copia aria-hidden se
+     escribe encima, con la misma disposición. */
+  .hero__trayectoria {
+    position: relative;
+  }
+  .hero__trayectoria[data-escritura='escribiendo'] > :not(:global(.hero__copia)),
+  .hero__trayectoria[data-escritura='escribiendo'] > :not(:global(.hero__copia))::before {
+    color: transparent;
+  }
+  .hero__trayectoria :global(.hero__copia) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+    padding: inherit;
+    pointer-events: none;
+  }
+  .hero__trayectoria :global(.hero__copia-pendiente) {
+    visibility: hidden;
+  }
+  .hero__trayectoria strong {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+  .hero__disponible {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--texto-suave);
+  }
+  .hero__punto {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.4em;
+    border-radius: 50%;
+    background: var(--oliva);
+    box-shadow: 0 0 0 3px rgba(95, 107, 52, 0.2);
+  }
+  .hero__logro {
+    position: relative;
+    padding-left: 1.2em;
+  }
+  .hero__logro::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--oxido);
+  }
   .hero__botones {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
     margin-top: 6px;
   }
@@ -111,10 +215,23 @@ const cv = await cvPara(idioma);
       gap: 24px;
     }
     .hero__nombre {
-      font-size: 28px;
+      font-size: 36px;
+    }
+    .hero__cargo {
+      font-size: 20px;
     }
     .hero__especialidad {
       font-size: 17px;
     }
+    .hero__trayectoria {
+      font-size: 15px;
+    }
+    /* Botones del mismo ancho, uno debajo del otro. */
+    .hero__botones {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
   }
 </style>
+<script src="../../scripts/escritura.ts"></script>

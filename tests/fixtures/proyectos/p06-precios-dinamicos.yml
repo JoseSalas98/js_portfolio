@@ -22,7 +22,6 @@ enlaces:
 video_problema:
   url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
   duracion: "1:30"
-  transcripcion: /descargas/proyecto-ejemplo-transcripcion.txt
 general:
   texto_camino: Camino de prueba.
   etapas:

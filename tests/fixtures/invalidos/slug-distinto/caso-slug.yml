@@ -1,0 +1,52 @@
+# Caso INVÁLIDO (slug) para tests/contenido/esquema.test.mjs. No se publica.
+slug: otro-slug
+fecha: 2021-03-10
+categoria: Pronóstico
+nombre: Proyecto de prueba 1
+tiene_herramienta: true
+problema: Problema de prueba número 1.
+resultado: Resultado de prueba número 1.
+stack: [Python, SQL]
+miniatura: ../../proyectos/img/miniatura-1.webp
+miniatura_alt: Miniatura de prueba 1.
+intro_general: Introducción general de prueba.
+intro_tecnica: Introducción técnica de prueba.
+resultado_general: Resultado general de prueba.
+nota_alcance: Nota de alcance de prueba.
+ficha:
+  rol: Rol de prueba
+  datos: Datos de prueba
+  resultado_tecnico: Métrica 0.9 vs. 0.8 base
+enlaces:
+  github: https://github.com/JoseSalas98
+  herramienta: https://example.com/
+video_problema:
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  duracion: "1:30"
+general:
+  texto_camino: Camino de prueba.
+  etapas:
+    - { titulo: Etapa uno, texto: Texto de la etapa uno. }
+    - { titulo: Etapa dos, texto: Texto de la etapa dos. }
+video_uso:
+  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  duracion: "2:00"
+  capitulos:
+    - { inicio: "0:00", titulo: Inicio }
+tecnico:
+  etapas:
+    - { titulo: Etapa A, decision: Decisión A., dato_clave: Dato A., evidencia: verificado }
+    - { titulo: Etapa B, decision: Decisión B., dato_clave: Dato B., evidencia: inferido }
+  resultados:
+    metrica: Exactitud
+    valor: "0.9"
+    linea_base: "0.8"
+    diferencia: "+0.1"
+    evidencia: verificado
+    figura: { archivo: ../../proyectos/img/figura.webp, nombre_ventana: figura.png, tipo: grafica, alt: Figura de prueba. }
+    decision: Decisión de prueba.
+    por_que: Porque es una prueba.
+  limites:
+    - Límite uno.
+    - Límite dos.
+    - Límite tres.
