@@ -1,0 +1,317 @@
+---
+/**
+ * Mueble bajo el TV del inicio (revisión 2, FR-058, maqueta aprobada 1-inicio-*.png): tablero,
+ * casetera con el casete del video insertado y un cajón con tres cintas de los 80. Es decoración:
+ * va entero con aria-hidden y no tiene nada enfocable. El cajón crece para que el mueble termine
+ * en el borde inferior de logros.txt.
+ */
+import { t, type Idioma } from '../../i18n/idioma';
+import { sitio } from '../../lib/contenido';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const { tv } = await sitio();
+// Etiqueta del casete: el título del video, que es lo que va antes de la coma o los dos puntos del subtítulo.
+const titulo = t(tv.subtitulo, idioma).split(/[,:]/)[0]!.trim();
+const cintas = [
+  { es: 'Juegos de guerra', en: 'WarGames', anio: 1983 },
+  { es: 'Tron', en: 'Tron', anio: 1982 },
+  { es: 'Volver al futuro', en: 'Back to the Future', anio: 1985 },
+];
+---
+<div class="mueble" aria-hidden="true">
+  <div class="mueble__tablero"></div>
+  <div class="mueble__hueco">
+    <div class="casetera">
+      <div class="casetera__ranura">
+        <div class="casetera__casete">
+          <span class="casetera__etiqueta">{titulo}</span>
+          <span class="casetera__ventana">
+            <span class="casetera__carrete"></span>
+            <span class="casetera__cinta"></span>
+            <span class="casetera__carrete"></span>
+          </span>
+        </div>
+      </div>
+      <div class="casetera__panel mono">
+        <span class="casetera__play">▶ PLAY</span>
+        <span class="casetera__contador">00:00:00</span>
+        <span class="casetera__botones"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mueble__cajon">
+    {cintas.map((c, i) => (
+      <span class={`cinta cinta--${i + 1}`}>
+        <span class="cinta__titulo">{c[idioma]}</span>
+        <span class="cinta__anio mono">{c.anio}</span>
+      </span>
+    ))}
+  </div>
+  <div class="mueble__repisa"></div>
+</div>
+<style>
+  .mueble {
+    display: flex;
+    flex-direction: column;
+  }
+  .mueble__tablero {
+    height: 16px;
+    background: var(--panel);
+    border: 1.5px solid var(--tinta);
+    box-shadow: 0 3px 0 0 var(--linea);
+  }
+  .mueble__hueco,
+  .mueble__cajon {
+    margin: 0 26px;
+    border-left: 12px solid var(--panel);
+    border-right: 12px solid var(--panel);
+    outline: 1.5px solid var(--tinta);
+    outline-offset: -1.5px;
+    background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  }
+  .mueble__hueco {
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+  }
+  /* El cajón ocupa lo que sobra del alto de la columna. */
+  .mueble__cajon {
+    flex: 1;
+    padding: 10px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    border-top: 1.5px solid var(--tinta);
+  }
+  .mueble__repisa {
+    margin: 0 26px;
+    height: 14px;
+    background: var(--panel);
+    border: 1.5px solid var(--tinta);
+    box-shadow: 0 3px 0 0 var(--linea);
+  }
+
+  .casetera {
+    width: calc(100% - 32px);
+    padding: 12px 14px 14px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--vhs-cuerpo);
+    border: 1.5px solid var(--vhs-negro);
+    box-shadow: inset 0 2px 0 var(--vhs-borde);
+  }
+  .casetera__ranura {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--vhs-ranura);
+    border: 2px solid var(--vhs-borde);
+  }
+  .casetera__casete {
+    width: 94%;
+    height: 46px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--vhs-negro);
+    border: 1.5px solid var(--vhs-ranura);
+    border-bottom: 0;
+  }
+  .casetera__etiqueta {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--vhs-etiqueta);
+    color: var(--vhs-etiqueta-texto);
+    border-left: 6px solid var(--oxido);
+    font: 800 15px/1 var(--f-titulos);
+  }
+  .casetera__ventana {
+    position: relative;
+    flex: none;
+    width: 76px;
+    height: 28px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--vhs-ventana);
+    border: 1px solid var(--vhs-boton);
+  }
+  .casetera__cinta {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 50%;
+    height: 8px;
+    translate: 0 -50%;
+    background: var(--vhs-cinta);
+  }
+  .casetera__carrete {
+    position: relative;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--vhs-etiqueta) 0 12%,
+      var(--vhs-carrete) 0 33%,
+      var(--vhs-etiqueta) 0 45%,
+      var(--vhs-carrete) 0 66%,
+      var(--vhs-etiqueta) 0 78%,
+      var(--vhs-carrete) 0
+    );
+    box-shadow: 0 0 0 2px var(--vhs-cuerpo);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .casetera__carrete {
+      animation: girar 2.4s linear infinite;
+    }
+  }
+  @keyframes girar {
+    to {
+      rotate: 360deg;
+    }
+  }
+  .casetera__panel {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .casetera__play {
+    color: var(--vhs-play);
+  }
+  .casetera__contador {
+    color: var(--vhs-contador);
+    letter-spacing: 0.08em;
+  }
+  .casetera__botones {
+    display: flex;
+    gap: 5px;
+  }
+  .casetera__botones span {
+    width: 16px;
+    height: 8px;
+    background: var(--vhs-boton);
+    border: 1px solid var(--vhs-negro);
+  }
+
+  .cinta {
+    height: 26px;
+    padding-right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--vhs-negro);
+    border: 1.5px solid var(--vhs-ranura);
+    box-shadow: 3px 3px 0 rgba(42, 34, 29, 0.25);
+  }
+  .cinta::before {
+    content: '';
+    align-self: stretch;
+    width: 10px;
+    background: var(--oxido);
+  }
+  .cinta--2 {
+    margin-left: 18px;
+  }
+  .cinta--2::before {
+    background: var(--oliva);
+  }
+  .cinta--3 {
+    margin-left: 6px;
+    margin-right: 14px;
+  }
+  .cinta--3::before {
+    background: var(--oxido-claro);
+  }
+  .cinta__titulo {
+    flex: 1;
+    min-width: 0;
+    height: 18px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: var(--vhs-etiqueta);
+    color: var(--vhs-etiqueta-texto);
+    font: 800 13px/1 var(--f-titulos);
+  }
+  .cinta__anio {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--vhs-contador);
+  }
+
+  @media (max-width: 767.98px) {
+    .mueble__hueco,
+    .mueble__cajon,
+    .mueble__repisa {
+      margin: 0 12px;
+    }
+    .mueble__hueco {
+      border-width: 0 8px;
+      padding: 12px 0;
+    }
+    .mueble__cajon {
+      border-width: 1.5px 8px 0;
+      padding: 12px 14px;
+    }
+    .casetera {
+      width: calc(100% - 16px);
+      gap: 8px;
+      padding: 8px;
+    }
+    .casetera__ranura {
+      height: 48px;
+    }
+    .casetera__casete {
+      height: 40px;
+      padding: 0 6px;
+      gap: 6px;
+    }
+    .casetera__etiqueta {
+      padding: 0 5px;
+      border-left-width: 4px;
+      font-size: 12px;
+    }
+    .casetera__ventana {
+      width: 50px;
+    }
+    .casetera__carrete {
+      width: 16px;
+      height: 16px;
+    }
+    .casetera__cinta {
+      left: 14px;
+      right: 14px;
+    }
+    .casetera__panel {
+      font-size: 11px;
+    }
+  }
+</style>
