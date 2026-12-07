@@ -9,8 +9,9 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const p = proyecto.data;
 const v = p.video_uso;
 ---
@@ -18,7 +19,7 @@ const v = p.video_uso;
   p.tiene_herramienta && v && (
     <section class="usalo" aria-labelledby="usalo-titulo" data-usalo>
       <div class="contenedor usalo__interior">
-        <SeccionTitulo etiqueta={tui('seccion.usalo', idioma)} titulo={tui('titulo.usalo', idioma)} id="usalo-titulo" />
+        <SeccionTitulo etiqueta={tui('seccion.usalo', idioma)} numero={numero} titulo={tui('titulo.usalo', idioma)} id="usalo-titulo" />
         <VentanaVideo
           archivo="como_usarla.avi"
           videoId={v.url.id}
@@ -28,6 +29,7 @@ const v = p.video_uso;
           duracion={v.duracion}
           idioma={idioma}
           domId="video-uso"
+          subtitulosIncrustados={v.subtitulos_incrustados}
         >
           <nav class="capitulos-video" aria-label={tui('usalo.capitulos', idioma)}>
             <ol role="list">

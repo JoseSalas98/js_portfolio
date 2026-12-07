@@ -34,7 +34,7 @@ function pintar(activo: boolean): void {
     const estado = boton.querySelector('[data-sonido-estado]');
     const accion = boton.querySelector('[data-sonido-accion]');
     if (estado) estado.textContent = activo ? boton.dataset.textoSi ?? 'Sonido: sí' : boton.dataset.textoNo ?? 'Sonido: no';
-    if (accion) accion.textContent = activo ? boton.dataset.accionApagar ?? 'apagar' : boton.dataset.accionActivar ?? 'activar';
+    if (accion) accion.textContent = activo ? boton.dataset.accionApagar ?? 'Apagar sonido' : boton.dataset.accionActivar ?? 'Activar sonido';
   });
 }
 
@@ -80,10 +80,9 @@ function configurarUnaVez(): void {
     else void reproducir(true);
   });
 
-  // La TV tiene su propio audio: al reproducirla, la música se apaga.
-  document.addEventListener('video-ligero:play', (evento) => {
-    const detalle = (evento as CustomEvent<{ tv?: boolean }>).detail;
-    if (detalle?.tv && leer().activo) apagar();
+  // Todo video (TV, Mi historia, proyecto) trae su propio audio: al reproducirlo, la música se apaga.
+  document.addEventListener('video-ligero:play', () => {
+    if (leer().activo) apagar();
   });
 
   let ultimo = 0;

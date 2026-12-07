@@ -47,12 +47,46 @@ test.describe('Versión móvil a 375 px (US7)', () => {
     await expect(page.locator('[data-panel]:not([hidden])')).toContainText('capitulo_01.vhs');
   });
 
-  test('el botón Inicio abre el menú con las tres secciones', async ({ page }) => {
+  test('los botones de las tarjetas no parten palabras', async ({ page }) => {
+    for (const ruta of ['/', '/en/']) {
+      await page.goto(ruta);
+      const partidas = await page.locator('.tarjeta__boton').evaluateAll((botones) =>
+        botones.flatMap((b) => {
+          // Cada palabra debe caber completa en una línea: su caja no puede ocupar dos renglones.
+          const rango = document.createRange();
+          const texto = b.textContent ?? '';
+          const nodo = [...b.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+          if (!nodo) return [];
+          let i = 0;
+          const malas: string[] = [];
+          for (const palabra of (nodo.textContent ?? '').split(/(\s+)/)) {
+            if (palabra.trim()) {
+              rango.setStart(nodo, i);
+              rango.setEnd(nodo, i + palabra.length);
+              if (rango.getClientRects().length > 1) malas.push(`${palabra} (${texto.trim()})`);
+            }
+            i += palabra.length;
+          }
+          return malas;
+        }),
+      );
+      expect(partidas, ruta).toEqual([]);
+    }
+  });
+
+  test('el botón Menú abre el menú con las tres secciones y el sonido', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.barra__menu')).toBeHidden();
-    await page.locator('[popovertarget="menu-movil"]').click();
+    // La barra es una sola fila: el sonido de la barra se oculta y vive en el menú.
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toBeHidden();
+    await page.getByRole('button', { name: 'Menú' }).click();
     const menu = page.locator('#menu-movil');
     await expect(menu).toBeVisible();
     for (const n of ['Mi historia', 'Proyectos', 'Contacto']) await expect(menu.getByRole('link', { name: n })).toBeVisible();
+    const sonido = menu.locator('[data-sonido-toggle]');
+    await expect(sonido).toBeVisible();
+    await sonido.click();
+    await expect(sonido).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toHaveAttribute('aria-pressed', 'true');
   });
 });

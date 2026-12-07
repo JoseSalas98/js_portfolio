@@ -78,6 +78,8 @@ export const video = (image: ImageFn) =>
     transcripcion: z.string().min(1).optional(),
     poster: image().optional(),
     capitulos: z.array(capituloVideo).min(1).max(12).optional(),
+    /** El video ya trae subtítulos en español quemados: en español no se fuerzan los de YouTube. */
+    subtitulos_incrustados: z.boolean().default(false),
   });
 
 export const iconosEtapa = z.enum(['datos', 'pregunta', 'analisis', 'modelo', 'herramienta', 'entrega']);

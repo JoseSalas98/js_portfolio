@@ -7,13 +7,14 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const { limites } = proyecto.data.tecnico;
 ---
 <section class="limites" aria-labelledby="limites-titulo">
   <div class="contenedor limites__interior">
-    <SeccionTitulo etiqueta={tui('seccion.limites', idioma)} titulo={tui('limites.titulo', idioma)} id="limites-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.limites', idioma)} numero={numero} titulo={tui('limites.titulo', idioma)} id="limites-titulo" />
     <ul class="limites__grilla" role="list">
       {
         limites.map((l, i) => (

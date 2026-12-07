@@ -16,8 +16,10 @@ interface Props {
   duracion?: string;
   domId?: string;
   anchos?: number[];
+  /** Subtítulos en español quemados en el video: en español no se fuerzan los de YouTube. */
+  subtitulosIncrustados?: boolean;
 }
-const { id, titulo, poster, posterAlt = '', idioma, tv = false, prioridad = false, etiquetaBoton, duracion, domId, anchos = [480, 800, 1200] } = Astro.props;
+const { id, titulo, poster, posterAlt = '', idioma, tv = false, prioridad = false, etiquetaBoton, duracion, domId, anchos = [480, 800, 1200], subtitulosIncrustados = false } = Astro.props;
 const nombreAccesible = `${tui('video.reproducir', idioma)}: ${titulo}`;
 ---
 <video-ligero
@@ -27,6 +29,7 @@ const nombreAccesible = `${tui('video.reproducir', idioma)}: ${titulo}`;
   data-idioma={idioma}
   data-titulo={titulo}
   data-tv={tv ? '' : undefined}
+  data-subtitulos-incrustados={subtitulosIncrustados ? '' : undefined}
 >
   <div class="video-ligero__marco" data-video-marco>
     <Image
@@ -56,6 +59,7 @@ const nombreAccesible = `${tui('video.reproducir', idioma)}: ${titulo}`;
   }
   .video-ligero__marco {
     position: relative;
+    cursor: pointer;
     aspect-ratio: 16 / 9;
     background: var(--pantalla);
     overflow: hidden;

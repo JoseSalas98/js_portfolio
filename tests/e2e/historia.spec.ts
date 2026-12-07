@@ -18,16 +18,18 @@ test.describe('Mi historia (US5)', () => {
     await expect(page.locator('[data-principio]')).toHaveCount(3);
   });
 
-  test('abre en el capítulo 03 y se navega con clic, botones y teclado', async ({ page }) => {
+  test('abre en el capítulo 01 y se navega con clic, botones y teclado', async ({ page }) => {
     await page.goto('/mi-historia/');
     const lomos = page.getByRole('tab');
     const visible = page.locator('[data-panel]:not([hidden])');
     await expect(lomos).toHaveCount(5);
-    await expect(lomos.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(lomos.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(visible).toHaveCount(1);
-    await expect(visible).toContainText('capitulo_03.vhs');
-    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('03 / 05');
+    await expect(visible).toContainText('capitulo_01.vhs');
+    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('01 / 05');
 
+    await lomos.nth(2).click();
+    await expect(visible.locator('[data-capitulo-contador]')).toHaveText('03 / 05');
     await lomos.nth(0).click();
     await expect(visible.locator('[data-capitulo-contador]')).toHaveText('01 / 05');
     await expect(visible.locator('[data-capitulo-prev]')).toBeDisabled();
@@ -51,5 +53,30 @@ test.describe('Mi historia (US5)', () => {
     await page.goto('/mi-historia/');
     await expect(page.locator('[data-panel]:visible')).toHaveCount(5);
     await ctx.close();
+  });
+  test('cambiar de cinta detiene el video que sonaba (lomo, siguiente y anterior)', async ({ page }) => {
+    await page.route(/youtube-nocookie\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>video</p>' }));
+    await page.goto('/mi-historia/');
+    const visible = () => page.locator('[data-panel]:not([hidden])');
+    const reproducir = async () => {
+      await visible().locator('[data-video-boton]').click();
+      await expect(visible().locator('iframe')).toHaveCount(1);
+    };
+    const sinVideos = () => expect(page.locator('[data-panel] iframe')).toHaveCount(0);
+
+    await reproducir();
+    await visible().getByRole('button', { name: /Capítulo siguiente/ }).click();
+    await sinVideos();
+
+    await reproducir();
+    await visible().getByRole('button', { name: /Capítulo anterior/ }).click();
+    await sinVideos();
+
+    await reproducir();
+    await page.getByRole('tab').last().click();
+    await sinVideos();
+
+    // La cinta detenida se puede volver a reproducir.
+    await reproducir();
   });
 });

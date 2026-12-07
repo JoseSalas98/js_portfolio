@@ -1,6 +1,5 @@
 ---
 import TarjetaProyecto from '../base/TarjetaProyecto.astro';
-import Resaltado from '../base/Resaltado.astro';
 import { tui } from '../../i18n/ui';
 import { t, url, type Idioma } from '../../i18n/idioma';
 import { numeros, recientes, sitio, usaCarrusel } from '../../lib/contenido';
@@ -20,12 +19,6 @@ const de = tui('recientes.de', idioma);
     <div>
       <p class="etiqueta-seccion">{tui('recientes.etiqueta', idioma)}</p>
       <h2 class="recientes__titulo" id="recientes-titulo">{t(inicio.titulo_proyectos, idioma)}</h2>
-      <p class="recientes__versiones">
-        {tui('recientes.versiones', idioma)}{' '}
-        <Resaltado><strong>{tui('version.general', idioma)}</strong></Resaltado>{' '}
-        {tui('recientes.y', idioma)}{' '}
-        <Resaltado><strong>{tui('version.tecnico', idioma)}</strong></Resaltado>
-      </p>
     </div>
     <div class="recientes__controles">
       {
@@ -76,16 +69,8 @@ const de = tui('recientes.de', idioma);
     flex-wrap: wrap;
   }
   .recientes__titulo {
-    margin: 0 0 10px;
+    margin: 0;
     font-size: 40px;
-  }
-  .recientes__versiones {
-    font-size: 15px;
-    color: var(--texto-tenue);
-  }
-  .recientes__versiones strong {
-    color: var(--tinta);
-    font-weight: 600;
   }
   .recientes__controles {
     display: flex;

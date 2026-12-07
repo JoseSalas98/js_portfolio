@@ -178,3 +178,58 @@ abajo", etiquetas de sección) no son contenido del sitio: viven en el diccionar
 No hay estados ni transiciones: el contenido es estático y se publica tal cual al hacer push a
 `main`. Los únicos estados son de interfaz y viven en el navegador: sonido (`apagado` ⇄
 `activado`, por pestaña) y capítulo seleccionado (no persistente).
+
+---
+
+## Revisión 2 (2026-12-06)
+
+### Datos del sitio: campo nuevo (rama `feature_012/formulario_contacto`)
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `contacto.formulario` | `{ servicio: 'formspree' \| 'web3forms', id: string }`, **opcional** | Si falta, el formulario no se renderiza (R19). `id` no es secreto: es el id público del formulario o la clave pública de acceso. |
+
+Validación: `id` no vacío, sin espacios; con `servicio: formspree`, solo letras y números.
+
+### Capítulo: campos que dejan de mostrarse
+
+`texto` y `aprendizaje` siguen en el esquema y en los archivos, pero el reproductor ya no los
+muestra (FR-027). No se borran: siguen sirviendo de guion de cada video y se pueden volver a usar.
+
+### Estados de interfaz nuevos (en el navegador, no son contenido)
+
+| Estado | Valores | Dónde vive | Persistencia |
+|---|---|---|---|
+| Modo | `claro` \| `oscuro` \| sin elegir (sigue al sistema) | `localStorage['tema']` y `html[data-tema]` | Entre visitas, mismo navegador (FR-070). |
+| Desplazado | presente \| ausente | `html[data-desplazado]` | Ninguna; se recalcula en cada página. |
+| Escritura de logros | pendiente → escribiendo → terminada | atributo en la ventana | Una vez por carga de página. |
+| Aparición | oculto → visible (nunca vuelve) | clase en cada `[data-aparece]` | Una vez por carga de página. |
+| Envío del formulario | inactivo → enviando → enviado \| error; error → inactivo al editar | `data-estado` en el `<form>` | Ninguna; lo escrito se conserva tras un error. |
+
+### Mensaje de contacto (no se guarda en el sitio)
+
+| Campo | Regla |
+|---|---|
+| `nombre` | Obligatorio, 1–100 caracteres. |
+| `email` | Obligatorio, formato de email, ≤ 254 caracteres. |
+| `mensaje` | Obligatorio, 1–5000 caracteres. |
+| `idioma` | Oculto: `es` \| `en`, el de la página. |
+| campo trampa | Oculto; si llega con valor, el servicio descarta el envío. |
+
+### Derivados nuevos
+
+| Derivado | Regla |
+|---|---|
+| Huecos "Próximamente" en el inicio | Sin carrusel (≤ 3 recientes): `3 − n`; con carrusel: 0. |
+| Huecos "Próximamente" en el índice | `(3 − n mod 3) mod 3`; se ocultan con un filtro activo. |
+| ¿Formulario? | `contacto.formulario` definido. |
+| ¿Profundidad? | La vista es `Inicio` o `ProyectoTecnico`. |
+
+### Textos de interfaz nuevos (`src/i18n/ui.ts`, ES y EN)
+
+`tema.activar_oscuro`, `tema.activar_claro`, `proximamente` ("Próximamente" / "Coming soon"),
+`formulario.nombre`, `formulario.email`, `formulario.mensaje`, `formulario.enviar` ("Enviar" /
+"Send message"), `formulario.enviando`, `formulario.enviado`, `formulario.error`,
+`formulario.error_correo` (ofrece el correo), y un mensaje de error por campo
+(`formulario.falta_nombre`, `formulario.email_invalido`, `formulario.falta_mensaje`). José revisa
+la redacción en la maqueta; ningún texto de contenido es nuevo (FR-063).

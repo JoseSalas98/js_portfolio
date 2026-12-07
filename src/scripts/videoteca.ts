@@ -15,7 +15,10 @@ function iniciarVideoteca(lista: HTMLElement): void {
       lomo.setAttribute('aria-selected', String(activo));
       lomo.tabIndex = activo ? 0 : -1;
       const panel = paneles[j];
-      if (panel) panel.hidden = !activo;
+      if (!panel) return;
+      panel.hidden = !activo;
+      // Una cinta que se guarda deja de sonar.
+      if (!activo) panel.querySelectorAll<HTMLElement & { detener?: () => void }>('video-ligero').forEach((v) => v.detener?.());
     });
     raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-prev]').forEach((b) => (b.disabled = indice === 0));
     raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-next]').forEach((b) => (b.disabled = indice === total - 1));

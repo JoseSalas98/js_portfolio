@@ -1,24 +1,21 @@
-# CAPÍTULO DE EJEMPLO: José lo reemplaza con su historia real.
 numero: 3
 titulo:
-  es: De la aeronáutica a los datos
-  en: From aeronautics to data
-lugar:
-  es: Universidad
-  en: University
-anio: "2019"
+  es: El salto a la ciencia de datos
+  en: The leap into data science
+bajada:
+  es: "Ingeniería de Datos e IA"
+  en: "Data Engineering and AI"
 medio:
   tipo: video
-  # Video de ejemplo; se reemplaza por el clip real del capítulo.
-  url: https://www.youtube.com/watch?v=aqz-KE-bpKQ
+  url: https://youtu.be/APXg2Lk01xg
   poster: ./img/cap03.webp
   alt:
-    es: Clip de relleno del capítulo 3.
-    en: Placeholder clip for chapter 3.
+    es: "Portada del capítulo 3: ¿Por qué dejé aviones?, con un avión y una gráfica de barras."
+    en: "Chapter 3 cover: Why did I leave airplanes?, with an airplane and a bar chart."
 texto:
-  es: Tomé esos registros y los convertí en mi primer modelo. Ahí entendí que preguntar por qué valía más que cualquier fórmula.
-  en: I took those records and turned them into my first model. That is when I understood asking why was worth more than any formula.
+  es: "Dejé los aviones porque prefiero entender el problema completo antes que seguir el manual. Así llegué a los datos y a estudiar Ingeniería de Datos e IA en la Universidad Autónoma de Occidente."
+  en: "I left airplanes because I would rather understand the whole problem than follow the manual. That led me to data and to study Data Engineering and AI at Universidad Autónoma de Occidente."
 aprendizaje:
-  es: Preguntar por qué antes de modelar cambia el resultado.
-  en: Asking why before modeling changes the result.
-abre_por_defecto: true
+  es: "Primero entender el problema, después seguir el manual."
+  en: "Understand the problem first, then follow the manual."
+abre_por_defecto: false

@@ -9,13 +9,14 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const { etapas } = proyecto.data.tecnico;
 ---
 <section class="proceso" aria-labelledby="proceso-titulo">
   <div class="contenedor proceso__interior">
-    <SeccionTitulo etiqueta={tui('seccion.proceso', idioma)} titulo={tui('titulo.proceso', idioma)} id="proceso-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.proceso', idioma)} numero={numero} titulo={tui('titulo.proceso', idioma)} id="proceso-titulo" />
     <ol class="tetapas" role="list">
       {
         etapas.map((e, i) => (
@@ -31,14 +32,18 @@ const { etapas } = proyecto.data.tecnico;
                   <p class="tetapa__decision">{t(e.decision, idioma)}</p>
                   <p class="tetapa__dato">
                     <span>{t(e.dato_clave, idioma)}</span>
-                    <Evidencia valor={e.evidencia} idioma={idioma} />
+                    {e.fuente ? (
+                      <span class="tetapa__fuente mono">{tui('fuente', idioma)}: {t(e.fuente, idioma)}</span>
+                    ) : (
+                      e.evidencia && <Evidencia valor={e.evidencia} idioma={idioma} />
+                    )}
                   </p>
-                  {e.lectura && <p class="tetapa__lectura mono">{t(e.lectura, idioma)}</p>}
+                  {e.lectura && <p class="tetapa__lectura">{t(e.lectura, idioma)}</p>}
                 </div>
                 {e.figuras.length > 0 && (
                   <div class:list={['tetapa__figuras', { 'tetapa__figuras--dos': e.figuras.length === 2 }]}>
                     {e.figuras.map((f) => (
-                      <Figura figura={f} idioma={idioma} sizes={e.figuras.length === 2 ? '(max-width: 767px) 100vw, 400px' : '(max-width: 767px) 100vw, 800px'} />
+                      <Figura figura={f} idioma={idioma} sizes="(max-width: 767px) 100vw, 800px" />
                     ))}
                   </div>
                 )}
@@ -120,6 +125,12 @@ const { etapas } = proyecto.data.tecnico;
     line-height: 1.55;
     color: var(--texto-suave);
   }
+  .tetapa__fuente {
+    flex: none;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--etiqueta-texto);
+  }
   .tetapa__dato {
     padding: 12px 14px;
     background: var(--panel);
@@ -131,16 +142,20 @@ const { etapas } = proyecto.data.tecnico;
     gap: 10px;
   }
   .tetapa__lectura {
-    font-size: 14px;
-    line-height: 1.45;
+    /* Texto corrido (no mono) para que las lecturas largas se lean sin cansar. */
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--texto-suave);
+    padding-left: 12px;
+    border-left: 2px solid var(--linea);
   }
   .tetapa__figuras {
     display: grid;
     gap: 14px;
   }
+  /* Dos figuras: una debajo de la otra, a todo el ancho de la columna, para que se lean sus valores. */
   .tetapa__figuras--dos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   /* El nodo de la técnica repite el número; en pantalla se oculta el número del título. */
   .tetapa__numero {

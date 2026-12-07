@@ -5,7 +5,6 @@ import Ventana from '../base/Ventana.astro';
 import Pantalla from '../base/Pantalla.astro';
 import VideoLigero from '../base/VideoLigero.astro';
 import type { Idioma } from '../../i18n/idioma';
-import { tui } from '../../i18n/ui';
 
 interface Props {
   archivo: string;
@@ -16,30 +15,41 @@ interface Props {
   duracion: string;
   idioma: Idioma;
   domId: string;
+  subtitulosIncrustados?: boolean;
 }
-const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } = Astro.props;
+// `duracion` se recibe por compatibilidad, pero ya no se muestra: la duración la da el reproductor y la tarjeta.
+const { archivo, videoId, titulo, poster, posterAlt, idioma, domId, subtitulosIncrustados = false } = Astro.props;
+// Solo lo que funciona: sin barra de controles decorativos; la barra aparece si hay un enlace (transcripción).
+// `has` da true aunque el contenido sea vacío ({cond && <a slot="barra">}): se mira lo que de verdad se renderiza.
+const barra = Astro.slots.has('barra') ? (await Astro.slots.render('barra')).trim() : '';
+const conBarra = barra.length > 0;
 ---
 <Ventana archivo={archivo} class="ventana-video">
   <div class="ventana-video__marco">
-    <Pantalla idioma={idioma} class="ventana-video__pantalla">
-      <VideoLigero id={videoId} titulo={titulo} poster={poster} posterAlt={posterAlt} idioma={idioma} domId={domId} anchos={[640, 1200]} />
+    <Pantalla idioma={idioma} indicadores={false} class="ventana-video__pantalla">
+      <VideoLigero id={videoId} titulo={titulo} poster={poster} posterAlt={posterAlt} idioma={idioma} domId={domId} anchos={[640, 1200]} subtitulosIncrustados={subtitulosIncrustados} />
     </Pantalla>
   </div>
-  <div class="ventana-video__barra mono">
-    <span aria-hidden="true">▶ ❚❚</span>
-    <span class="ventana-video__progreso hundido" aria-hidden="true"></span>
-    <span><span class="solo-lectores">{tui('video.duracion', idioma)}: </span>{duracion}</span>
-    <slot name="barra" />
-  </div>
+  {
+    conBarra && (
+      <div class="ventana-video__barra mono">
+        <Fragment set:html={barra} />
+      </div>
+    )
+  }
   <slot />
 </Ventana>
 <style>
+  /* Pantalla 16:9, como el video y su miniatura: nada se recorta. */
+  .ventana-video {
+    max-width: 880px;
+  }
   .ventana-video__marco {
     padding: 14px;
   }
   .ventana-video :global(.ventana-video__pantalla) {
     position: relative;
-    height: 470px;
+    aspect-ratio: 16 / 9;
   }
   .ventana-video :global(.video-ligero),
   .ventana-video :global(.video-ligero__marco) {
@@ -48,9 +58,6 @@ const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } =
   }
   .ventana-video :global(.video-ligero__poster) {
     opacity: 0.45;
-  }
-  .ventana-video:has(video-ligero[data-reproduciendo]) :global(.vhs) {
-    display: none;
   }
   .ventana-video__barra {
     min-height: 36px;
@@ -62,22 +69,9 @@ const { archivo, videoId, titulo, poster, posterAlt, duracion, idioma, domId } =
     font-size: 14px;
     color: var(--texto-suave);
   }
-  .ventana-video__progreso {
-    flex: 1;
-    height: 10px;
-    background: var(--crema);
-  }
   @media (max-width: 767.98px) {
     .ventana-video__marco {
       padding: 8px;
-    }
-    .ventana-video :global(.ventana-video__pantalla) {
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-    .ventana-video :global(.vhs) {
-      font-size: 14px;
-      inset: 8px 10px auto;
     }
   }
   @media (max-width: 767.98px) {

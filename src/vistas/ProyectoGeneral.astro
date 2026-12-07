@@ -15,11 +15,16 @@ interface Props {
 }
 const { proyecto, idioma } = Astro.props;
 const p = proyecto.data;
+// Solo se numeran las secciones que tienen contenido.
+let n = 0;
+const nProblema = p.video_problema ? ++n : 0;
+const nCamino = ++n;
+const nUsalo = p.tiene_herramienta && p.video_uso ? ++n : 0;
 ---
 <Base idioma={idioma} titulo={`${t(p.nombre, idioma)} · ${tui('version.general', idioma)}`} descripcion={t(p.intro_general, idioma)} seccion="proyectos">
   <CabeceraProyecto proyecto={proyecto} variante="general" idioma={idioma} />
-  <ElProblema proyecto={proyecto} idioma={idioma} />
-  <LineaTiempoGeneral proyecto={proyecto} idioma={idioma} />
-  <UsoHerramienta proyecto={proyecto} idioma={idioma} />
+  <ElProblema proyecto={proyecto} idioma={idioma} numero={nProblema} />
+  <LineaTiempoGeneral proyecto={proyecto} idioma={idioma} numero={nCamino} />
+  <UsoHerramienta proyecto={proyecto} idioma={idioma} numero={nUsalo} />
   <NavProyectos slug={p.slug} variante="general" idioma={idioma} />
 </Base>

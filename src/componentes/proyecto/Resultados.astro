@@ -10,30 +10,68 @@ import type { Proyecto } from '../../lib/contenido';
 interface Props {
   proyecto: Proyecto;
   idioma: Idioma;
+  numero: number;
 }
-const { proyecto, idioma } = Astro.props;
+const { proyecto, idioma, numero } = Astro.props;
 const r = proyecto.data.tecnico.resultados;
+const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · ');
 ---
 <section class="resultados" id="resultados" tabindex="-1" aria-labelledby="resultados-titulo">
   <div class="contenedor resultados__interior">
-    <SeccionTitulo etiqueta={tui('seccion.resultados', idioma)} titulo={tui('titulo.resultados', idioma)} id="resultados-titulo" />
+    <SeccionTitulo etiqueta={tui('seccion.resultados', idioma)} numero={numero} titulo={tui('titulo.resultados', idioma)} id="resultados-titulo" />
     <Ventana archivo="resultados.txt" variante="oliva">
-      <div class="resultados__grilla">
+      <div class:list={['resultados__grilla', { 'resultados__grilla--sin-figura': !r.figura }]}>
         <div class="resultados__metrica hundido">
           <span class="mono resultados__rotulo">{t(r.metrica, idioma)}</span>
-          <span class="mono resultados__valor">{r.valor}</span>
-          <span class="resultados__base">{tui('resultados.frente', idioma)}: {r.linea_base} · {r.diferencia}</span>
-          <span class="resultados__evidencia"><Evidencia valor={r.evidencia} idioma={idioma} /></span>
+          <span class="mono resultados__valor">{t(r.valor, idioma)}</span>
+          <span class="resultados__base">{tui('resultados.frente', idioma)}: {base}</span>
+          {r.ventana && <span class="resultados__base">{tui('resultados.ventana', idioma)}: {t(r.ventana, idioma)}</span>}
+          {r.fuente ? (
+            <span class="resultados__evidencia mono">{tui('fuente', idioma)}: {t(r.fuente, idioma)}</span>
+          ) : (
+            r.evidencia && <span class="resultados__evidencia"><Evidencia valor={r.evidencia} idioma={idioma} /></span>
+          )}
         </div>
-        <div class="resultados__figura">
-          <Figura figura={r.figura} idioma={idioma} sizes="(max-width: 767px) 100vw, 560px" />
-        </div>
+        {r.figura && (
+          <div class="resultados__figura">
+            <Figura figura={r.figura} idioma={idioma} sizes="(max-width: 767px) 100vw, 560px" />
+          </div>
+        )}
         <div class="resultados__decision hundido">
           <span class="mono resultados__rotulo resultados__rotulo--claro">{tui('resultados.decision', idioma)}</span>
           <p class="resultados__eleccion">{t(r.decision, idioma)}</p>
           <p class="resultados__porque">{t(r.por_que, idioma)}</p>
         </div>
       </div>
+      {
+        r.tabla && (
+          <>
+          <p class="resultados__desliza mono" aria-hidden="true">{tui('resultados.desliza', idioma)}</p>
+          <div class="resultados__tabla-marco hundido" role="region" aria-label={tui('resultados.tabla', idioma)} tabindex="0">
+            <table class="resultados__tabla">
+              <thead>
+                <tr>{r.tabla.columnas.map((c) => <th scope="col">{t(c, idioma)}</th>)}</tr>
+              </thead>
+              <tbody>
+                {r.tabla.filas.map((fila) => (
+                  <tr>{fila.map((celda, i) => (i === 0 ? <th scope="row">{t(celda, idioma)}</th> : <td>{t(celda, idioma)}</td>))}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          </>
+        )
+      }
+      {
+        r.nota &&
+          (Array.isArray(r.nota) ? (
+            <ul class="resultados__nota resultados__nota--lista" role="list">
+              {r.nota.map((n) => <li>{t(n, idioma)}</li>)}
+            </ul>
+          ) : (
+            <p class="resultados__nota">{t(r.nota, idioma)}</p>
+          ))
+      }
     </Ventana>
   </div>
 </section>
@@ -79,6 +117,61 @@ const r = proyecto.data.tecnico.resultados;
   }
   .resultados__evidencia {
     margin-top: auto;
+    font-size: 14px;
+  }
+  .resultados__grilla--sin-figura {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .resultados__tabla-marco {
+    margin: 0 18px 18px;
+    background: var(--crema);
+    overflow-x: auto;
+  }
+  .resultados__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .resultados__tabla th,
+  .resultados__tabla td {
+    padding: 10px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--linea);
+    white-space: nowrap;
+  }
+  .resultados__tabla th:first-child {
+    text-align: left;
+    white-space: normal;
+    min-width: 180px;
+  }
+  .resultados__desliza {
+    display: none;
+  }
+  .resultados__tabla thead th {
+    font: 400 14px/1.3 var(--f-consola);
+    color: var(--etiqueta-texto);
+    vertical-align: bottom;
+    white-space: normal;
+    /* Los encabezados parten solo entre palabras, nunca a media palabra ("recur / rente / s"). */
+    overflow-wrap: normal;
+  }
+  .resultados__tabla tbody tr:first-child {
+    font-weight: 700;
+    background: var(--resaltado);
+  }
+  .resultados__nota--lista {
+    display: grid;
+    gap: 6px;
+  }
+  .resultados__nota--lista li {
+    padding-left: 12px;
+    border-left: 2px solid var(--linea);
+  }
+  .resultados__nota {
+    margin: 0 18px 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--texto-suave);
   }
   .resultados__evidencia :global(.evidencia) {
     color: var(--crema);
@@ -100,7 +193,8 @@ const r = proyecto.data.tecnico.resultados;
     color: var(--texto-suave);
   }
   @media (max-width: 1023.98px) {
-    .resultados__grilla {
+    .resultados__grilla,
+    .resultados__grilla--sin-figura {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -111,6 +205,29 @@ const r = proyecto.data.tecnico.resultados;
     }
     .resultados__grilla {
       padding: 10px;
+    }
+    .resultados__tabla-marco,
+    .resultados__nota {
+      margin-inline: 10px;
+    }
+    /* En móvil la tabla se desliza: aviso visible y primera columna fija. */
+    .resultados__desliza {
+      display: block;
+      margin: 0 10px 6px;
+      font-size: 14px;
+      color: var(--etiqueta-texto);
+    }
+    .resultados__tabla th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 140px;
+      max-width: 160px;
+      background: var(--crema);
+      box-shadow: 2px 0 0 var(--linea);
+    }
+    .resultados__tabla tbody tr:first-child th:first-child {
+      background: var(--resaltado);
     }
   }
 </style>

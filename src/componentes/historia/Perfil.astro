@@ -9,13 +9,17 @@ interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
-const { perfil } = await sitio();
+const { perfil, contacto } = await sitio();
 const cv = await cvPara(idioma);
+// "Disponible para empleo remoto y proyectos" → "Empleo remoto y proyectos" (la etiqueta ya dice BUSCO).
+const disponible = t(contacto.disponibilidad, idioma).replace(/^(Disponible para|Open to) /, '');
+const busco = disponible.charAt(0).toUpperCase() + disponible.slice(1);
 const filas = [
   [tui('perfil.base', idioma), t(perfil.base, idioma)],
   [tui('perfil.formacion', idioma), t(perfil.formacion, idioma)],
   [tui('perfil.foco', idioma), t(perfil.foco, idioma)],
   [tui('perfil.idiomas', idioma), t(perfil.idiomas, idioma)],
+  [tui('perfil.disponible', idioma), busco],
 ];
 ---
 <Ventana archivo="perfil.txt" variante="oscura" class="perfil">
@@ -24,7 +28,7 @@ const filas = [
       filas.map(([clave, valor]) => (
         <div class="perfil__fila">
           <dt>{clave}</dt>
-          <dd>{valor}</dd>
+          <dd>{valor.split('\n').map((linea) => <span class="perfil__linea">{linea}</span>)}</dd>
         </div>
       ))
     }
@@ -52,6 +56,13 @@ const filas = [
   }
   .perfil__fila dd {
     margin: 0;
+  }
+  /* Cada línea del texto (p. ej. cada titulación) va en su propia línea. */
+  .perfil__linea {
+    display: block;
+  }
+  .perfil__linea + .perfil__linea {
+    margin-top: 6px;
   }
   .perfil__botones {
     padding: 0 18px 18px;

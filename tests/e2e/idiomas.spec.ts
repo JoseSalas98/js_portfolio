@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { RUTAS_ES, SLUG_EJEMPLO } from './utilidades';
+import { RUTAS_ES, SLUG_PROYECTO } from './utilidades';
 
 test.describe('Inglés y selector de idioma (US8)', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
@@ -24,7 +24,7 @@ test.describe('Inglés y selector de idioma (US8)', () => {
     await expect(page.locator('.barra__menu')).toContainText('My story');
     await expect(page.locator('.barra__menu')).toContainText('Projects');
     await expect(page.getByRole('link', { name: 'Download CV ↓' }).first()).toHaveAttribute('href', '/descargas/cv-en.pdf');
-    await expect(page.locator('[data-sonido-toggle]')).toContainText('Sound: off');
+    await expect(page.locator('.barra__derecha > [data-sonido-toggle]')).toContainText('Sound: off');
     await expect(page.getByRole('link', { name: 'See all →' })).toHaveAttribute('href', '/en/proyectos/');
   });
 
@@ -35,11 +35,22 @@ test.describe('Inglés y selector de idioma (US8)', () => {
     await expect(page.locator('.tv iframe')).toHaveAttribute('src', /cc_lang_pref=en&hl=en/);
   });
 
-  test('el selector de versión se queda en /en/ y un campo sin traducción cae al español', async ({ page }) => {
-    await page.goto(`/en/proyectos/${SLUG_EJEMPLO}/`);
-    await expect(page.locator('.version__pastilla').getByRole('link', { name: 'Technical summary' })).toHaveAttribute('href', `/en/proyectos/${SLUG_EJEMPLO}/tecnico/`);
-    await expect(page.locator('h1')).toHaveText('Store demand forecasting');
-    await expect(page.locator('.nota')).toContainText('Proyecto de ejemplo con datos sintéticos');
-    await expect(page.locator('.ficha')).toContainText('September · 2025');
+  test('el selector de versión se queda en /en/ y el proyecto se lee en inglés', async ({ page }) => {
+    await page.goto(`/en/proyectos/${SLUG_PROYECTO}/`);
+    await expect(page.locator('.version__pastilla').getByRole('link', { name: 'Technical summary' })).toHaveAttribute('href', `/en/proyectos/${SLUG_PROYECTO}/tecnico/`);
+    await expect(page.locator('h1')).toHaveText('Demand-Driven Replenishment');
+    await expect(page.locator('.cabecera__tipo')).toHaveText('2026 · Forecasting');
+    await expect(page.locator('.ficha')).toContainText('November · 2026');
+  });
+});
+
+// Un campo sin `en` cae al español (FR-043). Los fixtures de prueba tienen textos solo en español.
+test.describe('Respaldo al español @prueba3', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
+  test('un campo sin traducción se muestra en español en /en/', async ({ page }) => {
+    await page.goto('/en/proyectos/p01-ventas-norte/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('h1')).toHaveText('Proyecto de prueba 1');
+    await expect(page.locator('.version__pastilla').getByRole('link', { name: 'Technical summary' })).toBeVisible();
   });
 });

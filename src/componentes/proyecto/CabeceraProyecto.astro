@@ -17,6 +17,10 @@ const { proyecto, variante, idioma } = Astro.props;
 const p = proyecto.data;
 const numero = await numeroProyecto(p.slug);
 const anio = p.fecha.getUTCFullYear();
+// "2026 · Proyecto individual · Demand Driven Replenishment": en español se muestra el nombre en inglés.
+const etiqueta = p.individual
+  ? [anio, tui('cabecera.individual', idioma), idioma === 'es' && p.nombre.en ? p.nombre.en : t(p.categoria, idioma)]
+  : [anio, t(p.categoria, idioma)];
 ---
 <section class="cabecera escaneo" aria-labelledby="proyecto-nombre">
   <div class="contenedor cabecera__interior">
@@ -29,7 +33,7 @@ const anio = p.fecha.getUTCFullYear();
     />
     <div class="cabecera__fila">
       <div class="cabecera__texto">
-        <span class="cabecera__tipo mono">{anio} · {t(p.categoria, idioma)}</span>
+        <span class="cabecera__tipo mono">{etiqueta.join(' · ')}</span>
         <h1 class="cabecera__nombre" id="proyecto-nombre">{t(p.nombre, idioma)}</h1>
         <SelectorVersion slug={p.slug} actual={variante} idioma={idioma} />
         <p class="cabecera__intro">{t(variante === 'general' ? p.intro_general : p.intro_tecnica, idioma)}</p>

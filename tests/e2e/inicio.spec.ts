@@ -14,7 +14,7 @@ test.describe('Inicio (US1)', () => {
     await expect(page.locator('.hero__nombre')).toContainText('José Salas');
     await expect(page.locator('.hero__nombre')).toContainText('Científico de datos · ML / AI Engineer');
     await expect(page.locator('.hero__especialidad')).toContainText('decoración de oficina');
-    await expect(page.locator('.hero__trayectoria')).toContainText('7 años con datos');
+    await expect(page.locator('.hero__trayectoria')).toContainText('6 años con datos');
     // Botón principal hacia los proyectos; el CV queda como secundario.
     await expect(page.locator('.hero__botones a').first()).toHaveText('Ver proyectos ↓');
     await expect(page.locator('.hero__botones a').first()).toHaveAttribute('href', '#recientes-titulo');
@@ -23,14 +23,11 @@ test.describe('Inicio (US1)', () => {
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
   });
 
-  test('Contacto baja al pie sin cambiar de página', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.hero').getByRole('link', { name: 'Contacto' }).click();
-    await expect(page).toHaveURL(/\/#contacto$/);
-    await expect(page.locator('#contacto')).toBeInViewport();
+  test('Contacto del menú baja al pie sin cambiar de página', async ({ page }) => {
     await page.goto('/');
     await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/#contacto$/);
+    await expect(page.locator('#contacto')).toBeInViewport();
   });
 
   test('la TV no carga YouTube antes del clic', async ({ page }) => {
@@ -49,18 +46,36 @@ test.describe('Inicio (US1)', () => {
   test('proyectos recientes y Ver todos', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.recientes')).toContainText('PROYECTOS RECIENTES');
-    await expect(page.locator('.recientes')).toContainText('Cada proyecto tiene dos versiones:');
+    await expect(page.locator('#recientes-titulo')).toHaveText('Proyectos que pueden cambiar una decisión');
+    await expect(page.locator('.recientes')).not.toContainText('Cada proyecto tiene dos versiones');
     await expect(page.locator('[data-tarjeta]').first()).toContainText('Resultado:');
     await page.getByRole('link', { name: 'Ver todos →' }).click();
     await expect(page).toHaveURL(/\/proyectos\/$/);
   });
 
-  test('pie de contacto completo con hora en vivo', async ({ page }) => {
+  test('pie de contacto completo', async ({ page }) => {
     await page.goto('/');
     const pie = page.locator('#contacto');
-    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', /^mailto:/);
-    for (const titulo of ['REDES', 'DESCARGAS', 'DÓNDE ESTOY']) await expect(pie).toContainText(titulo);
-    await expect(pie.locator('time[data-hora-local]')).toHaveText(/\d{1,2}:\d{2}/);
+    await expect(pie.locator('h2')).toHaveText('¿Qué decisión necesitas tomar con datos?');
+    await expect(pie.getByRole('link', { name: /Escríbeme/ })).toHaveAttribute('href', 'mailto:josesalasbolivar98@gmail.com');
+    for (const titulo of ['REDES', 'DESCARGAS']) await expect(pie).toContainText(titulo);
+    // Sin bloque "Dónde estoy" ni reloj.
+    await expect(pie).not.toContainText('DÓNDE ESTOY');
+    await expect(pie.locator('time[data-hora-local]')).toHaveCount(0);
     await expect(pie).toContainText('volver arriba ↑');
   });
 });
+
+test.describe('Héroe sin enlace "Contacto" (revisión 2, FR-006)', () => {
+  for (const ruta of ['/', '/en/']) {
+    test(`botones del héroe: Ver proyectos (primario) y Descargar CV, sin #contacto: ${ruta}`, async ({ page }) => {
+      await page.goto(ruta);
+      const botones = page.locator('.hero__botones');
+      await expect(botones.locator('a.boton--primario')).toHaveCount(1);
+      await expect(botones.locator('a.boton--primario')).toHaveAttribute('href', /#recientes-titulo$/);
+      await expect(botones.locator('a[download]')).toHaveCount(1);
+      await expect(page.locator('.hero a[href$="#contacto"]')).toHaveCount(0);
+    });
+  }
+});
+

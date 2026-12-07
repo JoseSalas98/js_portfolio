@@ -18,8 +18,8 @@ const p = proyecto.data;
 ---
 <Base idioma={idioma} titulo={`${t(p.nombre, idioma)} · ${tui('version.tecnico', idioma)}`} descripcion={t(p.intro_tecnica, idioma)} seccion="proyectos">
   <CabeceraProyecto proyecto={proyecto} variante="tecnico" idioma={idioma} />
-  <LineaTiempoTecnica proyecto={proyecto} idioma={idioma} />
-  <Resultados proyecto={proyecto} idioma={idioma} />
-  <Limites proyecto={proyecto} idioma={idioma} />
+  <LineaTiempoTecnica proyecto={proyecto} idioma={idioma} numero={1} />
+  <Resultados proyecto={proyecto} idioma={idioma} numero={2} />
+  <Limites proyecto={proyecto} idioma={idioma} numero={3} />
   <NavProyectos slug={p.slug} variante="tecnico" idioma={idioma} />
 </Base>
