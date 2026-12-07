@@ -24,12 +24,21 @@ Hay dos formas de levantar el sitio. Las dos se dejan corriendo en una terminal;
 
 ```bash
 cd js_portfolio
-nvm use            # cambia a Node 24 (lee .nvmrc); en WSL la terminal arranca con Node 18
-npm ci             # instala las dependencias exactas de package-lock.json
+source ~/.nvm/nvm.sh   # carga nvm: la terminal (zsh) no lo carga sola
+nvm use                # cambia a Node 24 (lee .nvmrc); la terminal arranca con Node 18
+npm ci                 # instala las dependencias exactas de package-lock.json
 ```
 
-Si `nvm` no se reconoce, primero `source ~/.nvm/nvm.sh`. Para confirmar la versión: `node -v`
-debe decir `v24…`.
+Las dos primeras líneas hay que repetirlas **en cada terminal nueva**: con Node 18 el servidor no
+arranca. Para confirmar la versión, `node -v` debe decir `v24…`. Para no repetirlas, agregar al
+final de `~/.zshrc`:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```
+
+y abrir una terminal nueva (`nvm use` sigue haciendo falta dentro de la carpeta).
 
 ### 2a. Modo desarrollo: para editar y ver los cambios al instante
 
@@ -72,7 +81,8 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
 - **"Port 4321 is in use"**: ya hay un servidor abierto en otra terminal. Cerrarlo con Ctrl + C, o
   usar el que ya está corriendo. Astro también puede tomar el siguiente puerto libre (4322…): la
   dirección correcta es la que muestra la terminal.
-- **Errores raros de sintaxis al arrancar**: casi siempre es Node 18; correr `nvm use` otra vez.
+- **"Node.js v18.19.1 is not supported by Astro!"** (o `nvm: command not found`): la terminal está
+  con Node 18. Correr `source ~/.nvm/nvm.sh && nvm use` y volver a intentar.
 - **El sitio se ve viejo en la vista previa**: falta `npm run build` antes de `npm run preview`.
 
 ## Agregar un proyecto
