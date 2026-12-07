@@ -20,3 +20,21 @@ test.describe('Índice de proyectos (US4)', () => {
     await expect(page).toHaveURL(/\/proyectos\/$/);
   });
 });
+
+test.describe('Tarjetas "Próximamente" en el índice (revisión 2, FR-059)', () => {
+  for (const [ruta, texto] of [['/proyectos/', 'Próximamente'], ['/en/proyectos/', 'Coming soon']]) {
+    test(`con 1 proyecto, 2 casillas decorativas (${ruta})`, async ({ page }, info) => {
+      await page.goto(ruta);
+      const vacias = page.locator('.indice-lista .tarjeta-vacia');
+      await expect(vacias).toHaveCount(2);
+      if (info.project.name === 'movil') {
+        await expect(vacias.first()).toBeHidden();
+        return;
+      }
+      await expect(vacias.first()).toBeVisible();
+      await expect(vacias.first()).toHaveText(texto);
+      await expect(vacias.first()).toHaveAttribute('aria-hidden', 'true');
+      await expect(vacias.first().locator('a, button, [tabindex]')).toHaveCount(0);
+    });
+  }
+});

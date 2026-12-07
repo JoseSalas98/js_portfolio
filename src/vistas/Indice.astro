@@ -1,4 +1,6 @@
 ---
+import TarjetaVacia from '../componentes/base/TarjetaVacia.astro';
+import { huecosCuadricula } from '../lib/cuadricula';
 import Base from '../layouts/Base.astro';
 import Ruta from '../componentes/marco/Ruta.astro';
 import Resaltado from '../componentes/base/Resaltado.astro';
@@ -36,6 +38,7 @@ const titulo = t(indice.titulo, idioma);
     <div class="contenedor indice-lista__interior">
       <ul class="indice-lista" role="list" data-indice-lista>
         {lista.map((p, i) => <TarjetaProyecto proyecto={p} numero={nums.get(p.data.slug)!} idioma={idioma} prioridad={i < 3} />)}
+        {Array.from({ length: huecosCuadricula(lista.length) }, () => <TarjetaVacia idioma={idioma} />)}
       </ul>
     </div>
   </section>

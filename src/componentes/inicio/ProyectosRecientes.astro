@@ -1,5 +1,7 @@
 ---
 import TarjetaProyecto from '../base/TarjetaProyecto.astro';
+import TarjetaVacia from '../base/TarjetaVacia.astro';
+import { huecosCuadricula } from '../../lib/cuadricula';
 import { tui } from '../../i18n/ui';
 import { t, url, type Idioma } from '../../i18n/idioma';
 import { numeros, recientes, sitio, usaCarrusel } from '../../lib/contenido';
@@ -48,6 +50,7 @@ const de = tui('recientes.de', idioma);
       <div class="contenedor">
         <ul class="recientes__cuadricula" role="list" data-cuadricula>
           {lista.map((p) => <TarjetaProyecto proyecto={p} numero={nums.get(p.data.slug)!} idioma={idioma} />)}
+          {Array.from({ length: huecosCuadricula(lista.length) }, () => <TarjetaVacia idioma={idioma} />)}
         </ul>
       </div>
     )

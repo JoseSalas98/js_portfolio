@@ -79,3 +79,23 @@ test.describe('Héroe sin enlace "Contacto" (revisión 2, FR-006)', () => {
   }
 });
 
+
+test.describe('Tarjetas "Próximamente" (revisión 2, FR-059)', () => {
+  for (const [ruta, texto] of [['/', 'Próximamente'], ['/en/', 'Coming soon']]) {
+    test(`con 1 proyecto, 2 casillas decorativas en el inicio (${ruta})`, async ({ page }, info) => {
+      await page.goto(ruta);
+      const vacias = page.locator('[data-cuadricula] .tarjeta-vacia');
+      await expect(vacias).toHaveCount(2);
+      if (info.project.name === 'movil') {
+        await expect(vacias.first()).toBeHidden();
+        return;
+      }
+      for (const v of await vacias.all()) {
+        await expect(v).toHaveText(texto);
+        await expect(v).toHaveAttribute('aria-hidden', 'true');
+        await expect(v.locator('a, button, [tabindex]')).toHaveCount(0);
+        expect(await v.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('dashed');
+      }
+    });
+  }
+});
