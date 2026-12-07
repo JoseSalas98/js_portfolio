@@ -55,7 +55,7 @@ const cv = await cvPara(idioma);
       <TvKeepCalm idioma={idioma} />
     </div>
   </div>
-  <p class="hero__mas mono">{tui('hero.mas', idioma)}</p>
+  <p class="hero__mas mono"><span class="hero__mas-texto">{tui('hero.mas', idioma)}</span></p>
 </section>
 <style>
   .hero {
@@ -180,14 +180,39 @@ const cv = await cvPara(idioma);
     gap: 12px;
     margin-top: 6px;
   }
+  /* Aviso más visible (FR-009, research R15): más grande y en negrita, rebote suave con
+     translate (sin CLS) y oculto en cuanto la persona empieza a bajar. */
   .hero__mas {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 20px;
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 700;
     color: var(--oxido);
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  .hero__mas-texto {
+    display: inline-block;
+  }
+  :global(html[data-desplazado]) .hero__mas {
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__mas-texto {
+      animation: rebote 2s ease-in-out infinite;
+    }
+  }
+  @keyframes rebote {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 6px;
+    }
   }
 
   @media (max-width: 1199.98px) and (min-width: 768px) {

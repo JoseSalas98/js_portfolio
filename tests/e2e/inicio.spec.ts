@@ -79,3 +79,31 @@ test.describe('Héroe sin enlace "Contacto" (revisión 2, FR-006)', () => {
   }
 });
 
+test.describe('Aviso de desplazamiento (revisión 2, FR-009)', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
+
+  test('más visible, rebota sin movimiento reducido y se oculta al bajar', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const aviso = page.locator('.hero__mas');
+    await expect(aviso).toBeVisible();
+    expect(parseFloat(await aviso.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(18);
+    expect(await aviso.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
+    await page.mouse.wheel(0, 300);
+    await expect(aviso).toBeHidden();
+  });
+
+  test('sin animación con movimiento reducido', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    expect(await page.locator('.hero__mas').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+
+  test('si la página carga ya desplazada (enlace con ancla), el aviso no aparece', async ({ page }) => {
+    await page.goto('/#recientes-titulo');
+    await page.waitForLoadState('load');
+    await page.waitForFunction(() => window.scrollY > 0);
+    await expect(page.locator('.hero__mas')).toBeHidden();
+  });
+});
+

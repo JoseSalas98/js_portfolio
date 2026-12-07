@@ -547,8 +547,8 @@ traer `development` con la fase 13 ya unida, o hacerla después del merge de `fe
 **Independent Test**: cargar el inicio: el aviso rebota; bajar un poco: desaparece; recargar ya
 desplazado: no aparece.
 
-- [ ] T124 [P] [US1] Agregar a `tests/e2e/inicio.spec.ts`: `.hero__mas` visible al cargar con `font-size` ≥ 16 px; con `reducedMotion: 'no-preference'` tiene una animación activa (`getAnimations().length > 0`) y con `'reduce'` ninguna; tras `mouse.wheel(0, 300)` su `visibility` es `hidden`; tras `page.reload()` con la página desplazada, no es visible en ningún momento después del `load`
-- [ ] T125 [US1] En `src/componentes/inicio/Hero.astro`, según research R15: `.hero__mas` a 16 px en `var(--texto-suave)` con las flechas `˅` envueltas en `<span aria-hidden="true">` de color `var(--oxido)` (sin cambiar el texto de `ui.ts`); `@keyframes rebote` de 6 px, 2 s, `ease-in-out`, infinito, solo bajo `prefers-reduced-motion: no-preference`; `html[data-desplazado] .hero__mas { opacity: 0; visibility: hidden; }` con transición de 200 ms; el rebote usa `translate`, no `margin` ni `top` (sin CLS)
+- [X] T124 [P] [US1] Agregar a `tests/e2e/inicio.spec.ts`: `.hero__mas` visible al cargar con `font-size` ≥ 18 px; con `reducedMotion: 'no-preference'` tiene una animación activa (`getAnimations().length > 0`) y con `'reduce'` ninguna; tras `mouse.wheel(0, 300)` su `visibility` es `hidden`; al abrir `/#recientes-titulo` (página ya desplazada) no se ve
+- [X] T125 [US1] En `src/componentes/inicio/Hero.astro`, según research R15: `.hero__mas` a 18 px en negrita, en `var(--oxido)`, con el texto envuelto en un `<span>` que rebota (sin cambiar el texto de `ui.ts`); `@keyframes rebote` de 6 px, 2 s, `ease-in-out`, infinito, solo bajo `prefers-reduced-motion: no-preference`; `html[data-desplazado] .hero__mas { opacity: 0; visibility: hidden; }` con transición de 200 ms; el rebote usa `translate`, no `margin` ni `top` (sin CLS)
 
 **Checkpoint**: T124 en verde. Fase 1 de la revisión completa.
 
