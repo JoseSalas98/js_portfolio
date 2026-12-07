@@ -2,7 +2,7 @@
 import Boton from '../base/Boton.astro';
 import Icono from '../../iconos/Icono.astro';
 import { tui } from '../../i18n/ui';
-import { t, type Idioma } from '../../i18n/idioma';
+import { conBase, t, type Idioma } from '../../i18n/idioma';
 import { cvPara, sitio } from '../../lib/contenido';
 
 interface Props {
@@ -33,7 +33,7 @@ const anio = new Date().getFullYear();
       <h3 class="pie__etiqueta mono">{tui('pie.descargas', idioma)}</h3>
       <ul role="list">
         <li><a href={cv} download>{tui('pie.cv', idioma)}</a></li>
-        {datos.descargas.otros.map((d) => <li><a href={d.ruta} download>{t(d.nombre, idioma)} ↓</a></li>)}
+        {datos.descargas.otros.map((d) => <li><a href={conBase(d.ruta)} download>{t(d.nombre, idioma)} ↓</a></li>)}
       </ul>
     </div>
   </div>
@@ -42,6 +42,14 @@ const anio = new Date().getFullYear();
       <p>© {anio} {datos.persona.nombre} · {tui('pie.lema', idioma)}</p>
       <a href="#arriba">{tui('pie.arriba', idioma)}</a>
     </div>
+    <!-- Atribución exigida por la licencia CC BY-ND 3.0 de la música ambiente. -->
+    <p class="contenedor pie__credito mono">
+      {tui('pie.musica', idioma)}: “Purple Dream” {tui('pie.musicaDe', idioma)}{' '}
+      <a href="https://bit.ly/ghostrifter-yt" target="_blank" rel="noopener">Ghostrifter</a>{' · '}
+      <a href="https://creativecommons.org/licenses/by-nd/3.0/" target="_blank" rel="noopener license">CC BY-ND 3.0</a>{' · '}
+      {tui('pie.musicaVia', idioma)}{' '}
+      <a href="https://www.chosic.com/free-music/all/" target="_blank" rel="noopener">Chosic</a>
+    </p>
   </div>
 </footer>
 <style>
@@ -121,6 +129,18 @@ const anio = new Date().getFullYear();
   .pie__barra-fila a:hover {
     text-decoration: underline;
   }
+  .pie__credito {
+    /* Solo el margen vertical: el horizontal lo pone .contenedor para centrar como la fila del ©. */
+    margin-block: 0;
+    padding-block: 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--estela);
+  }
+  .pie__credito a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
   .pie :focus-visible {
     outline-color: var(--acento-oscuro);
   }
@@ -144,7 +164,8 @@ const anio = new Date().getFullYear();
       gap: 4px;
     }
     .pie__columna a,
-    .pie__barra-fila a {
+    .pie__barra-fila a,
+    .pie__credito a {
       min-height: 44px;
       display: inline-flex;
       align-items: center;

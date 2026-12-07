@@ -14,7 +14,7 @@ test.describe('Inicio (US1)', () => {
     await expect(page.locator('.hero__nombre')).toContainText('José Salas');
     await expect(page.locator('.hero__nombre')).toContainText('Científico de datos · ML / AI Engineer');
     await expect(page.locator('.hero__especialidad')).toContainText('decoración de oficina');
-    await expect(page.locator('.hero__trayectoria')).toContainText('7 años con datos');
+    await expect(page.locator('.hero__trayectoria')).toContainText('6 años con datos');
     // Botón principal hacia los proyectos; el CV queda como secundario.
     await expect(page.locator('.hero__botones a').first()).toHaveText('Ver proyectos ↓');
     await expect(page.locator('.hero__botones a').first()).toHaveAttribute('href', '#recientes-titulo');

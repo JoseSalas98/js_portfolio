@@ -6,7 +6,8 @@ import { Font } from 'astro:assets';
 import BarraSuperior from '../componentes/marco/BarraSuperior.astro';
 import PieContacto from '../componentes/marco/PieContacto.astro';
 import { tui } from '../i18n/ui';
-import { rutaEnIdioma, type Idioma } from '../i18n/idioma';
+import { conBase, rutaEnIdioma, sinBase, type Idioma } from '../i18n/idioma';
+import { sitio } from '../lib/contenido';
 import '../estilos/tokens.css';
 import '../estilos/base.css';
 import '../estilos/patrones.css';
@@ -18,8 +19,14 @@ interface Props {
   seccion?: 'historia' | 'proyectos';
 }
 const { idioma, titulo, descripcion, seccion } = Astro.props;
-const ruta = Astro.url.pathname;
-const absoluta = (r: string) => new URL(r, Astro.site).href;
+// Rutas desde la raíz del sitio; conBase() antepone la subcarpeta de Pages (/js_portfolio) al publicar.
+const ruta = sinBase(Astro.url.pathname);
+const absoluta = (r: string) => new URL(conBase(r), Astro.site).href;
+// Toda pestaña lleva el nombre, para reconocerla entre otras (salvo que ya lo traiga).
+const { persona } = await sitio();
+const tituloPagina = titulo.includes(persona.nombre) ? titulo : `${titulo} · ${persona.nombre}`;
+// Tarjeta de vista previa al compartir el enlace (LinkedIn, WhatsApp, X…): 1200×630 por idioma.
+const imagenPrevia = absoluta(`/og/og-${idioma}.png`);
 // La música es opcional: sin archivo en public/audio/ el control funciona sin sonido y sin 404.
 const AUDIO = '/audio/ambiente.mp3';
 const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
@@ -29,13 +36,27 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo}</title>
+    <title>{tituloPagina}</title>
     <meta name="description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={persona.nombre} />
+    <meta property="og:title" content={tituloPagina} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={absoluta(ruta)} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:image" content={imagenPrevia} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${persona.nombre} · Keep calm and ask why.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={tituloPagina} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenPrevia} />
     <link rel="canonical" href={absoluta(ruta)} />
     <link rel="alternate" hreflang="es" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
     <link rel="alternate" hreflang="en" href={absoluta(rutaEnIdioma(ruta, 'en'))} />
     <link rel="alternate" hreflang="x-default" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={conBase('/favicon.svg')} />
     <meta name="theme-color" content="#F1E8D8" />
     <Font cssVariable="--f-titulos" preload={[{ weight: '900' }]} />
     <Font cssVariable="--f-texto" preload={[{ weight: '400' }, { weight: '600' }]} />
@@ -50,7 +71,7 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
       <slot />
     </main>
     <PieContacto idioma={idioma} />
-    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? AUDIO : undefined} preload="none" loop transition:persist></audio>
+    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? conBase(AUDIO) : undefined} preload="none" loop transition:persist></audio>
     <script src="../scripts/sonido.ts"></script>
   </body>
 </html>

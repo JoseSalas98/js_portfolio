@@ -1,5 +1,6 @@
 ---
 import Boton from '../base/Boton.astro';
+import Ventana from '../base/Ventana.astro';
 import Consola from './Consola.astro';
 import TvKeepCalm from './TvKeepCalm.astro';
 import AvionesPapel from './AvionesPapel.astro';
@@ -11,7 +12,7 @@ interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
-const { persona } = await sitio();
+const { persona, contacto } = await sitio();
 const cv = await cvPara(idioma);
 ---
 <section class="hero escaneo" aria-labelledby="hero-nombre">
@@ -35,12 +36,15 @@ const cv = await cvPara(idioma);
         <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
         {
           persona.trayectoria && (
-            <p class="hero__trayectoria mono">
-              {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
-              {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
-            </p>
+            <Ventana archivo={idioma === 'es' ? 'logros.txt' : 'track_record.txt'} variante="oliva" class="hero__logros">
+              <p class="hero__trayectoria mono">
+                {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
+                {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
+              </p>
+            </Ventana>
           )
         }
+        <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
         <div class="hero__botones">
           <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
           <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
@@ -62,6 +66,8 @@ const cv = await cvPara(idioma);
   }
   .hero__grilla {
     position: relative;
+    /* El contenido va por encima de los aviones y sus estelas. */
+    z-index: 1;
     display: grid;
     grid-template-columns: 620px 520px;
     justify-content: space-between;
@@ -102,17 +108,39 @@ const cv = await cvPara(idioma);
     line-height: 1.5;
     color: var(--texto-suave);
   }
+  /* Los logros van en su propia ventana (logros.txt): ninguna estela ni avión cruza el texto. */
+  .hero :global(.hero__logros) {
+    align-self: flex-start;
+    margin-block: 4px;
+  }
   .hero__trayectoria {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    font-size: 15px;
+    gap: 4px;
+    padding: 12px 16px;
+    font-size: 16px;
     line-height: 1.45;
-    color: var(--texto-suave);
+    color: var(--tinta);
   }
   .hero__trayectoria strong {
     color: var(--tinta);
     font-weight: 700;
+  }
+  .hero__disponible {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--texto-suave);
+  }
+  .hero__punto {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.4em;
+    border-radius: 50%;
+    background: var(--oliva);
+    box-shadow: 0 0 0 3px rgba(95, 107, 52, 0.2);
   }
   .hero__logro {
     position: relative;
