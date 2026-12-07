@@ -78,6 +78,11 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
 
 ### Si algo falla
 
+- **"localhost rechazó la conexión" (ERR_CONNECTION_REFUSED) en el navegador de Windows**: primero
+  confirmar que la terminal sigue abierta con el servidor corriendo y que no mostró un error. Si
+  está corriendo, Windows no está alcanzando el `localhost` de WSL. Usar `npm run dev:wsl` (escucha
+  en todas las interfaces) y abrir la dirección `Network:` que muestra la terminal, por ejemplo
+  `http://172.26.53.102:4321/` (la IP cambia al reiniciar WSL; `hostname -I` la muestra).
 - **"Port 4321 is in use"**: ya hay un servidor abierto en otra terminal. Cerrarlo con Ctrl + C, o
   usar el que ya está corriendo. Astro también puede tomar el siguiente puerto libre (4322…): la
   dirección correcta es la que muestra la terminal.
