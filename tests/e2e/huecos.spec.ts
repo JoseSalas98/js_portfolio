@@ -60,6 +60,8 @@ test.describe('Inicio: TV sobre el mueble VHS (FR-058)', () => {
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(ancho).toBeLessThanOrEqual(375);
   });
+});
+
 test.describe('Cabeceras del índice, Mi historia y proyecto (FR-060 a FR-062)', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
 
