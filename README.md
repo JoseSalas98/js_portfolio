@@ -17,6 +17,17 @@ proyecto, en `.specify/memory/constitution.md`.
 
 ## Probar la página en local
 
+**Resumen rápido** (en cada terminal nueva, dentro de la carpeta del proyecto):
+
+```bash
+source ~/.nvm/nvm.sh   # sin esto la terminal usa Node 18 y Astro no arranca
+nvm use                # Node 24
+npm run dev:wsl        # dejar esta terminal abierta
+```
+
+Abrir **http://localhost:4321/** en el navegador de Windows; si rechaza la conexión, la dirección
+`Network:` que muestra la terminal. Para apagar el servidor, Ctrl + C.
+
 Hay dos formas de levantar el sitio. Las dos se dejan corriendo en una terminal; para apagarlas,
 **Ctrl + C** en esa terminal.
 
@@ -78,8 +89,9 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
 
 ### Si algo falla
 
-- **"localhost rechazó la conexión" (ERR_CONNECTION_REFUSED) en el navegador de Windows**: primero
-  confirmar que la terminal sigue abierta con el servidor corriendo y que no mostró un error. Si
+- **"localhost rechazó la conexión" (ERR_CONNECTION_REFUSED) en el navegador de Windows**: casi
+  siempre es que el servidor no arrancó. Mirar la terminal: si dice "Node.js v18.19.1 is not
+  supported by Astro!", ver el punto siguiente. Si la terminal se cerró, el servidor se apagó. Si
   está corriendo, Windows no está alcanzando el `localhost` de WSL. Usar `npm run dev:wsl` (escucha
   en todas las interfaces) y abrir la dirección `Network:` que muestra la terminal, por ejemplo
   `http://172.26.53.102:4321/` (la IP cambia al reiniciar WSL; `hostname -I` la muestra).
@@ -87,7 +99,9 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
   usar el que ya está corriendo. Astro también puede tomar el siguiente puerto libre (4322…): la
   dirección correcta es la que muestra la terminal.
 - **"Node.js v18.19.1 is not supported by Astro!"** (o `nvm: command not found`): la terminal está
-  con Node 18. Correr `source ~/.nvm/nvm.sh && nvm use` y volver a intentar.
+  con Node 18. Correr `source ~/.nvm/nvm.sh && nvm use` y volver a intentar. El proyecto usa
+  Astro 7, que exige Node 22 o más desde el primer commit; si antes arrancaba sin este paso, era
+  porque esa terminal ya tenía cargado nvm (por ejemplo, la terminal integrada de VS Code).
 - **El sitio se ve viejo en la vista previa**: falta `npm run build` antes de `npm run preview`.
 
 ## Agregar un proyecto
