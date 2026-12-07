@@ -18,7 +18,6 @@ const ui = {
 
   'hero.proyectos': { es: 'Ver proyectos ↓', en: 'See projects ↓' },
   'hero.cv': { es: 'Descargar CV ↓', en: 'Download CV ↓' },
-  'hero.contacto': { es: 'Contacto', en: 'Contact' },
   'hero.mas': { es: '˅ hay más por ver aquí abajo ˅', en: '˅ scroll for more ˅' },
   'consola.listo': { es: 'Listo.', en: 'Ready.' },
 
@@ -30,8 +29,10 @@ const ui = {
 
   'recientes.etiqueta': { es: 'PROYECTOS RECIENTES', en: 'RECENT PROJECTS' },
   'recientes.versiones': { es: 'Cada proyecto tiene dos versiones:', en: 'Each project has two versions:' },
-  'recientes.y': { es: 'y', en: 'and' },
   'recientes.ver-todos': { es: 'Ver todos →', en: 'See all →' },
+  proximamente: { es: 'Próximamente', en: 'Coming soon' },
+  'tema.activar_oscuro': { es: 'Activar modo oscuro', en: 'Switch to dark mode' },
+  'tema.activar_claro': { es: 'Activar modo claro', en: 'Switch to light mode' },
   'recientes.de': { es: 'de', en: 'of' },
   'recientes.anterior': { es: 'Proyectos anteriores', en: 'Previous projects' },
   'recientes.siguiente': { es: 'Proyectos siguientes', en: 'Next projects' },
@@ -91,9 +92,6 @@ const ui = {
   'etapa.lectura': { es: 'Lectura de la figura', en: 'Reading of the figure' },
   'usalo.capitulos': { es: 'Capítulos del recorrido', en: 'Walkthrough chapters' },
 
-  'historia.anterior': { es: '◀ Capítulo anterior', en: '◀ Previous chapter' },
-  'historia.siguiente': { es: 'Capítulo siguiente ▶', en: 'Next chapter ▶' },
-  'historia.aprendizaje': { es: 'Aprendizaje clave', en: 'Key lesson' },
   'historia.cap': { es: 'CAP.', en: 'CH.' },
   'historia.videoteca': { es: 'VIDEOTECA', en: 'VIDEO LIBRARY' },
   'historia.capitulos': { es: 'Capítulos de mi historia', en: 'Chapters of my story' },

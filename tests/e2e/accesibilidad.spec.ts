@@ -1,10 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { RUTAS } from './utilidades';
+import { fijarTema } from './utilidades-revision2';
 
 test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
-  for (const ruta of RUTAS) {
-    test(ruta, async ({ page }) => {
+  for (const ruta of RUTAS) for (const modo of ['claro', 'oscuro'] as const) {
+    test(`${ruta} (${modo})`, async ({ page }) => {
+      await fijarTema(page, modo);
       await page.goto(ruta);
       await page.evaluate(() => document.fonts.ready);
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -27,7 +29,7 @@ test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
           clave: el.matches('[data-sonido-toggle]') ? 'sonido'
             : el.closest('.barra__idiomas') ? 'idioma'
             : el.matches('.hero a[download]') ? 'cv'
-            : el.closest('.hero') && el.textContent?.includes('Contacto') ? 'contacto'
+            : el.matches('.hero__botones a.boton--primario') ? 'proyectos'
             : el.closest('.tv') ? 'tv'
             : el.closest('[data-tarjeta]') ? 'tarjeta'
             : 'otro',
@@ -38,6 +40,6 @@ test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
       expect(datos.foco, `foco visible en ${datos.clave}`).toBe(true);
       visitados.push(datos.clave);
     }
-    for (const c of ['sonido', 'idioma', 'cv', 'contacto', 'tv', 'tarjeta']) expect(visitados).toContain(c);
+    for (const c of ['sonido', 'idioma', 'proyectos', 'cv', 'tv', 'tarjeta']) expect(visitados).toContain(c);
   });
 });

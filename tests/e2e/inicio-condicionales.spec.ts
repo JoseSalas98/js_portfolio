@@ -11,10 +11,20 @@ test.describe('Inicio con 3 proyectos @prueba3', () => {
     await expect(page.locator('[data-carrusel-contador]')).toHaveCount(0);
     await expect(page.locator('[data-tarjeta]')).toHaveCount(3);
   });
+
+  test('sin casillas "Próximamente": la fila está completa', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.tarjeta-vacia')).toHaveCount(0);
+  });
 });
 
 test.describe('Inicio con 7 proyectos @prueba7', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
+
+  test('el carrusel no lleva casillas "Próximamente"', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.tarjeta-vacia')).toHaveCount(0);
+  });
 
   test('carrusel con los 6 más recientes', async ({ page }) => {
     await page.goto('/');

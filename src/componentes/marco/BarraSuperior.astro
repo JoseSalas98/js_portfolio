@@ -16,6 +16,7 @@ const menu = [
   { clave: 'proyectos', texto: tui('menu.proyectos', idioma), href: url(idioma, '/proyectos/') },
   { clave: 'contacto', texto: tui('menu.contacto', idioma), href: '#contacto' },
 ] as const;
+import BotonTema from './BotonTema.astro';
 ---
 <header class="barra">
   <div class="contenedor barra__fila">
@@ -53,6 +54,7 @@ const menu = [
             <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
             <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
           </button>
+          <BotonTema idioma={idioma} />
         </div>
       </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
@@ -104,9 +106,11 @@ const menu = [
           ))
         }
       </nav>
+      <BotonTema idioma={idioma} class="barra__tema" />
     </div>
   </div>
 </header>
+<script src="../../scripts/tema.ts"></script>
 <script>
   // Cerrar el menú móvil al elegir una opción (p. ej. #contacto no cambia de página).
   document.addEventListener('click', (e) => {
@@ -116,9 +120,18 @@ const menu = [
   });
 </script>
 <style>
+  /* Fija arriba al hacer scroll (FR-002). La línea de 1,5 px es del mockup; al bajar aparece
+     además una sombra dura, sin difuminar (constitución I), que separa la barra del contenido. */
   .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1.5px solid var(--tinta);
     background: var(--crema);
+    box-shadow: none;
+  }
+  :global(html[data-desplazado]) .barra {
+    box-shadow: 0 3px 0 0 var(--linea);
   }
   .barra__fila {
     min-height: 76px;
@@ -273,11 +286,16 @@ const menu = [
     .barra__fila {
       flex-wrap: nowrap;
     }
-    .barra__derecha > .barra__sonido {
+    /* En móvil el sonido y el modo viven dentro del menú. */
+    .barra__derecha > .barra__sonido,
+    .barra__derecha > :global(.barra__tema) {
       display: none;
     }
     .barra__popover-sonido {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-top: 6px;
       padding: 6px 14px 0;
       border-top: 1px solid var(--linea);

@@ -31,11 +31,13 @@
 }
 
 .ventana--oliva > .ventana__barra {
-  background: linear-gradient(90deg, var(--oliva), #8E9A55);
+  background: linear-gradient(90deg, var(--oliva), var(--oliva-barra));
 }
 
 .ventana--oscura > .ventana__barra {
-  background: linear-gradient(90deg, var(--tinta), #5E5249);
+  /* La barra oscura sigue oscura en los dos modos (maqueta aprobada). */
+  background: linear-gradient(90deg, var(--barra-oscura), var(--tinta-barra));
+  color: var(--barra-oscura-texto);
 }
 
 .ventana__botones {
@@ -59,8 +61,14 @@
 .pantalla {
   position: relative;
   background: var(--pantalla);
-  color: var(--crema);
+  color: var(--barra-oscura-texto);
   overflow: hidden;
+}
+
+/* El contenido de las pantallas (TV, reproductores, figuras) no cambia de modo; el fondo sí toma
+   --pantalla, que en oscuro es aún más oscuro (research R17). */
+.pantalla > * {
+  color-scheme: light;
 }
 
 .pantalla::after {

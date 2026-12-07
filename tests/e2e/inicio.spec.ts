@@ -23,14 +23,11 @@ test.describe('Inicio (US1)', () => {
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
   });
 
-  test('Contacto baja al pie sin cambiar de página', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.hero').getByRole('link', { name: 'Contacto' }).click();
-    await expect(page).toHaveURL(/\/#contacto$/);
-    await expect(page.locator('#contacto')).toBeInViewport();
+  test('Contacto del menú baja al pie sin cambiar de página', async ({ page }) => {
     await page.goto('/');
     await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/#contacto$/);
+    await expect(page.locator('#contacto')).toBeInViewport();
   });
 
   test('la TV no carga YouTube antes del clic', async ({ page }) => {
@@ -67,4 +64,65 @@ test.describe('Inicio (US1)', () => {
     await expect(pie.locator('time[data-hora-local]')).toHaveCount(0);
     await expect(pie).toContainText('volver arriba ↑');
   });
+});
+
+test.describe('Héroe sin enlace "Contacto" (revisión 2, FR-006)', () => {
+  for (const ruta of ['/', '/en/']) {
+    test(`botones del héroe: Ver proyectos (primario) y Descargar CV, sin #contacto: ${ruta}`, async ({ page }) => {
+      await page.goto(ruta);
+      const botones = page.locator('.hero__botones');
+      await expect(botones.locator('a.boton--primario')).toHaveCount(1);
+      await expect(botones.locator('a.boton--primario')).toHaveAttribute('href', /#recientes-titulo$/);
+      await expect(botones.locator('a[download]')).toHaveCount(1);
+      await expect(page.locator('.hero a[href$="#contacto"]')).toHaveCount(0);
+    });
+  }
+});
+
+test.describe('Aviso de desplazamiento (revisión 2, FR-009)', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
+
+  test('más visible, rebota sin movimiento reducido y se oculta al bajar', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const aviso = page.locator('.hero__mas');
+    await expect(aviso).toBeVisible();
+    expect(parseFloat(await aviso.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(18);
+    expect(await aviso.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBeGreaterThan(0);
+    await page.mouse.wheel(0, 300);
+    await expect(aviso).toBeHidden();
+  });
+
+  test('sin animación con movimiento reducido', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    expect(await page.locator('.hero__mas').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+
+  test('si la página carga ya desplazada (enlace con ancla), el aviso no aparece', async ({ page }) => {
+    await page.goto('/#recientes-titulo');
+    await page.waitForLoadState('load');
+    await page.waitForFunction(() => window.scrollY > 0);
+    await expect(page.locator('.hero__mas')).toBeHidden();
+  });
+});
+
+test.describe('Tarjetas "Próximamente" (revisión 2, FR-059)', () => {
+  for (const [ruta, texto] of [['/', 'Próximamente'], ['/en/', 'Coming soon']]) {
+    test(`con 1 proyecto, 2 casillas decorativas en el inicio (${ruta})`, async ({ page }, info) => {
+      await page.goto(ruta);
+      const vacias = page.locator('[data-cuadricula] .tarjeta-vacia');
+      await expect(vacias).toHaveCount(2);
+      if (info.project.name === 'movil') {
+        await expect(vacias.first()).toBeHidden();
+        return;
+      }
+      for (const v of await vacias.all()) {
+        await expect(v).toHaveText(texto);
+        await expect(v).toHaveAttribute('aria-hidden', 'true');
+        await expect(v.locator('a, button, [tabindex]')).toHaveCount(0);
+        expect(await v.evaluate((e) => getComputedStyle(e).borderTopStyle)).toBe('dashed');
+      }
+    });
+  }
 });
