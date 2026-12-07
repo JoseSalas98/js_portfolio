@@ -16,7 +16,7 @@ interface Props {
 const { proyecto, idioma } = Astro.props;
 const p = proyecto.data;
 ---
-<Base idioma={idioma} titulo={`${t(p.nombre, idioma)} · ${tui('version.tecnico', idioma)}`} descripcion={t(p.intro_tecnica, idioma)} seccion="proyectos">
+<Base idioma={idioma} titulo={`${t(p.nombre, idioma)} · ${tui('version.tecnico', idioma)}`} descripcion={t(p.intro_tecnica, idioma)} seccion="proyectos" profundidad>
   <CabeceraProyecto proyecto={proyecto} variante="tecnico" idioma={idioma} />
   <LineaTiempoTecnica proyecto={proyecto} idioma={idioma} numero={1} />
   <Resultados proyecto={proyecto} idioma={idioma} numero={2} />

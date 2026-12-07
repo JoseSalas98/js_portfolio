@@ -21,7 +21,7 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
     <SeccionTitulo etiqueta={tui('seccion.resultados', idioma)} numero={numero} titulo={tui('titulo.resultados', idioma)} id="resultados-titulo" />
     <Ventana archivo="resultados.txt" variante="oliva">
       <div class:list={['resultados__grilla', { 'resultados__grilla--sin-figura': !r.figura }]}>
-        <div class="resultados__metrica hundido">
+        <div class="resultados__metrica hundido" data-capa="texto">
           <span class="mono resultados__rotulo">{t(r.metrica, idioma)}</span>
           <span class="mono resultados__valor">{t(r.valor, idioma)}</span>
           <span class="resultados__base">{tui('resultados.frente', idioma)}: {base}</span>
@@ -37,7 +37,7 @@ const base = [t(r.linea_base, idioma), r.diferencia].filter(Boolean).join(' · '
             <Figura figura={r.figura} idioma={idioma} sizes="(max-width: 767px) 100vw, 560px" />
           </div>
         )}
-        <div class="resultados__decision hundido">
+        <div class="resultados__decision hundido" data-capa="texto">
           <span class="mono resultados__rotulo resultados__rotulo--claro">{tui('resultados.decision', idioma)}</span>
           <p class="resultados__eleccion">{t(r.decision, idioma)}</p>
           <p class="resultados__porque">{t(r.por_que, idioma)}</p>

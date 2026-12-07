@@ -13,7 +13,7 @@ interface Props {
 }
 const { idioma } = Astro.props;
 ---
-<li class="tarjeta-vacia mono" aria-hidden="true" data-tarjeta-vacia>{tui('proximamente', idioma)}</li>
+<li class="tarjeta-vacia mono" aria-hidden="true" data-aparece data-tarjeta-vacia>{tui('proximamente', idioma)}</li>
 <style>
   .tarjeta-vacia {
     min-height: 240px;
