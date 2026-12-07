@@ -27,13 +27,13 @@ const { idioma } = Astro.props;
     padding: 16px;
   }
   .consola__pantalla {
-    background: var(--tinta);
+    background: var(--consola-fondo);
     padding: 24px 24px 28px;
   }
   .consola__linea1 {
     margin: 0 0 14px;
     font-size: 18px;
-    color: var(--estela);
+    color: var(--consola-tenue);
   }
   .consola__linea2 {
     display: flex;
@@ -41,19 +41,19 @@ const { idioma } = Astro.props;
     font-size: 38px;
     font-weight: 700;
     line-height: 1.2;
-    color: var(--crema);
+    color: var(--consola-texto);
     white-space: nowrap;
   }
   .consola__why {
     background: none;
-    color: var(--acento-oscuro);
+    color: var(--consola-why);
   }
   .consola__cursor {
     display: inline-block;
     width: 16px;
     height: 38px;
     margin-left: 6px;
-    background: #F3D9C2;
+    background: var(--consola-cursor);
     flex: none;
   }
   .escribir {

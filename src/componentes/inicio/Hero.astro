@@ -38,7 +38,7 @@ const cv = await cvPara(idioma);
         {
           persona.trayectoria && (
             <Ventana archivo={idioma === 'es' ? 'logros.txt' : 'track_record.txt'} variante="oliva" class="hero__logros">
-              <p class="hero__trayectoria mono" data-escribir data-escribir-despues="consola" data-escritura="pendiente">
+              <p class="hero__trayectoria mono paleta-clara" data-escribir data-escribir-despues="consola" data-escritura="pendiente">
                 {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
                 {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
               </p>
@@ -143,6 +143,8 @@ const cv = await cvPara(idioma);
     font-size: 16px;
     line-height: 1.45;
     color: var(--tinta);
+    /* Con .paleta-clara el cuerpo de logros.txt es claro también en modo oscuro (FR-072). */
+    background: var(--panel);
   }
   /* Escritura de logros (FR-006a, research R14): mientras se escribe, el texto real queda
      transparente debajo (reserva el tamaño y lo leen los lectores) y la copia aria-hidden se
@@ -184,7 +186,7 @@ const cv = await cvPara(idioma);
     margin-top: 0.4em;
     border-radius: 50%;
     background: var(--oliva);
-    box-shadow: 0 0 0 3px rgba(95, 107, 52, 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--oliva) 20%, transparent);
   }
   .hero__logro {
     position: relative;
