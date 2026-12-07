@@ -3,6 +3,7 @@ import Boton from '../base/Boton.astro';
 import Ventana from '../base/Ventana.astro';
 import Consola from './Consola.astro';
 import TvKeepCalm from './TvKeepCalm.astro';
+import MuebleVhs from './MuebleVhs.astro';
 import AvionesPapel from './AvionesPapel.astro';
 import { tui } from '../../i18n/ui';
 import { t, type Idioma } from '../../i18n/idioma';
@@ -44,18 +45,22 @@ const cv = await cvPara(idioma);
             </Ventana>
           )
         }
-        <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
-        <div class="hero__botones">
-          <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
-          <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
-        </div>
       </div>
     </div>
     <div class="hero__derecha">
       <TvKeepCalm idioma={idioma} />
+      <MuebleVhs idioma={idioma} />
     </div>
   </div>
-  <p class="hero__mas mono">{tui('hero.mas', idioma)}</p>
+  {/* Disponibilidad y botones en una fila centrada bajo las dos columnas (maqueta aprobada, rev. 2). */}
+  <div class="contenedor hero__accion">
+    <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
+    <div class="hero__botones">
+      <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
+      <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
+    </div>
+  </div>
+  <p class="hero__mas mono"><span class="hero__mas-texto">{tui('hero.mas', idioma)}</span></p>
 </section>
 <style>
   .hero {
@@ -70,9 +75,27 @@ const cv = await cvPara(idioma);
     display: grid;
     grid-template-columns: 620px 520px;
     justify-content: space-between;
-    align-items: start;
+    /* Las dos columnas miden lo mismo: el cajón del mueble crece hasta el borde inferior de logros.txt. */
+    align-items: stretch;
     padding-top: 90px;
+  }
+  .hero__derecha {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__derecha :global(.mueble) {
+    flex: 1;
+  }
+  .hero__accion {
+    position: relative;
+    z-index: 1;
+    padding-top: 40px;
     padding-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
   }
   .hero__izquierda {
     margin-top: 24px;
@@ -110,7 +133,7 @@ const cv = await cvPara(idioma);
   /* Los logros van en su propia ventana (logros.txt): ninguna estela ni avión cruza el texto. */
   .hero :global(.hero__logros) {
     align-self: flex-start;
-    margin-block: 4px;
+    margin-top: 4px;
   }
   .hero__trayectoria {
     display: flex;
@@ -176,18 +199,43 @@ const cv = await cvPara(idioma);
   .hero__botones {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 12px;
-    margin-top: 6px;
   }
+  /* Aviso más visible (FR-009, research R15): más grande y en negrita, rebote suave con
+     translate (sin CLS) y oculto en cuanto la persona empieza a bajar. */
   .hero__mas {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 20px;
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 700;
     color: var(--oxido);
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  .hero__mas-texto {
+    display: inline-block;
+  }
+  :global(html[data-desplazado]) .hero__mas {
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__mas-texto {
+      animation: rebote 2s ease-in-out infinite;
+    }
+  }
+  @keyframes rebote {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 6px;
+    }
   }
 
   @media (max-width: 1199.98px) and (min-width: 768px) {
@@ -208,7 +256,14 @@ const cv = await cvPara(idioma);
       grid-template-columns: minmax(0, 1fr);
       gap: 40px;
       padding-top: 32px;
+    }
+    .hero__derecha {
+      margin-top: 0;
+    }
+    .hero__accion {
+      padding-top: 32px;
       padding-bottom: 72px;
+      align-items: stretch;
     }
     .hero__izquierda {
       margin-top: 0;

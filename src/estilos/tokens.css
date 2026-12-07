@@ -34,6 +34,20 @@
   --etiqueta-texto: #6B604F;
   /* Oliva para texto pequeño: #5F6B34 da 4.1:1 sobre panel; este da ≥ 5.5:1 (AA). */
   --oliva-texto: #4B5528;
+
+  /* Mueble VHS del inicio (revisión 2): la casetera y las cintas son oscuras en los dos modos. */
+  --vhs-cuerpo: #2A221D;
+  --vhs-ranura: #120E0C;
+  --vhs-borde: #4C4038;
+  --vhs-negro: #1A1512;
+  --vhs-boton: #5E5249;
+  --vhs-ventana: #3A302A;
+  --vhs-cinta: #4A3A2E;
+  --vhs-etiqueta: #F1E8D8;
+  --vhs-etiqueta-texto: #2A221D;
+  --vhs-carrete: #6B604F;
+  --vhs-play: #A7B36A;
+  --vhs-contador: #E8B07F;
 }
 
 @media (max-width: 767.98px) {
