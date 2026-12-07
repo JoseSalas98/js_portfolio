@@ -9,7 +9,7 @@ interface Props {
 }
 const { etiqueta, titulo, id, numero } = Astro.props;
 ---
-<div class="seccion-titulo">
+<div class="seccion-titulo" data-aparece>
   <p class="etiqueta-seccion">{numero ? `${String(numero).padStart(2, '0')} · ${etiqueta}` : etiqueta}</p>
   <h2 id={id}>{titulo}</h2>
 </div>

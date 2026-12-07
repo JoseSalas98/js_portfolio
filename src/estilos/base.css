@@ -121,3 +121,17 @@ ol[role="list"] {
 .paleta-clara {
   color-scheme: light;
 }
+
+/* Aparición al llegar a pantalla (revisión 2, FR-074): solo con html.profundidad, que pone
+   profundidad.ts en el inicio y el resumen técnico con movimiento permitido. */
+@media (prefers-reduced-motion: no-preference) {
+  html.profundidad [data-aparece] {
+    transition:
+      opacity 500ms ease,
+      translate 500ms ease;
+  }
+  html.profundidad [data-aparece].por-aparecer {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}

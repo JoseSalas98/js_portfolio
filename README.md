@@ -78,6 +78,9 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
 
 ### Qué revisar en el navegador
 
+- **Profundidad**: en el inicio y el resumen técnico, al bajar, los aviones, las ventanas y el
+  texto se mueven a distinta velocidad y los bloques de abajo aparecen al llegar. Para ver la
+  página quieta, activar "reducir movimiento" en el sistema.
 - **Modo claro y oscuro**: el botón redondo de luna o sol, a la derecha de ES | EN (en celular,
   dentro del menú). Sin tocarlo, el sitio sigue el modo del sistema. La elección queda guardada;
   para volver a seguir al sistema, borrarla desde la consola del navegador (F12) con
@@ -129,6 +132,21 @@ navegación anterior/siguiente se calculan solos a partir de las fechas.
   correo, disponibilidad, redes, CV, video de la TV, perfil, principios y textos de cabecera.
 - **Traducciones**: todo texto acepta `{ es: …, en: … }`. Si falta `en`, se muestra el español.
   Los textos fijos de la interfaz (botones, etiquetas) están en `src/i18n/ui.ts`.
+
+## Profundidad al recorrer (parallax y aparición)
+
+Solo el inicio y el resumen técnico la tienen: sus vistas pasan `profundidad` a `Base.astro`, que
+pone `data-profundidad` en `<main>`. El efecto lo hace `src/scripts/profundidad.ts` y se apaga
+solo con movimiento reducido o sin JavaScript (todo queda quieto y opaco).
+
+Un componente nuevo hereda el efecto con un atributo, sin tocar el script:
+
+- `data-aparece`: aparece con un fundido al llegar a pantalla, si al cargar estaba fuera de ella.
+  Ya lo llevan `Ventana`, `TarjetaProyecto`, `TarjetaVacia` y `SeccionTitulo`.
+- `data-capa="fondo"`, `"medio"` o `"texto"`: se desplaza hasta 40, 24 u 8 px al bajar (la mitad
+  en pantallas de menos de 768 px). En `Ventana` se pasa como `capa="medio"`.
+
+En las demás páginas los atributos no hacen nada.
 
 ## Archivos estáticos
 

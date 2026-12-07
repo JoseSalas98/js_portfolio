@@ -7,6 +7,8 @@ test.describe('Accesibilidad WCAG 2.1 AA (axe)', () => {
   for (const ruta of RUTAS) for (const modo of ['claro', 'oscuro'] as const) {
     test(`${ruta} (${modo})`, async ({ page }) => {
       await fijarTema(page, modo);
+      // El contraste se mide en el estado final: sin la aparición a mitad de transición (profundidad.ts).
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(ruta);
       await page.evaluate(() => document.fonts.ready);
       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

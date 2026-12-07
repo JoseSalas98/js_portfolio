@@ -11,7 +11,7 @@ interface Props {
 }
 const { figura, idioma, sizes = '(max-width: 767px) 100vw, 800px' } = Astro.props;
 ---
-<Ventana archivo={figura.nombre_ventana} variante="oscura" etiqueta="figure" class="figura">
+<Ventana archivo={figura.nombre_ventana} variante="oscura" etiqueta="figure" class="figura" capa="medio">
   <div class="figura__marco">
     <Image
       src={figura.archivo}
