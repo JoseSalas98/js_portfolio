@@ -609,15 +609,15 @@ ninguna; con 7, ninguna en el inicio y 2 en el índice.
 
 ### Tests
 
-- [ ] T136 [P] [US9] Agregar a `tests/e2e/inicio.spec.ts` y `tests/e2e/indice.spec.ts` (sitio base, 1 proyecto): exactamente 2 `.tarjeta-vacia` en el inicio y 2 en el índice, cada una con el texto "Próximamente" (ES) / "Coming soon" (EN), `aria-hidden="true"`, sin enlaces ni elementos enfocables, borde `dashed`; a 375 px, `display: none`
-- [ ] T137 [P] [US9] Agregar a `tests/e2e/inicio-condicionales.spec.ts` e `tests/e2e/indice-condicionales.spec.ts`: `@prueba3` → 0 tarjetas vacías en inicio e índice; `@prueba7` → 0 en el inicio (carrusel) y 2 en el índice, que se ocultan al pulsar un filtro de categoría y vuelven con "todas"
+- [X] T136 [P] [US9] Agregar a `tests/e2e/inicio.spec.ts` y `tests/e2e/indice.spec.ts` (sitio base, 1 proyecto): exactamente 2 `.tarjeta-vacia` en el inicio y 2 en el índice, cada una con el texto "Próximamente" (ES) / "Coming soon" (EN), `aria-hidden="true"`, sin enlaces ni elementos enfocables, borde `dashed`; a 375 px, `display: none`
+- [X] T137 [P] [US9] Agregar a `tests/e2e/inicio-condicionales.spec.ts` e `tests/e2e/indice-condicionales.spec.ts`: `@prueba3` → 0 tarjetas vacías en inicio e índice; `@prueba7` → 0 en el inicio (carrusel) y 2 en el índice, que se ocultan al pulsar un filtro de categoría y vuelven con "todas"
 
 ### Implementation
 
-- [ ] T138 [P] [US9] Agregar a `src/lib/contenido.ts` la función `huecosCuadricula(n: number, columnas = 3): number` = `(columnas − n % columnas) % columnas` (data-model § Derivados nuevos), con una prueba en `tests/contenido/huecos.test.mjs` (`node:test`: 0→0, 1→2, 2→1, 3→0, 7→2)
-- [ ] T139 [P] [US9] Crear `src/componentes/base/TarjetaVacia.astro` (research R20): `<li class="tarjeta-vacia" aria-hidden="true">` del mismo alto que `TarjetaProyecto` (misma grilla), borde `2px dashed var(--linea)`, fondo transparente, texto `tui('proximamente', idioma)` centrado en `var(--etiqueta-texto)` y fuente monoespaciada; sin enlaces; `display: none` por debajo de 768 px; agregar `'proximamente': { es: 'Próximamente', en: 'Coming soon' }` a `src/i18n/ui.ts`
-- [ ] T140 [US9] En `src/componentes/inicio/ProyectosRecientes.astro`, en la rama de cuadrícula (≤ 3 recientes), renderizar `huecosCuadricula(recientes.length)` `<TarjetaVacia>` después de las tarjetas; nunca en la rama de carrusel
-- [ ] T141 [US9] En `src/vistas/Indice.astro`, renderizar `huecosCuadricula(proyectos.length)` `<TarjetaVacia data-tarjeta-vacia>` al final de `ul.indice-lista`; en `src/scripts/filtros.ts`, ocultar `[data-tarjeta-vacia]` (atributo `hidden`) mientras el filtro activo no es "todas"
+- [X] T138 [P] [US9] Agregar en `src/lib/cuadricula.ts` (sin dependencias de Astro, para probarla con `node:test`) la función `huecosCuadricula(n: number, columnas = 3): number` = `(columnas − n % columnas) % columnas` (data-model § Derivados nuevos), con una prueba en `tests/contenido/huecos.test.mjs` (`node:test`: 0→0, 1→2, 2→1, 3→0, 7→2)
+- [X] T139 [P] [US9] Crear `src/componentes/base/TarjetaVacia.astro` (research R20): `<li class="tarjeta-vacia" aria-hidden="true">` del mismo alto que `TarjetaProyecto` (misma grilla), borde `2px dashed var(--linea)`, fondo transparente, texto `tui('proximamente', idioma)` centrado en `var(--etiqueta-texto)` y fuente monoespaciada; sin enlaces; `display: none` por debajo de 1024 px (ahí la cuadrícula ya no tiene 3 columnas); agregar `'proximamente': { es: 'Próximamente', en: 'Coming soon' }` a `src/i18n/ui.ts`
+- [X] T140 [US9] En `src/componentes/inicio/ProyectosRecientes.astro`, en la rama de cuadrícula (≤ 3 recientes), renderizar `huecosCuadricula(recientes.length)` `<TarjetaVacia>` después de las tarjetas; nunca en la rama de carrusel
+- [X] T141 [US9] En `src/vistas/Indice.astro`, renderizar `huecosCuadricula(proyectos.length)` `<TarjetaVacia data-tarjeta-vacia>` al final de `ul.indice-lista`; en `src/scripts/filtros.ts`, ocultar `[data-tarjeta-vacia]` (atributo `hidden`) mientras el filtro activo no es "todas"
 
 **Checkpoint**: T136–T138 en verde, también `npm run test:prueba3` y `npm run test:prueba7`.
 

@@ -31,6 +31,7 @@ const ui = {
   'recientes.versiones': { es: 'Cada proyecto tiene dos versiones:', en: 'Each project has two versions:' },
   'recientes.y': { es: 'y', en: 'and' },
   'recientes.ver-todos': { es: 'Ver todos →', en: 'See all →' },
+  proximamente: { es: 'Próximamente', en: 'Coming soon' },
   'recientes.de': { es: 'de', en: 'of' },
   'recientes.anterior': { es: 'Proyectos anteriores', en: 'Previous projects' },
   'recientes.siguiente': { es: 'Proyectos siguientes', en: 'Next projects' },
