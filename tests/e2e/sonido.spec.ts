@@ -52,6 +52,20 @@ test.describe('Sonido (US6)', () => {
     await expect(boton).toHaveAttribute('aria-pressed', 'false');
   });
 
+  for (const ruta of ['/mi-historia/', '/proyectos/demand-driven-replenishment/']) {
+    test(`reproducir el video de ${ruta} apaga la música`, async ({ page }) => {
+      await page.route(/youtube-nocookie\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>video</p>' }));
+      await page.goto(ruta);
+      const boton = page.locator('.barra__derecha > [data-sonido-toggle]');
+      await boton.click();
+      await expect(boton).toHaveAttribute('aria-pressed', 'true');
+      const video = page.locator('video-ligero:visible').first();
+      await video.locator('[data-video-boton]').click();
+      await expect(video.locator('iframe')).toHaveCount(1);
+      await expect(boton).toHaveAttribute('aria-pressed', 'false');
+    });
+  }
+
   test('con movimiento reducido no hay animaciones', async ({ browser }) => {
     const contexto = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     const page = await contexto.newPage();

@@ -14,8 +14,8 @@ medio:
     en: "Chapter 1 cover: Who is Gregorio?, with an airplane and a bar chart."
 texto:
   es: "Soy científico de datos y desarrollador de software. Convierto los datos que una empresa ya tiene en decisiones que se notan en la caja. Mi historia empieza lejos de un teclado."
-  en: "I am a data scientist and software developer. I turn the data a company already has into decisions that show up in the cash register. My story starts far from a keyboard."
+  en: "I'm a data scientist and software developer. I turn the data a company already has into decisions that show up on the bottom line. My story starts far from a keyboard."
 aprendizaje:
   es: "Un dato vale cuando cambia una decisión."
-  en: "Data is worth it when it changes a decision."
-abre_por_defecto: false
+  en: "Data matters when it changes a decision."
+abre_por_defecto: true

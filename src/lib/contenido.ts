@@ -3,7 +3,7 @@
  * Toda regla condicional del sitio se calcula aquí, a partir de los datos.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { t, type Idioma } from '../i18n/idioma';
+import { conBase, t, type Idioma } from '../i18n/idioma';
 import { validarCapitulos, validarProyectos, validarSitio } from './validaciones';
 
 export type Proyecto = CollectionEntry<'proyectos'>;
@@ -111,5 +111,5 @@ export async function sitio(): Promise<Sitio> {
 
 export async function cvPara(idioma: Idioma): Promise<string> {
   const { descargas } = await sitio();
-  return (idioma === 'en' && descargas.cv.en) || descargas.cv.es;
+  return conBase((idioma === 'en' && descargas.cv.en) || descargas.cv.es);
 }

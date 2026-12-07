@@ -125,3 +125,15 @@ abre_por_defecto: true
 - Agregar campos opcionales nuevos es compatible. Renombrar o volver obligatorio un campo es un
   cambio incompatible: se documenta en el `README.md` y se migran los archivos existentes en el
   mismo commit.
+
+## Revisión 2: formulario de contacto (`sitio.yml`)
+
+```yaml
+contacto:
+  # ...campos existentes...
+  formulario:            # opcional; sin este bloque no se muestra el formulario
+    servicio: formspree  # o web3forms
+    id: xyzabcd          # id del formulario (Formspree) o clave pública de acceso (Web3Forms)
+```
+
+Errores que rompen el build: `servicio` fuera de la lista, `id` vacío o con espacios.

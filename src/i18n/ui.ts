@@ -18,8 +18,7 @@ const ui = {
 
   'hero.proyectos': { es: 'Ver proyectos ↓', en: 'See projects ↓' },
   'hero.cv': { es: 'Descargar CV ↓', en: 'Download CV ↓' },
-  'hero.contacto': { es: 'Contacto', en: 'Contact' },
-  'hero.mas': { es: '˅ hay más por ver aquí abajo ˅', en: '˅ there is more to see down here ˅' },
+  'hero.mas': { es: '˅ hay más por ver aquí abajo ˅', en: '˅ scroll for more ˅' },
   'consola.listo': { es: 'Listo.', en: 'Ready.' },
 
   'tv.reproducir': { es: '▶ Reproducir con sonido', en: '▶ Play with sound' },
@@ -77,8 +76,8 @@ const ui = {
   'navegacion.anterior': { es: '← anterior', en: '← previous' },
   'navegacion.siguiente': { es: 'siguiente →', en: 'next →' },
   'navegacion.etiqueta': { es: 'Otros proyectos', en: 'Other projects' },
-  'titulo.problema': { es: 'El problema en {n} minutos', en: 'The problem in {n} minutes' },
-  'titulo.problema-uno': { es: 'El problema en un minuto', en: 'The problem in one minute' },
+  'titulo.problema': { es: 'El problema en menos de {n} minutos', en: 'The problem in under {n} minutes (in Spanish)' },
+  'titulo.problema-uno': { es: 'El problema en un minuto', en: 'The problem in one minute (in Spanish)' },
   'titulo.camino': { es: 'Cómo lo resolví', en: 'How I solved it' },
   'titulo.usalo': { es: 'Cómo usar la herramienta', en: 'How to use the tool' },
   'titulo.proceso': { es: 'Etapas, decisiones y figuras', en: 'Stages, decisions and figures' },
@@ -102,6 +101,7 @@ const ui = {
   'perfil.formacion': { es: 'FORMACIÓN', en: 'EDUCATION' },
   'perfil.foco': { es: 'FOCO', en: 'FOCUS' },
   'perfil.idiomas': { es: 'IDIOMAS', en: 'LANGUAGES' },
+  'perfil.disponible': { es: 'BUSCO', en: 'OPEN TO' },
   'perfil.linkedin': { es: 'LinkedIn ↗', en: 'LinkedIn ↗' },
 
   'filtros.todas': { es: 'Todos', en: 'All' },
@@ -119,6 +119,9 @@ const ui = {
   'pie.cv': { es: 'CV en PDF ↓', en: 'CV in PDF ↓' },
   'pie.arriba': { es: 'volver arriba ↑', en: 'back to top ↑' },
   'pie.lema': { es: '# keep calm and ask why.', en: '# keep calm and ask why.' },
+  'pie.musica': { es: 'Música', en: 'Music' },
+  'pie.musicaDe': { es: 'de', en: 'by' },
+  'pie.musicaVia': { es: 'vía', en: 'via' },
 
   'ruta.inicio': { es: '← inicio', en: '← home' },
   'ruta.proyectos': { es: 'proyectos', en: 'projects' },

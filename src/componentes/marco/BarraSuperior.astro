@@ -1,14 +1,15 @@
 ---
 import Resaltado from '../base/Resaltado.astro';
 import { tui } from '../../i18n/ui';
-import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
+import { IDIOMAS, IDIOMAS_PUBLICADOS, sinBase, url, type Idioma } from '../../i18n/idioma';
 
 interface Props {
   idioma: Idioma;
   seccion?: 'historia' | 'proyectos';
 }
 const { idioma, seccion } = Astro.props;
-const ruta = Astro.url.pathname;
+// Sin la base de Pages: url() la vuelve a poner al armar el enlace del otro idioma.
+const ruta = sinBase(Astro.url.pathname);
 
 const menu = [
   { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
@@ -93,9 +94,9 @@ const menu = [
             <>
               {i > 0 && <span class="barra__separador" aria-hidden="true">|</span>}
               {cod === idioma ? (
-                <a href={rutaEnIdioma(ruta, cod)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : IDIOMAS_PUBLICADOS.includes(cod) ? (
-                <a href={rutaEnIdioma(ruta, cod)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : (
                 <a role="link" aria-disabled="true" lang={cod} class="barra__inactivo">{cod.toUpperCase()}</a>
               )}
@@ -115,9 +116,18 @@ const menu = [
   });
 </script>
 <style>
+  /* Fija arriba al hacer scroll (FR-002). La línea de 1,5 px es del mockup; al bajar aparece
+     además una sombra dura, sin difuminar (constitución I), que separa la barra del contenido. */
   .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1.5px solid var(--tinta);
     background: var(--crema);
+    box-shadow: none;
+  }
+  :global(html[data-desplazado]) .barra {
+    box-shadow: 0 3px 0 0 var(--linea);
   }
   .barra__fila {
     min-height: 76px;

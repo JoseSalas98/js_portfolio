@@ -54,8 +54,11 @@ const subtitulo = t(tv.subtitulo, idioma);
   .tv :global(.video-ligero__marco) {
     height: 100%;
   }
+  /* Póster completo con franjas oscuras, como en los casetes: así el título del video
+     no queda bajo los rótulos PAUSA y SP de la franja superior. */
   .tv :global(.video-ligero__poster) {
     opacity: 0.55;
+    object-fit: contain;
   }
   .tv:has(video-ligero[data-reproduciendo]) :global(.vhs),
   .tv:has(video-ligero[data-reproduciendo]) .tv__subtitulo {

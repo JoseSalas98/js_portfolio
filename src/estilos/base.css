@@ -7,6 +7,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Con la barra fija, ningún destino de ancla queda tapado (FR-002a, research R13). */
+  scroll-padding-top: calc(var(--alto-barra) + 16px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

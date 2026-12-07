@@ -10,8 +10,8 @@ categoria:
   en: Forecasting
 nombre:
   es: Modelo de reposición por pronóstico de demanda
-  en: Demand Driven Replenishment
-individual: true
+  en: Demand-Driven Replenishment
+individual: false
 # Hay tablero publicado (enlaces.herramienta); su video de uso se agrega al tenerlo.
 tiene_herramienta: true
 
@@ -30,11 +30,11 @@ miniatura_alt:
 
 # ───────── Cabecera ─────────
 intro_general:
-  es: "Diez tiendas de Walmart necesitan saber cuánto pedir de cada producto cada 4 semanas. Se construyó un pronóstico que aprende de lo que la gente quería comprar, incluso los días en que el estante estuvo vacío."
-  en: "Ten Walmart stores need to know how much of each product to order every 4 weeks. A forecast was built that learns from what people wanted to buy, even on the days the shelf was empty."
+  es: "Diez tiendas de Walmart necesitan saber cuánto pedir de cada producto cada 4 semanas. Construí un pronóstico que aprende de lo que la gente quería comprar, incluso los días en que el estante estuvo vacío."
+  en: "Ten Walmart stores need to know how much of each product to order every 4 weeks. I built a forecast that learns from what people wanted to buy, even on the days the shelf was empty."
 intro_tecnica:
-  es: "Pronóstico de demanda por periodos de 4 semanas para los 517 Vitales con pronóstico, los artículos de mayor venta de 10 tiendas de Walmart. Se reconstruyó la demanda escondida por los quiebres de stock, se pronosticó el cambio frente al periodo anterior y el modelo se eligió con una validación que nunca mira el futuro."
-  en: "Demand forecast in 4-week periods for the 517 Vital items with a forecast, the best-selling products of 10 Walmart stores. Demand hidden by stock-outs was reconstructed, the change against the previous period was forecast, and the model was chosen with a validation that never looks at the future."
+  es: "Pronóstico de demanda por periodos de 4 semanas para los 517 Vitales con pronóstico, los artículos de mayor venta de 10 tiendas de Walmart. Reconstruí la demanda escondida por los quiebres de stock, pronostiqué el cambio frente al periodo anterior y elegí el modelo con una validación que nunca mira el futuro."
+  en: "Demand forecast in 4-week periods for the 517 Vital items with a forecast, the best-selling products of 10 Walmart stores. I reconstructed the demand hidden by stock-outs, forecast the change against the previous period, and chose the model with a validation that never looks at the future."
 resultado_general:
   es: Con el pronóstico renovado cada mes, el inventario sobrante del año baja de 4,23 M a 0,95 M US$ (a precio de venta, estimado) sobre una demanda anual de 21,86 M US$, atendiendo igual el 95 % de ella.
   en: With the forecast refreshed every month, the year's surplus stock drops from US$4.23M to US$0.95M (at retail price, estimated) on annual demand of US$21.86M, while still meeting 95% of it.
@@ -52,7 +52,7 @@ ficha:
   stack: Python · CatBoost · LightGBM · XGBoost · SARIMAX
   con_ia:
     es: "Asistido por IA: Claude Code, con el framework Spec-Driven Development. El análisis, el modelo y el guion son míos; la IA no hizo el pronóstico."
-    en: "AI-assisted: Claude Code, with the Spec-Driven Development framework. The analysis, the model and the script are mine; AI did not make the forecast."
+    en: "AI-assisted: Claude Code, with the Spec-Driven Development framework. The analysis, the model and the video script are mine; AI did not make the forecast."
   resultado_tecnico:
     es: WAPE 9,3 % vs 18,4 % del seasonal naive (año de prueba)
     en: WAPE 9.3% vs 18.4% for the seasonal naive (test year)
@@ -82,15 +82,15 @@ general:
         es: Encontrar dónde está el dinero
         en: Find where the money is
       texto:
-        es: "De 3.049 productos, unos pocos concentran casi toda la venta: los Vitales, el 21 % de los artículos clasificados, suman el 60 %. Se empezó por ese grupo, porque es donde un mejor pronóstico mueve más dinero."
-        en: "Out of 3,049 products, a few concentrate almost all sales: the Vital items, 21% of the classified products, add up to 60%. The work started with that group, because that is where a better forecast moves the most money."
+        es: "De 3.049 productos, unos pocos concentran la mayor parte de la venta: los Vitales, el 21 % de los artículos clasificados, suman el 60 %. Empecé por ese grupo, porque es donde un mejor pronóstico mueve más dinero."
+        en: "Out of 3,049 products, a few concentrate most of the sales: the Vital items, 21% of the classified products, add up to 60%. I started with that group, because that is where a better forecast moves the most money."
     - icono: analisis
       titulo:
         es: Separar el estante vacío de la falta de clientes
         en: Tell an empty shelf from a lack of customers
       texto:
-        es: Muchos días aparecían con cero ventas porque no había producto, no porque nadie quisiera comprar. Se detectaron esos días tienda por tienda y se completaron con lo que esa tienda solía vender. Así el pronóstico aprende de la demanda real y no de los huecos.
-        en: Many days showed zero sales because there was no product, not because nobody wanted to buy. Those days were detected store by store and filled in with what that store usually sold. That way the forecast learns from real demand, not from the gaps.
+        es: Muchos días aparecían con cero ventas porque no había producto, no porque nadie quisiera comprar. Detecté esos días tienda por tienda y los completé con lo que esa tienda solía vender. Así el pronóstico aprende de la demanda real y no de los huecos.
+        en: Many days showed zero sales because there was no product, not because nobody wanted to buy. I detected those days store by store and filled them in with what that store usually sold. That way the forecast learns from real demand, not from the gaps.
     - icono: modelo
       titulo:
         es: Predecir el cambio, no el número
@@ -103,8 +103,8 @@ general:
         es: Elegir con una prueba justa
         en: Choose with a fair test
       texto:
-        es: Se compararon tres formas de pronosticar y la ganadora se eligió repitiendo la operación real, periodo a periodo. Un año completo quedó guardado hasta el final para medir el resultado sin hacer trampa.
-        en: Three ways of forecasting were compared, and the winner was chosen by replaying real operation, period by period. A full year was kept aside until the end to measure the result without cheating.
+        es: Comparé tres formas de pronosticar y elegí la ganadora repitiendo la operación real, periodo a periodo. Dejé un año completo guardado hasta el final para medir el resultado sin hacer trampa.
+        en: I compared three ways of forecasting and chose the winner by replaying real operation, period by period. I kept a full year aside until the end to measure the result without cheating.
     - icono: entrega
       titulo:
         es: Llevarlo a dinero
@@ -120,14 +120,11 @@ tecnico:
         es: Dónde se concentra la venta
         en: Where sales are concentrated
       decision:
-        es: "Con 3.049 artículos, no todos pesan igual. Se ordenaron por venta en dinero (unidades × precio) y los cortes se fijaron solo con 2011–2015: los Vitales (clase A), el 21 % de los 2.887 artículos clasificados, suman el 60 %; les siguen los Útiles (B) y los Complementarios (C). Esta clase casi no cambia de un año a otro y decide qué se pronostica; la regularidad de la venta cambia más y solo sirve para describir."
-        en: "With 3,049 items, not all weigh the same. They were ranked by sales in dollars (units × price) and the cut-offs were set using 2011–2015 only: the Vital items (class A), 21% of the 2,887 classified products, add up to 60%; then come the Useful (B) and Complementary (C) items. This class barely changes from one year to the next and decides what gets forecast; sales regularity changes more and is only used to describe."
+        es: "Con 3.049 artículos, no todos pesan igual. Los ordené por venta en dinero (unidades × precio) y fijé los cortes solo con 2011–2015: los Vitales (clase A), el 21 % de los 2.887 artículos clasificados, suman el 60 %; les siguen los Útiles (B) y los Complementarios (C). Esta clase casi no cambia de un año a otro y decide qué se pronostica; la regularidad de la venta cambia más y solo sirve para describir."
+        en: "With 3,049 items, not all weigh the same. I ranked them by sales in dollars (units × price) and set the cut-offs using 2011–2015 only: the Vital items (class A), 21% of the 2,887 classified products, add up to 60%; then come the Useful (B) and Complementary (C) items. This class barely changes from one year to the next and decides what gets forecast; sales regularity changes more and is only used to describe."
       dato_clave:
         es: Vitales = 21 % de los artículos y 60 % de la venta (2011–2015)
         en: Vital items = 21% of products and 60% of sales (2011–2015)
-      fuente:
-        es: láminas 6 y 9
-        en: slides 6 and 9
       lectura:
         es: "La curva acumula la venta de 2011 a 2015 (137,3 M US$) de los 2.887 artículos clasificados, ordenados del que más vende al que menos; los 162 sin variabilidad medible quedan fuera. De un año al siguiente, el 81–84 % de los artículos conserva su clase (κ 0,68–0,74) y solo el 59–63 % su regularidad (κ 0,33–0,37). κ, la kappa de Cohen, mide ese acuerdo descontando el que habría por azar: 1 es acuerdo total y 0, puro azar. Los 592 Vitales se reducen a 517 con pronóstico (etapa 3)."
         en: "The curve accumulates 2011–2015 sales (US$137.3M) of the 2,887 classified products, ranked from best to worst seller; the 162 with no measurable variability are left out. From one year to the next, 81–84% of the items keep their class (κ 0.68–0.74) and only 59–63% their regularity (κ 0.33–0.37). κ, Cohen’s kappa, measures that agreement net of what chance alone would give: 1 is full agreement and 0, pure chance. The 592 Vital items come down to 517 with a forecast (stage 3)."
@@ -143,17 +140,14 @@ tecnico:
         es: Ceros que no son demanda
         en: Zeros that are not demand
       decision:
-        es: "Muchos días con venta cero eran estantes vacíos, y al sumar las 10 tiendas el problema quedaba escondido. Se marcó como quiebre toda racha de ceros demasiado larga para ser casualidad en esa tienda, y esos días se rellenaron con la venta media de sus últimos 28 días válidos antes de sumar. Los periodos atípicos bajaron de 118 a 28."
+        es: "Muchos días con venta cero eran estantes vacíos, y al sumar las 10 tiendas el problema quedaba escondido. Marqué como quiebre toda racha de ceros demasiado larga para ser casualidad en esa tienda, y rellené esos días con la venta media de sus últimos 28 días válidos antes de sumar. Los periodos atípicos bajaron de 118 a 28."
         en: "Many zero-sales days were empty shelves, and adding up the 10 stores hid the problem. Any run of zeros too long to be chance at that store was flagged as a stock-out, and those days were filled with the store’s average sales over its last 28 valid days before adding up. Atypical periods dropped from 118 to 28."
       dato_clave:
         es: "Periodos atípicos: 118 → 28 (−76 %); +11,3 % de unidades completadas"
         en: "Atypical periods: 118 → 28 (−76%); +11.3% units filled in"
-      fuente:
-        es: lámina 14
-        en: slide 14
       lectura:
         es: "La unidad de todo el análisis es el periodo de 4 semanas: un bloque de 28 días, el equivalente a un mes (en las figuras aparece como «bloque»). Arriba, el artículo FOODS_3_655 por tienda: entre los periodos 15 y 25, siete tiendas de California y Wisconsin se quedan sin stock con el precio publicado, mientras Texas sigue vendiendo; por eso la suma nunca llega a cero. Abajo, la suma observada (gris) frente a la serie tratada (verde). El umbral de cada tienda es la racha de ceros con menos de 1 % de probabilidad de darse al azar; atípico es un periodo que cae a menos de la mitad o más que duplica el anterior sin un cambio real. Costo del método: suaviza 14 cambios reales de nivel, que se vigilaron al validar."
-        en: "The unit of the whole analysis is the 4-week period: a 28-day block, the equivalent of a month (the figures call it a “block”). Top: item FOODS_3_655 by store. Between periods 15 and 25, seven stores in California and Wisconsin run out of stock while the price is still listed, and Texas keeps selling; that is why the total never reaches zero. Bottom: the observed total (grey) against the treated series (green). Each store’s threshold is the run of zeros with less than a 1% chance of happening by chance; an atypical period is one that falls below half, or more than doubles, the previous one without a real change. Cost of the method: it smooths 14 real level shifts, which were monitored during validation."
+        en: "The unit of the whole analysis is the 4-week period: a 28-day block, the equivalent of a month (the figures call it a “block”). Top: item FOODS_3_655 by store. Between periods 15 and 25, seven stores in California and Wisconsin run out of stock while the price is still listed, and Texas keeps selling; that is why the total never reaches zero. Bottom: the observed total (grey) against the treated series (green). Each store’s threshold is the run of zeros with less than a 1% probability of occurring at random; an atypical period is one that falls below half, or more than doubles, the previous one without a real change. Cost of the method: it smooths 14 real level shifts, which were monitored during validation."
       figuras:
         - archivo: ./demand-driven-replenishment/fig-02-quiebre-por-tienda.webp
           nombre_ventana: fig-02-quiebre-por-tienda.webp
@@ -177,9 +171,6 @@ tecnico:
       dato_clave:
         es: 592 Vitales → 517 con pronóstico; 52,2 % de la venta
         en: 592 Vital items → 517 with a forecast; 52.2% of sales
-      fuente:
-        es: láminas 8, 15 y 16
-        en: slides 8, 15 and 16
       lectura:
         es: "Cada escalón muestra cuántas series o artículos quedan y qué parte de la venta de 2011 a 2015 de todo el catálogo (138,4 M US$) representan. Según la regularidad de su venta, los Vitales son continuos (venta pareja), recurrentes (vuelve con altibajos) u ocasionales (venta con saltos). Al quitar los quiebres, los artículos ocasionales del catálogo pasan de 829 a 683: buena parte de lo que parecía ocasional era falta de producto."
         en: "Each step shows how many series or items remain and what share of the whole catalog’s 2011–2015 sales (US$138.4M) they represent. By how regular their sales are, Vital items are continuous (steady sales), recurring (comes back with ups and downs) or occasional (sales that jump). Once stock-outs are removed, the catalog’s occasional items go from 829 to 683: much of what looked occasional was missing product."
@@ -195,14 +186,11 @@ tecnico:
         es: Qué se pronostica y con qué
         en: What is forecast, and with what
       decision:
-        es: "Pronosticar unidades impide que un solo modelo aprenda de artículos de 10 y de 10.000 unidades. Por eso se pronosticó el ratio: la venta de un periodo dividida entre la del anterior. Compitieron tres familias: repetir el mismo periodo del año anterior (seasonal naive), un SARIMAX por artículo (modelo estadístico de series de tiempo) y un boosting global de árboles con 33 variables."
+        es: "Pronosticar unidades impide que un solo modelo aprenda de artículos de 10 y de 10.000 unidades. Por eso pronostiqué el ratio: la venta de un periodo dividida entre la del anterior. Compitieron tres familias: repetir el mismo periodo del año anterior (seasonal naive), un SARIMAX por artículo (modelo estadístico de series de tiempo) y un boosting global de árboles con 33 variables."
         en: "Forecasting units keeps a single model from learning from items that sell 10 and 10,000 units. So the ratio was forecast instead: one period’s sales divided by the previous one’s. Three families competed: repeating the same period last year (seasonal naive), one SARIMAX per item (a statistical time-series model) and a global tree boosting model with 33 features."
       dato_clave:
         es: "Ratio del caso guía: 0,75 a 1,26 tratado; 0,45 y 5,6 observado"
         en: "Ratio for the guiding case: 0.75 to 1.26 treated; 0.45 and 5.6 observed"
-      fuente:
-        es: láminas 18 a 20
-        en: slides 18 to 20
       lectura:
         es: "Un ratio de 1 significa que se vendió lo mismo que en el periodo anterior; las unidades del pronóstico salen de multiplicar el ratio por esa venta. El ratio de la suma observada (gris) salta por el quiebre; el de la serie tratada (azul) es el objetivo del modelo. Los ratios mayores que 2 no entran al entrenamiento. El boosting entrena cientos de árboles en secuencia, cada uno corrigiendo el error de los anteriores, sobre 31.164 filas; el artículo y su segmento son variables."
         en: "A ratio of 1 means the same was sold as in the previous period; the forecast in units comes from multiplying the ratio by those sales. The ratio of the observed total (grey) jumps because of the stock-out; that of the treated series (blue) is the model’s target. Ratios above 2 are left out of training. Boosting trains hundreds of trees in sequence, each correcting the error of the previous ones, on 31,164 rows; the item and its segment are features."
@@ -218,14 +206,11 @@ tecnico:
         es: Elegir el modelo sin mirar el futuro
         en: Choosing the model without looking at the future
       decision:
-        es: "Si cada artículo elige su mejor modelo con los mismos periodos con que se mide, el error sale bajo por azar. Se validó como en la operación real: reentrenar con todo lo anterior y pronosticar el periodo siguiente, 13 veces. Se eligió con los periodos 1–7 y se midió en los 8–13: un CatBoost para todos (0,483) le ganó a elegir modelo por artículo (0,516)."
-        en: "If each item picks its best model on the same periods it is measured on, the error comes out low by chance. Validation mirrored real operation: retrain on everything before and forecast the next period, 13 times. The choice was made on periods 1–7 and measured on 8–13: one CatBoost for all items (0.483) beat choosing a model per item (0.516)."
+        es: "Si cada artículo elige su mejor modelo con los mismos periodos con que se mide, el error sale bajo por azar. Validé como en la operación real: reentrenar con todo lo anterior y pronosticar el periodo siguiente, 13 veces. Elegí con los periodos 1–7 y medí en los 8–13: un CatBoost para todos (0,483) le ganó a elegir modelo por artículo (0,516)."
+        en: "If each item picks its best model on the same periods it is measured on, the error comes out low by chance. I validated as in real operation: retrain on everything before and forecast the next period, 13 times. I chose on periods 1–7 and measured on 8–13: one CatBoost for all items (0.483) beat choosing a model per item (0.516)."
       dato_clave:
         es: WRMSSE 0,483 vs 0,516 (validación, periodos 8–13)
         en: WRMSSE 0.483 vs 0.516 (validation, periods 8–13)
-      fuente:
-        es: lámina 23
-        en: slide 23
       lectura:
         es: "WRMSSE: el error cuadrático de cada artículo dividido entre el que tendría repetir el año anterior en su historia, promediado según la venta en dinero del último año; menos de 1 significa que le gana a esa referencia. La diferencia de 0,033 tiene un intervalo de confianza del 95 % de 0,009 a 0,056, que no incluye el cero. El seasonal naive marca 0,827 en los periodos 8–13 y 0,894 en los 13 de validación. XGBoost, LightGBM y CatBoost quedaron casi empatados (0,506 a 0,511) y siguió CatBoost. Sus hiperparámetros se ajustaron con los 13 periodos de validación, incluidos los 8–13, lo que favorece algo a CatBoost en esta comparación. El año de prueba no se tocó hasta el final."
         en: "WRMSSE: each item’s squared error divided by the error that repeating last year would have had over its history, averaged by last year’s sales in dollars; below 1 means it beats that reference. The 0.033 difference has a 95% confidence interval of 0.009 to 0.056, which does not include zero. The seasonal naive scores 0.827 on periods 8–13 and 0.894 over the 13 validation periods. XGBoost, LightGBM and CatBoost came out nearly tied (0.506 to 0.511) and CatBoost went ahead. Its hyperparameters were tuned on all 13 validation periods, including 8–13, which somewhat favors CatBoost in this comparison. The test year was not touched until the end."
@@ -247,14 +232,11 @@ tecnico:
         es: Del error al dinero
         en: From error to money
       decision:
-        es: "Un error menor solo importa si cambia cuánto se pide. Se simuló pedir el pronóstico más un colchón proporcional al error de cada artículo, y los métodos se compararon con el mismo servicio: atender el 95 % de la demanda en dinero. A ese nivel el CatBoost casi no necesita colchón, y el sobrante del año de prueba bajó de 4,23 M a 0,95 M US$ (a precio de venta, estimado)."
-        en: "A smaller error only matters if it changes how much is ordered. Ordering the forecast plus a buffer proportional to each item's error was simulated, and the methods were compared at the same service level: meeting 95% of demand in money. At that level CatBoost barely needs a buffer, and the test year's surplus dropped from US$4.23M to US$0.95M (at retail price, estimated)."
+        es: "Un error menor solo importa si cambia cuánto se pide. Simulé pedir el pronóstico más un colchón proporcional al error de cada artículo y comparé los métodos con el mismo servicio: atender el 95 % de la demanda en dinero. A ese nivel el CatBoost casi no necesita colchón, y el sobrante del año de prueba bajó de 4,23 M a 0,95 M US$ (a precio de venta, estimado)."
+        en: "A smaller error only matters if it changes how much is ordered. I simulated ordering the forecast plus a buffer proportional to each item's error and compared the methods at the same service level: meeting 95% of demand in money. At that level CatBoost barely needs a buffer, and the test year's surplus dropped from US$4.23M to US$0.95M (at retail price, estimated)."
       dato_clave:
         es: "Exceso al 95 % de demanda atendida: 4,23 M → 0,95 M US$ (a precio de venta)"
         en: "Surplus at 95% of demand met: US$4.23M → US$0.95M (at retail price)"
-      fuente:
-        es: láminas 27 y 28
-        en: slides 27 and 28
       lectura:
         es: "Cada curva es una forma de pronosticar y cada punto, un tamaño de colchón (z, de −1 a 3 veces el error del artículo en validación). Más abajo y a la izquierda es mejor: menos venta perdida y menos sobrante; la estrella es el pronóstico perfecto. Los círculos marcan el 95 % de demanda atendida, donde los tres pierden lo mismo (1,09 M US$) y solo cambia el sobrante. Ese 95 % es demanda atendida en dinero, no el nivel de servicio por ciclo: por eso el CatBoost lo alcanza con z ≈ 0 y el seasonal naive necesita z = 0,71. Encadenado: los 13 periodos pronosticados de una vez al inicio del año, cada uno a partir del anterior."
         en: "Each curve is one way of forecasting and each point, one buffer size (z, from −1 to 3 times the item’s validation error). Lower and further left is better: fewer lost sales and less surplus; the star is the perfect forecast. The circles mark 95% of demand met, where all three lose the same (US$1.09M) and only the surplus changes. That 95% is demand met in money, not the cycle service level: that is why CatBoost reaches it with z ≈ 0 while the seasonal naive needs z = 0.71. Chained: the 13 periods forecast all at once at the start of the year, each from the previous one."
@@ -277,9 +259,6 @@ tecnico:
     ventana:
       es: año de prueba
       en: test year
-    fuente:
-      es: láminas 24 y 28
-      en: slides 24 and 28
     tabla:
       columnas:
         - { es: Pronóstico, en: Forecast }
