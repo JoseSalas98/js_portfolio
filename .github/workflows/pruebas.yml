@@ -1,0 +1,48 @@
+# Corre todas las pruebas del sitio en cada pull request y en cada push a development.
+# No publica nada: la publicación está en despliegue-pages.yml (push a main).
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      # Construcciones con otras carpetas de proyectos: contenido inválido y proyecto agregado.
+      - run: npm run test:contenido
+      # Escenarios de aceptación (ES y EN, escritorio y móvil) y axe.
+      - run: npm test
+      # Reglas condicionales con 3 y con 7 proyectos de prueba.
+      - run: npm run test:prueba3
+      - run: npm run test:prueba7
+      # Enlaces internos con la subcarpeta de Pages.
+      - run: npm run test:base
+      # Lighthouse en escritorio (rendimiento ≥ 90, accesibilidad ≥ 95). Reconstruye el sitio normal.
+      - run: npm run lighthouse
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: reportes
+          path: |
+            test-results/
+            .lighthouseci/
+          retention-days: 7
