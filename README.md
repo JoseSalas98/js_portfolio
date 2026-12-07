@@ -15,18 +15,65 @@ proyecto, en `.specify/memory/constitution.md`.
 - npm 10 o superior.
 - Para las pruebas: `npx playwright install --with-deps chromium`.
 
-## Correr en local
+## Probar la página en local
+
+Hay dos formas de levantar el sitio. Las dos se dejan corriendo en una terminal; para apagarlas,
+**Ctrl + C** en esa terminal.
+
+### 1. Preparar (solo la primera vez, o cuando cambie `package.json`)
 
 ```bash
-npm ci
-npm run dev        # http://localhost:4321/ con recarga en vivo
+cd js_portfolio
+nvm use            # cambia a Node 24 (lee .nvmrc); en WSL la terminal arranca con Node 18
+npm ci             # instala las dependencias exactas de package-lock.json
+```
+
+Si `nvm` no se reconoce, primero `source ~/.nvm/nvm.sh`. Para confirmar la versión: `node -v`
+debe decir `v24…`.
+
+### 2a. Modo desarrollo: para editar y ver los cambios al instante
+
+```bash
+npm run dev
+```
+
+Abrir **http://localhost:4321/** en el navegador (en WSL sirve el navegador de Windows). Cada vez
+que se guarda un archivo de `src/` la página se recarga sola. La versión en inglés está en
+**http://localhost:4321/en/**.
+
+### 2b. Modo vista previa: el sitio tal como se va a publicar
+
+```bash
 npm run build      # genera dist/; falla si algún contenido no cumple el esquema
 npm run preview    # sirve dist/ en http://localhost:4321/
 ```
 
-`npm run build` construye para la raíz (`/`). La versión publicada vive en la subcarpeta
-`/js_portfolio/`: para verla igual que en GitHub Pages, `npm run build:pages` y luego
-`npm run preview`.
+Aquí no hay recarga en vivo: tras cambiar algo hay que repetir los dos comandos. Para verlo
+exactamente como en GitHub Pages, con la subcarpeta `/js_portfolio/`:
+
+```bash
+npm run build:pages
+npm run preview    # abrir http://localhost:4321/js_portfolio/
+```
+
+### Qué revisar en el navegador
+
+- **Modo claro y oscuro**: el botón redondo de luna o sol, a la derecha de ES | EN (en celular,
+  dentro del menú). Sin tocarlo, el sitio sigue el modo del sistema. La elección queda guardada;
+  para volver a seguir al sistema, borrarla desde la consola del navegador (F12) con
+  `localStorage.removeItem('tema')` y recargar.
+- **Vista de celular**: F12 → icono de dispositivo (Ctrl + Shift + M) → ancho 375 px.
+- **Desde el celular real** (misma red wifi): `npm run dev -- --host` y abrir en el celular la
+  dirección `Network:` que muestra la terminal. En WSL puede que Windows no la deje pasar; en ese
+  caso, revisar desde el computador con la vista de celular.
+
+### Si algo falla
+
+- **"Port 4321 is in use"**: ya hay un servidor abierto en otra terminal. Cerrarlo con Ctrl + C, o
+  usar el que ya está corriendo. Astro también puede tomar el siguiente puerto libre (4322…): la
+  dirección correcta es la que muestra la terminal.
+- **Errores raros de sintaxis al arrancar**: casi siempre es Node 18; correr `nvm use` otra vez.
+- **El sitio se ve viejo en la vista previa**: falta `npm run build` antes de `npm run preview`.
 
 ## Agregar un proyecto
 
