@@ -10,6 +10,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4322',
     trace: 'retain-on-failure',
+    // Movimiento reducido por defecto: las pruebas de maquetación miden sin la entrada ni el
+    // parallax de profundidad.ts. Las de animación piden 'no-preference' de forma explícita.
+    contextOptions: { reducedMotion: 'reduce' },
   },
   // Puerto 4322 para no chocar con `astro dev` (4321). Sirve el dist/ recién construido.
   webServer: {

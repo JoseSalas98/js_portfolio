@@ -66,16 +66,24 @@ test.describe('Profundidad al recorrer (US12)', () => {
       if (ruta === '/' || ruta === '/en/') expect(d.fondo).toBeGreaterThan(d.medio);
     });
 
-    test(`lo de abajo aparece al llegar; lo visible al cargar nunca se oculta: ${ruta}`, async ({ page }) => {
+    test(`lo visible entra al cargar y lo de abajo aparece al llegar: ${ruta}`, async ({ page }) => {
       await page.goto(ruta);
-      // Nada de lo que se ve al cargar queda transparente.
-      const ocultosALaVista = await page.evaluate(() =>
-        [...document.querySelectorAll('[data-aparece]')].filter((el) => {
-          const r = el.getBoundingClientRect();
-          return r.height > 0 && r.top < innerHeight && r.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 1;
-        }).length,
-      );
-      expect(ocultosALaVista).toBe(0);
+      // Lo que se ve al cargar entra escalonado y queda opaco y en su sitio (unos 1,2 s; margen
+      // de 3 s para cuando las pruebas corren en paralelo y la máquina va cargada).
+      await expect(page.locator('html')).not.toHaveClass(/entrada/);
+      await expect
+        .poll(
+          () =>
+            page.evaluate(() =>
+              [...document.querySelectorAll('[data-aparece]')].filter((el) => {
+                const r = el.getBoundingClientRect();
+                const e = getComputedStyle(el);
+                return r.height > 0 && r.top < innerHeight && r.bottom > 0 && (parseFloat(e.opacity) < 1 || el.classList.contains('por-aparecer'));
+              }).length,
+            ),
+          { timeout: 3000 },
+        )
+        .toBe(0);
       await page.locator('[data-aparece].por-aparecer').first().evaluate((e) => e.setAttribute('data-prueba', 'oculto'));
       const oculto = page.locator('[data-prueba="oculto"]');
       await expect(oculto).toHaveCSS('opacity', '0');
@@ -108,6 +116,13 @@ test.describe('Profundidad al recorrer (US12)', () => {
       await bajar(page, 800);
       expect(await alterados(page)).toBe(0);
     }
+  });
+
+  test('si el script no llega, el contenido aparece igual a los 1,5 s', async ({ page }) => {
+    await page.route(/profundidad.*\.js|Base\.astro.*\.js/, (r) => r.abort());
+    await page.addInitScript(() => document.documentElement.classList.add('entrada'));
+    await page.goto('/');
+    await expect.poll(() => page.locator('main').evaluate((e) => getComputedStyle(e).opacity), { timeout: 2500 }).toBe('1');
   });
 
   test('sin JavaScript todo está quieto y opaco', async ({ browser }) => {
