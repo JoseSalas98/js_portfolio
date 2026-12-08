@@ -19,7 +19,7 @@ const nombre = t(p.nombre, idioma);
 const general = url(idioma, `/proyectos/${p.slug}/`);
 const tecnico = url(idioma, `/proyectos/${p.slug}/tecnico/`);
 ---
-<li class="tarjeta-item" data-tarjeta data-categoria={claveCategoria(proyecto)} data-fecha={p.fecha.toISOString().slice(0, 10)} data-slug={p.slug}>
+<li class="tarjeta-item" data-aparece data-tarjeta data-categoria={claveCategoria(proyecto)} data-fecha={p.fecha.toISOString().slice(0, 10)} data-slug={p.slug}>
   <article class="tarjeta bisel">
     <a class="tarjeta__miniatura" href={general}>
       <span class="solo-lectores">{tui('tarjeta.ver-video', idioma)} {nombre}</span>

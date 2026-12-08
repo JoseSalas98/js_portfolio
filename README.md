@@ -15,18 +15,97 @@ proyecto, en `.specify/memory/constitution.md`.
 - npm 10 o superior.
 - Para las pruebas: `npx playwright install --with-deps chromium`.
 
-## Correr en local
+## Probar la página en local
+
+**Resumen rápido** (en cada terminal nueva, dentro de la carpeta del proyecto):
 
 ```bash
-npm ci
-npm run dev        # http://localhost:4321/ con recarga en vivo
+source ~/.nvm/nvm.sh   # sin esto la terminal usa Node 18 y Astro no arranca
+nvm use                # Node 24
+npm run dev:wsl        # dejar esta terminal abierta
+```
+
+Abrir **http://localhost:4321/** en el navegador de Windows; si rechaza la conexión, la dirección
+`Network:` que muestra la terminal. Para apagar el servidor, Ctrl + C.
+
+Hay dos formas de levantar el sitio. Las dos se dejan corriendo en una terminal; para apagarlas,
+**Ctrl + C** en esa terminal.
+
+### 1. Preparar (solo la primera vez, o cuando cambie `package.json`)
+
+```bash
+cd js_portfolio
+source ~/.nvm/nvm.sh   # carga nvm: la terminal (zsh) no lo carga sola
+nvm use                # cambia a Node 24 (lee .nvmrc); la terminal arranca con Node 18
+npm ci                 # instala las dependencias exactas de package-lock.json
+```
+
+Las dos primeras líneas hay que repetirlas **en cada terminal nueva**: con Node 18 el servidor no
+arranca. Para confirmar la versión, `node -v` debe decir `v24…`. Para no repetirlas, agregar al
+final de `~/.zshrc`:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```
+
+y abrir una terminal nueva (`nvm use` sigue haciendo falta dentro de la carpeta).
+
+### 2a. Modo desarrollo: para editar y ver los cambios al instante
+
+```bash
+npm run dev
+```
+
+Abrir **http://localhost:4321/** en el navegador (en WSL sirve el navegador de Windows). Cada vez
+que se guarda un archivo de `src/` la página se recarga sola. La versión en inglés está en
+**http://localhost:4321/en/**.
+
+### 2b. Modo vista previa: el sitio tal como se va a publicar
+
+```bash
 npm run build      # genera dist/; falla si algún contenido no cumple el esquema
 npm run preview    # sirve dist/ en http://localhost:4321/
 ```
 
-`npm run build` construye para la raíz (`/`). La versión publicada vive en la subcarpeta
-`/js_portfolio/`: para verla igual que en GitHub Pages, `npm run build:pages` y luego
-`npm run preview`.
+Aquí no hay recarga en vivo: tras cambiar algo hay que repetir los dos comandos. Para verlo
+exactamente como en GitHub Pages, con la subcarpeta `/js_portfolio/`:
+
+```bash
+npm run build:pages
+npm run preview    # abrir http://localhost:4321/js_portfolio/
+```
+
+### Qué revisar en el navegador
+
+- **Profundidad**: en todas las páginas, al bajar, los aviones, las ventanas, las figuras y los
+  textos se mueven a distinta velocidad y lo de abajo aparece al llegar. Para ver la
+  página quieta, activar "reducir movimiento" en el sistema.
+- **Modo claro y oscuro**: el botón redondo de luna o sol, a la derecha de ES | EN (en celular,
+  dentro del menú). Sin tocarlo, el sitio sigue el modo del sistema. La elección queda guardada;
+  para volver a seguir al sistema, borrarla desde la consola del navegador (F12) con
+  `localStorage.removeItem('tema')` y recargar.
+- **Vista de celular**: F12 → icono de dispositivo (Ctrl + Shift + M) → ancho 375 px.
+- **Desde el celular real** (misma red wifi): `npm run dev -- --host` y abrir en el celular la
+  dirección `Network:` que muestra la terminal. En WSL puede que Windows no la deje pasar; en ese
+  caso, revisar desde el computador con la vista de celular.
+
+### Si algo falla
+
+- **"localhost rechazó la conexión" (ERR_CONNECTION_REFUSED) en el navegador de Windows**: casi
+  siempre es que el servidor no arrancó. Mirar la terminal: si dice "Node.js v18.19.1 is not
+  supported by Astro!", ver el punto siguiente. Si la terminal se cerró, el servidor se apagó. Si
+  está corriendo, Windows no está alcanzando el `localhost` de WSL. Usar `npm run dev:wsl` (escucha
+  en todas las interfaces) y abrir la dirección `Network:` que muestra la terminal, por ejemplo
+  `http://172.26.53.102:4321/` (la IP cambia al reiniciar WSL; `hostname -I` la muestra).
+- **"Port 4321 is in use"**: ya hay un servidor abierto en otra terminal. Cerrarlo con Ctrl + C, o
+  usar el que ya está corriendo. Astro también puede tomar el siguiente puerto libre (4322…): la
+  dirección correcta es la que muestra la terminal.
+- **"Node.js v18.19.1 is not supported by Astro!"** (o `nvm: command not found`): la terminal está
+  con Node 18. Correr `source ~/.nvm/nvm.sh && nvm use` y volver a intentar. El proyecto usa
+  Astro 7, que exige Node 22 o más desde el primer commit; si antes arrancaba sin este paso, era
+  porque esa terminal ya tenía cargado nvm (por ejemplo, la terminal integrada de VS Code).
+- **El sitio se ve viejo en la vista previa**: falta `npm run build` antes de `npm run preview`.
 
 ## Agregar un proyecto
 
@@ -53,6 +132,26 @@ navegación anterior/siguiente se calculan solos a partir de las fechas.
   correo, disponibilidad, redes, CV, video de la TV, perfil, principios y textos de cabecera.
 - **Traducciones**: todo texto acepta `{ es: …, en: … }`. Si falta `en`, se muestra el español.
   Los textos fijos de la interfaz (botones, etiquetas) están en `src/i18n/ui.ts`.
+
+## Profundidad al recorrer (parallax y aparición)
+
+Va en todas las páginas y sobre todos los objetos: títulos, párrafos, elementos de lista,
+ventanas, tarjetas, figuras, tablas, botones y casetes, dentro de `<main>` y del pie. Lo hace
+`src/scripts/profundidad.ts`, que se apaga con movimiento reducido o sin JavaScript (todo queda
+quieto y opaco).
+
+- **Entrada**: al abrir la página, lo que se ve entra con un fundido y un pequeño ascenso,
+  escalonado de arriba abajo (alrededor de 1 s en total).
+- **Aparición**: lo que al cargar está fuera de pantalla aparece con un fundido al llegar.
+- **Parallax**: al bajar, cada objeto se desplaza hasta 48 px (`fondo`, los aviones), 32 px
+  (`medio`: ventanas, tarjetas, figuras, casetes) o 16 px (`texto`: títulos, párrafos, botones).
+  En pantallas de menos de 768 px, la mitad. El recorrido se ajusta al largo de la página, así
+  que en las cortas el movimiento también se nota.
+
+Un componente nuevo lo hereda solo. Para cambiarle la capa, se le pone `data-capa="fondo"`,
+`"medio"` o `"texto"` (en `Ventana`, la prop `capa`). Para que un bloque se mueva entero y no
+pieza por pieza, se le pone `data-aparece` o `data-capa`. Para dejarlo quieto, se le pone
+`data-sin-profundidad`, como el aviso "hay más por ver aquí abajo", que tiene su propia animación.
 
 ## Archivos estáticos
 

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:wsl": "astro dev --host",
     "build": "astro build",
     "build:pages": "BASE_PATH=/js_portfolio astro build",
     "preview": "astro preview",

@@ -28,7 +28,7 @@ const { etapas } = proyecto.data.tecnico;
                 {t(e.titulo, idioma)}
               </h3>
               <div class:list={['tetapa__grilla', { 'tetapa__grilla--sola': e.figuras.length === 0 }]} data-figuras={e.figuras.length}>
-                <div class="tetapa__texto">
+                <div class="tetapa__texto" data-capa="texto">
                   <p class="tetapa__decision">{t(e.decision, idioma)}</p>
                   <p class="tetapa__dato">
                     <span>{t(e.dato_clave, idioma)}</span>

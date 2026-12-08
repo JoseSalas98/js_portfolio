@@ -89,3 +89,5 @@ function detener(): void {
 
 document.addEventListener('astro:page-load', iniciar);
 document.addEventListener('astro:before-swap', detener);
+
+export {};

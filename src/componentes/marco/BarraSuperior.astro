@@ -14,8 +14,8 @@ const ruta = sinBase(Astro.url.pathname);
 const menu = [
   { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
   { clave: 'proyectos', texto: tui('menu.proyectos', idioma), href: url(idioma, '/proyectos/') },
-  { clave: 'contacto', texto: tui('menu.contacto', idioma), href: '#contacto' },
 ] as const;
+import BotonTema from './BotonTema.astro';
 ---
 <header class="barra">
   <div class="contenedor barra__fila">
@@ -53,6 +53,7 @@ const menu = [
             <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
             <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
           </button>
+          <BotonTema idioma={idioma} />
         </div>
       </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
@@ -104,11 +105,13 @@ const menu = [
           ))
         }
       </nav>
+      <BotonTema idioma={idioma} class="barra__tema" />
     </div>
   </div>
 </header>
+<script src="../../scripts/tema.ts"></script>
 <script>
-  // Cerrar el menú móvil al elegir una opción (p. ej. #contacto no cambia de página).
+  // Cerrar el menú móvil al elegir una opción.
   document.addEventListener('click', (e) => {
     const enlace = (e.target as Element | null)?.closest('[data-menu-movil] a');
     const menu = document.getElementById('menu-movil');
@@ -282,11 +285,16 @@ const menu = [
     .barra__fila {
       flex-wrap: nowrap;
     }
-    .barra__derecha > .barra__sonido {
+    /* En móvil el sonido y el modo viven dentro del menú. */
+    .barra__derecha > .barra__sonido,
+    .barra__derecha > :global(.barra__tema) {
       display: none;
     }
     .barra__popover-sonido {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-top: 6px;
       padding: 6px 14px 0;
       border-top: 1px solid var(--linea);
