@@ -14,14 +14,18 @@ persona:
   trayectoria:
     es: |-
       En 6 años con datos:
-      Error de pronóstico (MAPE) de 22 % a 7,6 % en una financiera y de 18 % a 5 % en un BPO
-      NLP con Azure OpenAI: ~4.000 llamadas al mes en producción
+      Financiera: pronóstico de roll rates con MAPE de 22 % a 7,6 % para alertas tempranas
+      BPO global: pronóstico del indicador de precisión con MAPE de ~18 % a 5 %, validado con backtesting
+      BPO global: prueba A/B de marcación guiada por modelo, +15–⁠25 % de contacto
+      NLP con Azure OpenAI: ~4.000 llamadas al mes en producción para explicar la rotación
       Riesgo crediticio y segmentación (Gini > 0,50 y 0,60) con MLflow
     en: |-
       Six years in data:
-      Cut forecast error (MAPE) from 22% to 7.6% at a consumer lender and from 18% to 5% at a BPO
-      NLP with Azure OpenAI: ~4,000 calls a month in production
-      Credit-risk and segmentation models (Gini above 0.50 and 0.60), tracked in MLflow
+      Consumer lender: roll-rate forecast, MAPE from 22% to 7.6% for early warnings
+      Global BPO: accuracy-indicator forecast, MAPE from ~18% to 5%, validated with backtesting
+      Global BPO: A/B test of model-guided dialing, contact rate up 15–⁠25%
+      NLP with Azure OpenAI: ~4,000 calls a month in production to explain employee attrition
+      Credit risk and segmentation (Gini above 0.50 and 0.60), tracked in MLflow
 
 contacto:
   correo: josesalasbolivar98@gmail.com

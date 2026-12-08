@@ -1,9 +1,13 @@
 ---
 /**
  * Mueble bajo el TV del inicio (revisión 2, FR-058, maqueta aprobada 1-inicio-*.png): tablero,
- * casetera con el casete del video insertado y un cajón con tres cintas de los 80. Es decoración:
- * va entero con aria-hidden y no tiene nada enfocable. El cajón crece para que el mueble termine
- * en el borde inferior de logros.txt.
+ * casetera con el casete del video insertado y un cajón de cintas. Es decoración: va entero con
+ * aria-hidden y no tiene nada enfocable. El cajón crece para que el mueble termine en el borde
+ * inferior de logros.txt.
+ *
+ * Cajón aprobado el 2026-12-08: en escritorio, dos pilas de 7 cintas (80 y 90) con la misma
+ * proporción que el casete de la casetera; si el cajón queda más bajo, las de arriba no se
+ * muestran (nunca a medias ni estirando el mueble). En celular, una pila de 7 que mezcla décadas.
  */
 import { t, type Idioma } from '../../i18n/idioma';
 import { sitio } from '../../lib/contenido';
@@ -15,10 +19,31 @@ const { idioma } = Astro.props;
 const { tv } = await sitio();
 // Etiqueta del casete: el título del video, que es lo que va antes de la coma o los dos puntos del subtítulo.
 const titulo = t(tv.subtitulo, idioma).split(/[,:]/)[0]!.trim();
-const cintas = [
-  { es: 'Juegos de guerra', en: 'WarGames', anio: 1983 },
+type Cinta = { es: string; en: string; anio: number };
+const ochenta: Cinta[] = [
   { es: 'Tron', en: 'Tron', anio: 1982 },
+  { es: 'Blade Runner', en: 'Blade Runner', anio: 1982 },
+  { es: 'E.T.', en: 'E.T.', anio: 1982 },
+  { es: 'Juegos de guerra', en: 'WarGames', anio: 1983 },
+  { es: 'Los cazafantasmas', en: 'Ghostbusters', anio: 1984 },
   { es: 'Volver al futuro', en: 'Back to the Future', anio: 1985 },
+  { es: 'Los Goonies', en: 'The Goonies', anio: 1985 },
+];
+const noventa: Cinta[] = [
+  { es: 'Terminator 2', en: 'Terminator 2', anio: 1991 },
+  { es: 'Parque Jurásico', en: 'Jurassic Park', anio: 1993 },
+  { es: 'Pulp Fiction', en: 'Pulp Fiction', anio: 1994 },
+  { es: 'Hackers', en: 'Hackers', anio: 1995 },
+  { es: 'Toy Story', en: 'Toy Story', anio: 1995 },
+  { es: 'Hombres de negro', en: 'Men in Black', anio: 1997 },
+  { es: 'Matrix', en: 'The Matrix', anio: 1999 },
+];
+const [tron, , , guerra, , futuro] = ochenta;
+const [terminator, jurasico, , , toy, , matrix] = noventa;
+const pilas = [
+  { clave: '80', cintas: ochenta },
+  { clave: '90', cintas: noventa },
+  { clave: 'mezcla', cintas: [tron, guerra, futuro, terminator, jurasico, toy, matrix] as Cinta[] },
 ];
 ---
 <div class="mueble" aria-hidden="true">
@@ -43,12 +68,21 @@ const cintas = [
     </div>
   </div>
   <div class="mueble__cajon">
-    {cintas.map((c, i) => (
-      <span class={`cinta cinta--${i + 1}`}>
-        <span class="cinta__titulo">{c[idioma]}</span>
-        <span class="cinta__anio mono">{c.anio}</span>
-      </span>
-    ))}
+    <div class="cintas">
+      {
+        pilas.map((p) => (
+          /* La pila se apila de abajo hacia arriba: el DOM va al revés para leerse en orden de año. */
+          <div class={`pila pila--${p.clave}`}>
+            {[...p.cintas].reverse().map((c) => (
+              <span class="cinta">
+                <span class="cinta__titulo">{c[idioma]}</span>
+                <span class="cinta__anio mono">{c.anio}</span>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
   </div>
   <div class="mueble__repisa"></div>
 </div>
@@ -77,14 +111,12 @@ const cintas = [
     display: flex;
     justify-content: center;
   }
-  /* El cajón ocupa lo que sobra del alto de la columna. */
+  /* El cajón ocupa lo que sobra del alto de la columna; las cintas no lo estiran (van en absoluto). */
   .mueble__cajon {
+    position: relative;
     flex: 1;
-    padding: 10px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
+    min-height: 0;
+    container-type: inline-size;
     border-top: 1.5px solid var(--tinta);
   }
   .mueble__repisa {
@@ -217,40 +249,75 @@ const cintas = [
     border: 1px solid var(--vhs-negro);
   }
 
+  .cintas {
+    position: absolute;
+    inset: 10px 12px 0;
+    display: flex;
+    gap: 4px;
+    /* Alto de cinta: el ancho de cada pila por la proporción del casete de la casetera (46 / 278). */
+    --alto: calc((100cqw - 64px) / 2 * 0.1655);
+  }
+  /* Pila desde el fondo; las cintas que no caben pasan a otra columna, fuera de la vista. */
+  .pila {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+    display: flex;
+    flex-direction: column-reverse;
+    flex-wrap: wrap-reverse;
+    align-content: flex-start;
+    column-gap: 24px;
+    overflow: hidden;
+  }
+  .pila--mezcla {
+    display: none;
+  }
   .cinta {
-    height: 26px;
-    padding-right: 12px;
+    flex: none;
+    width: 100%;
+    height: var(--alto);
+    padding-right: 7px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
     background: var(--vhs-negro);
     border: 1.5px solid var(--vhs-ranura);
-    box-shadow: 3px 3px 0 rgba(42, 34, 29, 0.25);
+    border-top-width: 0;
+  }
+  /* La de arriba de la pila (última en el DOM) cierra con su borde superior. */
+  .cinta:last-child {
+    border-top-width: 1.5px;
   }
   .cinta::before {
     content: '';
     align-self: stretch;
-    width: 10px;
+    width: calc(var(--alto) * 0.3);
     background: var(--oxido);
   }
-  .cinta--2 {
-    margin-left: 18px;
-  }
-  .cinta--2::before {
+  .cinta:nth-child(3n + 2)::before {
     background: var(--oliva);
   }
-  .cinta--3 {
-    margin-left: 6px;
-    margin-right: 14px;
-  }
-  .cinta--3::before {
+  .cinta:nth-child(3n)::before {
     background: var(--oxido-claro);
+  }
+  /* Leve corrimiento, como en una pila real. */
+  .cinta:nth-child(2) {
+    translate: 4px 0;
+  }
+  .cinta:nth-child(3) {
+    translate: -3px 0;
+  }
+  .cinta:nth-child(4) {
+    translate: 2px 0;
+  }
+  .cinta:nth-child(6) {
+    translate: -2px 0;
   }
   .cinta__titulo {
     flex: 1;
     min-width: 0;
-    height: 18px;
-    padding: 0 8px;
+    height: calc(var(--alto) * 0.62);
+    padding: 0 6px;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -258,10 +325,10 @@ const cintas = [
     text-overflow: ellipsis;
     background: var(--vhs-etiqueta);
     color: var(--vhs-etiqueta-texto);
-    font: 800 13px/1 var(--f-titulos);
+    font: 800 calc(var(--alto) * 0.38) / 1 var(--f-titulos);
   }
   .cinta__anio {
-    font-size: 12px;
+    font-size: calc(var(--alto) * 0.36);
     font-weight: 700;
     line-height: 1;
     color: var(--vhs-contador);
@@ -279,7 +346,22 @@ const cintas = [
     }
     .mueble__cajon {
       border-width: 1.5px 8px 0;
-      padding: 12px 14px;
+      container-type: normal;
+    }
+    /* En celular el cajón no se alinea con nada: crece con una sola pila de 7. */
+    .cintas {
+      position: static;
+      padding: 12px 34px 0;
+      --alto: 29px;
+    }
+    .pila--80,
+    .pila--90 {
+      display: none;
+    }
+    .pila--mezcla {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow: visible;
     }
     .casetera {
       width: calc(100% - 16px);
