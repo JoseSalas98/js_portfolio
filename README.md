@@ -140,10 +140,13 @@ ventanas, tarjetas, figuras, tablas, botones y casetes, dentro de `<main>` y del
 `src/scripts/profundidad.ts`, que se apaga con movimiento reducido o sin JavaScript (todo queda
 quieto y opaco).
 
+- **Entrada**: al abrir la página, lo que se ve entra con un fundido y un pequeño ascenso,
+  escalonado de arriba abajo (alrededor de 1 s en total).
 - **Aparición**: lo que al cargar está fuera de pantalla aparece con un fundido al llegar.
 - **Parallax**: al bajar, cada objeto se desplaza hasta 48 px (`fondo`, los aviones), 32 px
   (`medio`: ventanas, tarjetas, figuras, casetes) o 16 px (`texto`: títulos, párrafos, botones).
-  En pantallas de menos de 768 px, la mitad.
+  En pantallas de menos de 768 px, la mitad. El recorrido se ajusta al largo de la página, así
+  que en las cortas el movimiento también se nota.
 
 Un componente nuevo lo hereda solo. Para cambiarle la capa, se le pone `data-capa="fondo"`,
 `"medio"` o `"texto"` (en `Ventana`, la prop `capa`). Para que un bloque se mueva entero y no

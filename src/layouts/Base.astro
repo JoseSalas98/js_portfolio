@@ -41,9 +41,13 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
       try {
         var t = localStorage.getItem('tema');
         if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t;
+        // Entrada al cargar (profundidad.ts): el contenido espera oculto hasta que el script lo
+        // presenta; si el script no llega, el CSS lo muestra solo a los 1,5 s.
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('entrada');
         document.addEventListener('astro:before-swap', function (e) {
           var g = localStorage.getItem('tema');
           if (g === 'claro' || g === 'oscuro') e.newDocument.documentElement.dataset.tema = g;
+          if (matchMedia('(prefers-reduced-motion: no-preference)').matches) e.newDocument.documentElement.classList.add('entrada');
         });
       } catch (e) {}
     </script>

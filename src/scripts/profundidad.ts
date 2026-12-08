@@ -45,12 +45,18 @@ type Capa = keyof typeof AMPLITUD;
 
 let limpiar: (() => void) | null = null;
 
+/** Escalón entre un objeto y el siguiente en la entrada al cargar, y tope de escalones. */
+const ESCALON = 70;
+const ESCALONES = 10;
+
 function iniciar(): void {
   limpiar?.();
-  if (!document.querySelector('[data-profundidad]')) return;
-  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
   const raiz = document.documentElement;
-  raiz.classList.add('profundidad');
+  if (!document.querySelector('[data-profundidad]') || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    raiz.classList.remove('entrada');
+    return;
+  }
+  raiz.classList.add('profundidad', 'sin-transicion');
   const automaticos = marcarObjetos();
 
   // Aparición: se ocultan solo los que no intersectan la ventana ahora mismo.
@@ -66,13 +72,30 @@ function iniciar(): void {
     // Margen en vez de umbral: un bloque más alto que la ventana también llega a aparecer.
     { rootMargin: '0px 0px -15% 0px' },
   );
+  // Todo empieza oculto: lo que está fuera de pantalla aparece al llegar; lo que ya se ve entra
+  // escalonado, de arriba abajo y de izquierda a derecha.
+  const entrantes: { el: HTMLElement; top: number; left: number }[] = [];
   for (const el of document.querySelectorAll<HTMLElement>('[data-aparece]')) {
     const r = el.getBoundingClientRect();
-    // Sin caja (display: none) no se toca; lo que ya se ve tampoco.
-    if (!r.width || !r.height || (r.bottom > 0 && r.top < alto())) continue;
+    if (!r.width || !r.height) continue; // sin caja (display: none)
     el.classList.add('por-aparecer');
-    aparecer.observe(el);
+    if (r.bottom > 0 && r.top < alto()) entrantes.push({ el, top: r.top, left: r.left });
+    else aparecer.observe(el);
   }
+  entrantes.sort((a, b) => a.top - b.top || a.left - b.left);
+  void raiz.offsetHeight; // aplica el estado oculto sin transición
+  raiz.classList.remove('entrada');
+  let tiempoEntrada = 0;
+  const marcoEntrada = requestAnimationFrame(() => {
+    raiz.classList.remove('sin-transicion');
+    tiempoEntrada = requestAnimationFrame(() => {
+      entrantes.forEach(({ el }, i) => {
+        el.style.setProperty('--retraso', `${Math.min(i, ESCALONES) * ESCALON}ms`);
+        el.classList.remove('por-aparecer');
+      });
+      tiempoEntrada = window.setTimeout(() => entrantes.forEach(({ el }) => el.style.removeProperty('--retraso')), 500 + ESCALONES * ESCALON);
+    });
+  });
 
   // Parallax: solo las capas visibles se recalculan.
   const capas = [...document.querySelectorAll<HTMLElement>('[data-capa]')];
@@ -107,8 +130,12 @@ function iniciar(): void {
       const previo = desplazado.get(el) ?? 0;
       // Posición sin el desplazamiento propio, medida en la página.
       const arriba = r.top - previo + window.scrollY;
-      const inicio = Math.max(0, arriba - vh);
-      const fin = arriba + r.height;
+      // El recorrido se acota a lo que la página deja bajar: en una página corta, lo de arriba
+      // igual llega a su tope, y lo del final tiene al menos media pantalla de recorrido.
+      const maximo = document.documentElement.scrollHeight - vh;
+      if (maximo <= 0) continue;
+      const inicio = Math.min(Math.max(0, arriba - vh), Math.max(0, maximo - vh / 2));
+      const fin = Math.max(inicio + 1, Math.min(arriba + r.height, maximo));
       const avance = Math.min(1, Math.max(0, (window.scrollY - inicio) / Math.max(1, fin - inicio)));
       const y = Math.round(amplitud * avance * 10) / 10;
       if (y === previo) continue;
@@ -123,6 +150,11 @@ function iniciar(): void {
   window.addEventListener('resize', pedir, { passive: true });
 
   limpiar = () => {
+    cancelAnimationFrame(marcoEntrada);
+    cancelAnimationFrame(tiempoEntrada);
+    clearTimeout(tiempoEntrada);
+    raiz.classList.remove('sin-transicion', 'entrada');
+    entrantes.forEach(({ el }) => el.style.removeProperty('--retraso'));
     aparecer.disconnect();
     vigilar.disconnect();
     if (pendiente) cancelAnimationFrame(pendiente);
