@@ -509,14 +509,16 @@ con y sin movimiento reducido, y con JavaScript desactivado.
   (`/proyectos/`), resumen general de proyecto (`/proyectos/<slug>/`), resumen técnico de
   proyecto (`/proyectos/<slug>/tecnico/`) y Mi historia (`/mi-historia/`).
 - **FR-002**: Todas las páginas MUST mostrar la barra superior con `josesalas` (resaltado, enlace
-  al inicio), el menú Mi historia · Proyectos · Contacto con la sección actual resaltada, el
+  al inicio), el menú Mi historia · Proyectos con la sección actual resaltada, el
   control de sonido, el botón de modo claro/oscuro y el selector ES | EN. La barra MUST quedar
   fija arriba al hacer scroll, con fondo opaco y una línea de separación (borde o sombra dura, sin
   difuminar) que aparece solo después de empezar a bajar. *(rev. 2)*
 - **FR-002a**: Todo destino de un enlace interno MUST quedar visible bajo la barra fija, sin que
   esta tape su título. *(rev. 2)*
-- **FR-003**: "Contacto" del menú MUST desplazar la página hasta la sección de contacto
-  del pie, sin abrir otra página.
+- **FR-003**: ~~"Contacto" del menú MUST desplazar la página hasta la sección de contacto
+  del pie, sin abrir otra página.~~ Retirado el 2026-12-08 por decisión de José
+  (`hotfix_008/quitar_contacto_menu`): el menú no tiene "Contacto" y al pie de contacto se llega
+  bajando.
 - **FR-004**: Todas las páginas MUST incluir el pie de contacto: llamado a la acción, correo
   visible, formulario de contacto (FR-064 a FR-068), columnas Redes · Descargas · Dónde estoy, hora
   local de José calculada en vivo, y barra con copyright, lema y "volver arriba ↑". *(rev. 2)*

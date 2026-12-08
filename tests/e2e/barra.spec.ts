@@ -21,13 +21,6 @@ async function sombra(page: Page): Promise<string> {
   return page.locator('header.barra').evaluate((el) => getComputedStyle(el).boxShadow);
 }
 
-async function pulsarContacto(page: Page): Promise<void> {
-  const enEscritorio = await page.locator('.barra__menu').isVisible();
-  if (!enEscritorio) await page.locator('.barra__inicio').click();
-  const menu = enEscritorio ? page.locator('.barra__menu') : page.locator('#menu-movil');
-  await menu.getByRole('link', { name: /Contacto|Contact/ }).click();
-}
-
 async function destinoVisible(page: Page, selector: string): Promise<void> {
   await esperarQuieto(page);
   const alto = await altoBarra(page);
@@ -58,10 +51,13 @@ test.describe('Barra fija', () => {
 });
 
 test.describe('Anclas bajo la barra fija', () => {
-  test('"Contacto" del menú deja visible el pie', async ({ page }) => {
-    await page.goto('/proyectos/');
-    await pulsarContacto(page);
-    await destinoVisible(page, '#contacto');
+  test('el menú no tiene "Contacto": al pie se llega bajando (decisión de José, 2026-12-08)', async ({ page }) => {
+    for (const ruta of ['/', '/en/proyectos/']) {
+      await page.goto(ruta);
+      await expect(page.locator('header.barra a[href$="#contacto"]')).toHaveCount(0);
+      await expect(page.locator('header.barra').getByRole('link', { name: /^(Contacto|Contact)$/ })).toHaveCount(0);
+      await expect(page.locator('#contacto')).toHaveCount(1);
+    }
   });
 
   test('"Ver proyectos" del héroe deja visible el título de Proyectos recientes', async ({ page }) => {

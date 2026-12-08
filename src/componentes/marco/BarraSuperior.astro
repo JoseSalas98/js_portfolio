@@ -14,7 +14,6 @@ const ruta = sinBase(Astro.url.pathname);
 const menu = [
   { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
   { clave: 'proyectos', texto: tui('menu.proyectos', idioma), href: url(idioma, '/proyectos/') },
-  { clave: 'contacto', texto: tui('menu.contacto', idioma), href: '#contacto' },
 ] as const;
 import BotonTema from './BotonTema.astro';
 ---
@@ -112,7 +111,7 @@ import BotonTema from './BotonTema.astro';
 </header>
 <script src="../../scripts/tema.ts"></script>
 <script>
-  // Cerrar el menú móvil al elegir una opción (p. ej. #contacto no cambia de página).
+  // Cerrar el menú móvil al elegir una opción.
   document.addEventListener('click', (e) => {
     const enlace = (e.target as Element | null)?.closest('[data-menu-movil] a');
     const menu = document.getElementById('menu-movil');

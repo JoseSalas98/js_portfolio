@@ -23,13 +23,6 @@ test.describe('Inicio (US1)', () => {
     await expect(page.getByRole('link', { name: 'Descargar CV ↓' })).toHaveAttribute('href', '/descargas/cv-es.pdf');
   });
 
-  test('Contacto del menú baja al pie sin cambiar de página', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.barra__menu').getByRole('link', { name: 'Contacto' }).click();
-    await expect(page).toHaveURL(/\/#contacto$/);
-    await expect(page.locator('#contacto')).toBeInViewport();
-  });
-
   test('la TV no carga YouTube antes del clic', async ({ page }) => {
     const peticiones: string[] = [];
     page.on('request', (r) => {
