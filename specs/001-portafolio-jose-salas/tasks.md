@@ -645,6 +645,11 @@ huecos grandes.
 
 ---
 
+**Cajón del mueble VHS (aprobado por José el 2026-12-08, rama `feature_001/hero_inicio`)**: 14
+cintas en dos pilas (80 y 90) con la proporción del casete de la casetera, apoyadas en el fondo
+del cajón; si el cajón queda más bajo, las de arriba no se muestran (nunca a medias). En celular,
+una pila de 7 que mezcla décadas.
+
 ## Phase 20: User Story 5 (rev. 2) - Videoteca solo con video (Priority: P3)
 
 **Rama**: `feature_008/videos_historia` (reutilizada). Si la fase 19 ya creó `#capitulo-NN` en

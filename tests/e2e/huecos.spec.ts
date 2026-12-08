@@ -31,16 +31,66 @@ test.describe('Inicio: TV sobre el mueble VHS (FR-058)', () => {
     });
   }
 
-  test('el mueble es decorativo y muestra el título del video y tres cintas', async ({ page }) => {
+  test('el mueble es decorativo y muestra el título del video', async ({ page }) => {
     await page.goto('/');
     const mueble = page.locator('.mueble');
     await expect(mueble).toHaveAttribute('aria-hidden', 'true');
     await expect(mueble.locator('.casetera__etiqueta')).toHaveText('Soltar para volar');
-    await expect(mueble.locator('.cinta')).toHaveCount(3);
     await page.goto('/en/');
     await expect(page.locator('.casetera__etiqueta')).toHaveText('Let go and take off');
-    await expect(page.locator('.cinta__titulo').first()).toHaveText('WarGames');
   });
+
+  // Cajón aprobado el 2026-12-08: dos pilas de 7 cintas (80 y 90) en escritorio, una de 7 en celular.
+  for (const [ruta, ochenta, noventa] of [
+    ['/', 'Juegos de guerra', 'Hombres de negro'],
+    ['/en/', 'WarGames', 'Men in Black'],
+  ]) {
+    test(`cajón: pilas de cintas apoyadas, proporcionales al casete y sin cintas a medias (${ruta})`, async ({ page }, info) => {
+      const movil = info.project.name === 'movil';
+      await page.goto(ruta);
+      await page.evaluate(() => document.fonts.ready);
+      const visibles = movil ? ['.pila--mezcla'] : ['.pila--80', '.pila--90'];
+      for (const p of ['.pila--80', '.pila--90', '.pila--mezcla']) {
+        await expect(page.locator(`.mueble ${p} .cinta`)).toHaveCount(7);
+        if (visibles.includes(p)) await expect(page.locator(`.mueble ${p}`)).toBeVisible();
+        else await expect(page.locator(`.mueble ${p}`)).toBeHidden();
+      }
+      if (!movil) {
+        await expect(page.locator('.pila--80')).toContainText(ochenta);
+        await expect(page.locator('.pila--90')).toContainText(noventa);
+      }
+      const datos = await page.evaluate((sel) => {
+        const cajon = document.querySelector('.mueble__cajon')!.getBoundingClientRect();
+        const casete = document.querySelector('.casetera__casete')!.getBoundingClientRect();
+        return sel.map((s) => {
+          const pila = document.querySelector(s)!;
+          const marco = pila.getBoundingClientRect();
+          return [...pila.querySelectorAll<HTMLElement>('.cinta')].map((c) => {
+            const r = c.getBoundingClientRect();
+            const t = c.querySelector<HTMLElement>('.cinta__titulo')!;
+            return {
+              dentro: r.top >= marco.top - 0.5 && r.bottom <= marco.bottom + 0.5 && r.left >= marco.left - 5 && r.right <= marco.right + 5,
+              fuera: r.right <= marco.left + 0.5 || r.left >= marco.right - 0.5 || r.bottom <= marco.top + 0.5,
+              enCajon: r.bottom <= cajon.bottom + 0.5,
+              proporcion: r.width / r.height,
+              cortado: t.scrollWidth > t.clientWidth + 1,
+              ratioCasete: casete.width / casete.height,
+            };
+          });
+        });
+      }, visibles);
+      for (const pila of datos) {
+        const vistas = pila.filter((c) => c.dentro);
+        // Cada cinta se ve entera o no se ve: nunca a medias.
+        expect(pila.every((c) => c.dentro || c.fuera)).toBe(true);
+        // Cuántas caben depende del alto de logros.txt; con los logros actuales, 7 por pila.
+        expect(vistas.length).toBeGreaterThanOrEqual(movil ? 7 : 3);
+        expect(vistas.every((c) => c.enCajon && !c.cortado)).toBe(true);
+        // En escritorio, misma proporción que el casete de la casetera (±10 %).
+        if (!movil) for (const c of vistas) expect(Math.abs(c.proporcion / c.ratioCasete - 1)).toBeLessThanOrEqual(0.1);
+      }
+    });
+  }
 
   test('los carretes giran solo si se permite el movimiento', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
