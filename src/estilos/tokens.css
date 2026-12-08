@@ -1,34 +1,85 @@
-/* Tokens del sistema visual (brief, sección 3). No modificar sin aprobación. */
+/* Tokens del sistema visual (brief, sección 3). No modificar sin aprobación.
+   Revisión 2 (FR-071, research R16-R17): cada color es light-dark(<claro>, <oscuro>). Manda el sistema;
+   data-tema en <html> fija la elección guardada. .paleta-clara fija una zona en claro. */
 :root {
+  color-scheme: light dark;
   /* Colores */
-  --crema: #F1E8D8;        /* fondo general */
-  --crema-claro: #FBF7F0;
-  --panel: #E6DCC8;        /* cara de ventanas y botones */
-  --tinta: #2A221D;        /* texto principal y fondo oscuro */
-  --texto-suave: #4A3F37;
-  --texto-tenue: #5E5249;
-  --etiqueta: #8A7E6C;     /* etiquetas en monoespaciada (bordes y decoración) */
-  --linea: #CFC3AE;
-  --oxido: #8E4424;        /* acento principal, botón primario */
-  --oxido-claro: #C9864F;  /* final del degradado de las barras de título */
-  --resaltado: #E8C9A0;    /* "marcador" de la navegación activa */
-  --oliva: #5F6B34;        /* resultados */
-  --pantalla: #1F1A17;     /* pantallas de TV y video */
+  --crema: light-dark(#F1E8D8, #211A16);        /* fondo general */
+  --crema-claro: light-dark(#FBF7F0, #2A221D);
+  --panel: light-dark(#E6DCC8, #342A24);        /* cara de ventanas y botones */
+  --tinta: light-dark(#2A221D, #F1E8D8);        /* texto principal y fondo oscuro */
+  --texto-suave: light-dark(#4A3F37, #DCCFBB);
+  --texto-tenue: light-dark(#5E5249, #BFB19C);
+  --etiqueta: light-dark(#8A7E6C, #A3957F);     /* etiquetas en monoespaciada (bordes y decoración) */
+  --linea: light-dark(#CFC3AE, #4C4038);
+  --oxido: light-dark(#8E4424, #D9895A);        /* acento principal, botón primario */
+  --oxido-claro: light-dark(#C9864F, #E8B07F);  /* final del degradado de las barras de título */
+  --resaltado: light-dark(#E8C9A0, #6A4A30);    /* "marcador" de la navegación activa */
+  --oliva: light-dark(#5F6B34, #A7B36A);        /* resultados */
+  --pantalla: light-dark(#1F1A17, #120E0C);     /* pantallas de TV y video */
 
   /* Tipografías (Google Fonts) */
 
   /* Espaciado y ancho */
   --contenedor: 1280px;    /* con 32px de padding lateral */
+  /* Alto de la barra superior fija (revisión 2, R13). Respaldo por breakpoint;
+     desplazamiento.ts lo ajusta al alto real medido. */
+  --alto-barra: 78px;
 
   /* Derivados tomados de referencia-html/ */
-  --bisel-claro: #FFFDF7;
-  --bisel-oscuro: #8A7E6C;
-  --texto-claro: #FFF8EF;      /* texto sobre óxido y tinta */
-  --estela: #C9B89C;           /* estelas punteadas y etiquetas sobre fondo oscuro */
-  --acento-oscuro: #E0A97F;    /* "why" y correo sobre fondo oscuro */
+  --bisel-claro: light-dark(#FFFDF7, #4C4038);
+  --bisel-oscuro: light-dark(#8A7E6C, #120E0C);
+  --texto-claro: light-dark(#FFF8EF, #211A16);      /* texto sobre óxido y tinta */
+  --estela: light-dark(#C9B89C, #4C4038);           /* estelas punteadas y etiquetas sobre fondo oscuro */
+  --acento-oscuro: light-dark(#E0A97F, #8E4424);    /* "why" y correo sobre fondo oscuro */
   /* --etiqueta (#8A7E6C) no alcanza contraste AA como texto pequeño (3.27:1 sobre crema,
      2.92:1 sobre panel). Para texto de etiquetas se usa este tono, 4.5:1 sobre panel. */
-  --etiqueta-texto: #6B604F;
+  --etiqueta-texto: light-dark(#6B604F, #A3957F);
   /* Oliva para texto pequeño: #5F6B34 da 4.1:1 sobre panel; este da ≥ 5.5:1 (AA). */
-  --oliva-texto: #4B5528;
+  --oliva-texto: light-dark(#4B5528, #A7B36A);
+
+  /* Mueble VHS del inicio (revisión 2): la casetera y las cintas son oscuras en los dos modos. */
+  --vhs-cuerpo: #2A221D;
+  --vhs-ranura: #120E0C;
+  --vhs-borde: #4C4038;
+  --vhs-negro: #1A1512;
+  --vhs-boton: #5E5249;
+  --vhs-ventana: #3A302A;
+  --vhs-cinta: #4A3A2E;
+  --vhs-etiqueta: #F1E8D8;
+  --vhs-etiqueta-texto: #2A221D;
+  --vhs-carrete: #6B604F;
+  --vhs-play: #A7B36A;
+  --vhs-contador: #E8B07F;
+
+  /* Colores que antes estaban sueltos en los componentes (T155). */
+  --oliva-barra: light-dark(#8E9A55, #BCC583);      /* final del degradado de la barra oliva */
+  --tinta-barra: light-dark(#5E5249, #4C4038);      /* final del degradado de la barra oscura */
+  --barra-oscura: light-dark(#2A221D, #120E0C);     /* inicio de la barra oscura: siempre oscura */
+  --barra-oscura-texto: #F1E8D8;
+  --lomo-borde: light-dark(#1A1512, #0B0806);
+  --lomo-carrete: light-dark(#4A4038, #5E5249);
+  --tv-led: light-dark(#7FA05B, #A7B36A);
+  --estela-avion: light-dark(#C9B89C, #6A5A4C);
+  --avion-relleno: light-dark(#FFFDF7, #E6DCC8);
+  --avion-trazo: #2A221D;
+  /* Consola keep_calm.exe: oscura en el modo claro y clara en el oscuro (FR-072). */
+  --consola-fondo: light-dark(#2A221D, #F1E8D8);
+  --consola-texto: light-dark(#F1E8D8, #2A221D);
+  --consola-tenue: light-dark(#C9B89C, #5E5249);
+  --consola-why: light-dark(#E0A97F, #8E4424);
+  --consola-cursor: light-dark(#F3D9C2, #2A221D);
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --alto-barra: 112px;
+  }
 }

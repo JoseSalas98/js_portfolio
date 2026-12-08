@@ -9,6 +9,7 @@ function iniciarFiltros(raiz: HTMLElement): void {
   const estado = raiz.querySelector<HTMLElement>('[data-filtros-estado]');
   const palabra = estado?.dataset.palabra ?? 'proyectos';
   const tarjetas = (): HTMLElement[] => [...lista.querySelectorAll<HTMLElement>('[data-tarjeta]')];
+  const vacias = (): HTMLElement[] => [...lista.querySelectorAll<HTMLElement>('[data-tarjeta-vacia]')];
   raiz.hidden = false;
 
   const contar = (): void => {
@@ -18,6 +19,8 @@ function iniciarFiltros(raiz: HTMLElement): void {
   const filtrar = (clave: string): void => {
     botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === clave)));
     tarjetas().forEach((t) => (t.hidden = clave !== 'todas' && t.dataset.categoria !== clave));
+    // Las casillas "Próximamente" solo completan la cuadrícula completa (FR-059).
+    vacias().forEach((v) => (v.hidden = clave !== 'todas'));
     contar();
   };
 
@@ -28,7 +31,7 @@ function iniciarFiltros(raiz: HTMLElement): void {
       // Empate por fecha: slug ascendente en ambos sentidos (data-model.md).
       return f !== 0 ? f * signo : (a.dataset.slug ?? '').localeCompare(b.dataset.slug ?? '');
     });
-    lista.append(...ordenadas);
+    lista.append(...ordenadas, ...vacias());
   };
 
   botones.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro ?? 'todas')));

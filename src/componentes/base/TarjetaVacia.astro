@@ -1,0 +1,38 @@
+---
+/**
+ * Casilla "Próximamente" que completa la última fila de la cuadrícula de proyectos (FR-059,
+ * research R20). Decorativa: aria-hidden, sin enlaces ni nada enfocable. Mide lo mismo que las
+ * tarjetas porque la cuadrícula estira sus filas. Se oculta por debajo de 1024 px, donde la
+ * cuadrícula ya no tiene 3 columnas.
+ */
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+---
+<li class="tarjeta-vacia mono" aria-hidden="true" data-aparece data-tarjeta-vacia>{tui('proximamente', idioma)}</li>
+<style>
+  .tarjeta-vacia {
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--linea);
+    background: transparent;
+    color: var(--etiqueta-texto);
+    font-size: 15px;
+    font-weight: 700;
+    list-style: none;
+  }
+  .tarjeta-vacia[hidden] {
+    display: none;
+  }
+  @media (max-width: 1023.98px) {
+    .tarjeta-vacia {
+      display: none;
+    }
+  }
+</style>

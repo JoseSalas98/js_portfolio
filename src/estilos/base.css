@@ -7,6 +7,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Con la barra fija, ningún destino de ancla queda tapado (FR-002a, research R13). */
+  scroll-padding-top: calc(var(--alto-barra) + 16px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -111,5 +113,40 @@ ol[role="list"] {
 
   body {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Zonas que se ven igual en los dos modos (FR-072, research R17): el pie y el cuerpo de logros.txt.
+   light-dark() se resuelve en cada elemento, así que basta con fijar el esquema del contenedor. */
+.paleta-clara {
+  color-scheme: light;
+}
+
+/* Aparición al llegar a pantalla (revisión 2, FR-074): solo con html.profundidad, que pone
+   profundidad.ts en el inicio y el resumen técnico con movimiento permitido. */
+@media (prefers-reduced-motion: no-preference) {
+  html.profundidad [data-aparece] {
+    transition:
+      opacity 500ms ease,
+      translate 500ms ease;
+    transition-delay: var(--retraso, 0ms);
+  }
+  /* Mientras profundidad.ts prepara la entrada no se ve el contenido; red de seguridad: a los
+     1,5 s aparece aunque el script no haya llegado. */
+  html.entrada :is(main, footer.pie) {
+    opacity: 0;
+    animation: entrada-seguro 0s 1.5s forwards;
+  }
+  @keyframes entrada-seguro {
+    to {
+      opacity: 1;
+    }
+  }
+  html.sin-transicion [data-aparece] {
+    transition: none !important;
+  }
+  html.profundidad [data-aparece].por-aparecer {
+    opacity: 0;
+    translate: 0 16px;
   }
 }

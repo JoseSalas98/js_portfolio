@@ -7,10 +7,29 @@ test.describe('Índice con 3 proyectos @prueba3', () => {
     await expect(page.locator('[data-tarjeta]')).toHaveCount(3);
     await expect(page.locator('[data-filtros]')).toHaveCount(0);
   });
+
+  test('sin casillas "Próximamente"', async ({ page }) => {
+    await page.goto('/proyectos/');
+    await expect(page.locator('.tarjeta-vacia')).toHaveCount(0);
+  });
 });
 
 test.describe('Índice con 7 proyectos @prueba7', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'escritorio'));
+
+  test('2 casillas "Próximamente" que se ocultan al filtrar y vuelven con "todas"', async ({ page }) => {
+    await page.goto('/proyectos/');
+    const vacias = page.locator('.tarjeta-vacia');
+    await expect(vacias).toHaveCount(2);
+    await expect(vacias.first()).toBeVisible();
+    await page.locator('[data-filtro="pronostico"]').click();
+    await expect(vacias.first()).toBeHidden();
+    await page.locator('[data-filtro="todas"]').click();
+    await expect(vacias.first()).toBeVisible();
+    // Al reordenar siguen al final de la lista.
+    await page.locator('select[data-orden]').selectOption('antiguos');
+    expect(await page.locator('.indice-lista > li').last().getAttribute('class')).toContain('tarjeta-vacia');
+  });
 
   test('filtrar por categoría, restaurar y ordenar sin recargar', async ({ page }) => {
     await page.goto('/proyectos/');

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:wsl": "astro dev --host",
     "build": "astro build",
     "build:pages": "BASE_PATH=/js_portfolio astro build",
     "preview": "astro preview",
@@ -17,10 +18,11 @@
     "build:prueba7": "PROYECTOS_PRUEBA=7 astro build",
     "test:prueba3": "npm run build:prueba3 && playwright test --grep @prueba3",
     "test:prueba7": "npm run build:prueba7 && playwright test --grep @prueba7",
-    "test:contenido": "node --test tests/contenido/",
+    "test:contenido": "node --test --test-concurrency=1 tests/contenido/*.test.mjs",
     "test:base": "npm run build:pages && node --test tests/base/rutas-base.test.mjs",
     "lighthouse": "npm run build && lhci autorun",
-    "capturas": "npm run build && playwright test tests/e2e/capturas.spec.ts --project=escritorio"
+    "capturas": "npm run build && playwright test tests/e2e/capturas.spec.ts --project=escritorio",
+    "contraste": "node scripts/contraste.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"

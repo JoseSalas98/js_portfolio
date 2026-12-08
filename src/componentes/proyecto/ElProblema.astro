@@ -43,6 +43,10 @@ const titulo = minutos <= 1 ? tui('titulo.problema-uno', idioma) : tui('titulo.p
     padding-top: 56px;
     padding-bottom: 56px;
   }
+  /* Revisión 2 (FR-063): el video del problema ocupa todo el contenedor, sin hueco a la derecha. */
+  .problema__interior :global(.ventana-video) {
+    max-width: none;
+  }
   @media (max-width: 767.98px) {
     .problema__interior {
       padding-top: 40px;
