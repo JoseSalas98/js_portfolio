@@ -539,6 +539,9 @@ con y sin movimiento reducido, y con JavaScript desactivado.
   la consola termine. El texto completo MUST estar en la página desde el inicio (el efecto es solo
   visual) y la ventana MUST reservar su tamaño final, sin saltos de diseño. No se agrega otra
   consola. *(rev. 2)*
+  **Retirado el 2026-12-08** por decisión de José (`hotfix_009/quitar_escritura_logros`): el
+  texto se quedaba en blanco mientras se escribía. `logros.txt` se lee completo de entrada; quedan
+  la entrada y el parallax de la profundidad (FR-073 a FR-077).
 - **FR-007**: El hero MUST mostrar la TV `KEEP·CALM·TV` con la historia de José como video de
   YouTube: antes de reproducir muestra la miniatura del video, los indicadores VHS ("PAUSA ❚❚",
   "SP 00:00:00"), una línea de subtítulo visible y el botón "▶ Reproducir con sonido"; al pulsarlo,
