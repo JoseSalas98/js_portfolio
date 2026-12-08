@@ -43,6 +43,7 @@ test.describe('Inicio: TV sobre el mueble VHS (FR-058)', () => {
   });
 
   test('los carretes giran solo si se permite el movimiento', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
     expect(await page.locator('.casetera__carrete').first().evaluate((e) => e.getAnimations().length)).toBeGreaterThan(0);
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -129,6 +129,21 @@ ol[role="list"] {
     transition:
       opacity 500ms ease,
       translate 500ms ease;
+    transition-delay: var(--retraso, 0ms);
+  }
+  /* Mientras profundidad.ts prepara la entrada no se ve el contenido; red de seguridad: a los
+     1,5 s aparece aunque el script no haya llegado. */
+  html.entrada :is(main, footer.pie) {
+    opacity: 0;
+    animation: entrada-seguro 0s 1.5s forwards;
+  }
+  @keyframes entrada-seguro {
+    to {
+      opacity: 1;
+    }
+  }
+  html.sin-transicion [data-aparece] {
+    transition: none !important;
   }
   html.profundidad [data-aparece].por-aparecer {
     opacity: 0;

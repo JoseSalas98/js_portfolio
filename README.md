@@ -78,8 +78,8 @@ npm run preview    # abrir http://localhost:4321/js_portfolio/
 
 ### Qué revisar en el navegador
 
-- **Profundidad**: en el inicio y el resumen técnico, al bajar, los aviones, las ventanas y el
-  texto se mueven a distinta velocidad y los bloques de abajo aparecen al llegar. Para ver la
+- **Profundidad**: en todas las páginas, al bajar, los aviones, las ventanas, las figuras y los
+  textos se mueven a distinta velocidad y lo de abajo aparece al llegar. Para ver la
   página quieta, activar "reducir movimiento" en el sistema.
 - **Modo claro y oscuro**: el botón redondo de luna o sol, a la derecha de ES | EN (en celular,
   dentro del menú). Sin tocarlo, el sitio sigue el modo del sistema. La elección queda guardada;
@@ -135,18 +135,23 @@ navegación anterior/siguiente se calculan solos a partir de las fechas.
 
 ## Profundidad al recorrer (parallax y aparición)
 
-Solo el inicio y el resumen técnico la tienen: sus vistas pasan `profundidad` a `Base.astro`, que
-pone `data-profundidad` en `<main>`. El efecto lo hace `src/scripts/profundidad.ts` y se apaga
-solo con movimiento reducido o sin JavaScript (todo queda quieto y opaco).
+Va en todas las páginas y sobre todos los objetos: títulos, párrafos, elementos de lista,
+ventanas, tarjetas, figuras, tablas, botones y casetes, dentro de `<main>` y del pie. Lo hace
+`src/scripts/profundidad.ts`, que se apaga con movimiento reducido o sin JavaScript (todo queda
+quieto y opaco).
 
-Un componente nuevo hereda el efecto con un atributo, sin tocar el script:
+- **Entrada**: al abrir la página, lo que se ve entra con un fundido y un pequeño ascenso,
+  escalonado de arriba abajo (alrededor de 1 s en total).
+- **Aparición**: lo que al cargar está fuera de pantalla aparece con un fundido al llegar.
+- **Parallax**: al bajar, cada objeto se desplaza hasta 48 px (`fondo`, los aviones), 32 px
+  (`medio`: ventanas, tarjetas, figuras, casetes) o 16 px (`texto`: títulos, párrafos, botones).
+  En pantallas de menos de 768 px, la mitad. El recorrido se ajusta al largo de la página, así
+  que en las cortas el movimiento también se nota.
 
-- `data-aparece`: aparece con un fundido al llegar a pantalla, si al cargar estaba fuera de ella.
-  Ya lo llevan `Ventana`, `TarjetaProyecto`, `TarjetaVacia` y `SeccionTitulo`.
-- `data-capa="fondo"`, `"medio"` o `"texto"`: se desplaza hasta 40, 24 u 8 px al bajar (la mitad
-  en pantallas de menos de 768 px). En `Ventana` se pasa como `capa="medio"`.
-
-En las demás páginas los atributos no hacen nada.
+Un componente nuevo lo hereda solo. Para cambiarle la capa, se le pone `data-capa="fondo"`,
+`"medio"` o `"texto"` (en `Ventana`, la prop `capa`). Para que un bloque se mueva entero y no
+pieza por pieza, se le pone `data-aparece` o `data-capa`. Para dejarlo quieto, se le pone
+`data-sin-profundidad`, como el aviso "hay más por ver aquí abajo", que tiene su propia animación.
 
 ## Archivos estáticos
 

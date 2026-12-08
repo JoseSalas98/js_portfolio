@@ -729,6 +729,22 @@ o sin JS todo está quieto y opaco; CLS ≤ 0,1.
 
 **Checkpoint**: T165 en verde; Lighthouse sin regresiones.
 
+**Cambio pedido por José (2026-12-07)**: el efecto va en **todas** las páginas (inicio, Mi
+historia, índice, resumen general y técnico) y sobre **todos** los objetos, textos incluidos. El
+script marca solo el objeto más externo de cada bloque (títulos, párrafos, elementos de lista,
+ventanas, tarjetas, figuras, tablas, botones, casetes) dentro de `<main>` y del pie. Las amplitudes
+suben a 48 / 32 / 16 px para que el texto se note. `data-profundidad` va siempre en `<main>`;
+`data-sin-profundidad` deja un elemento quieto (el aviso de desplazamiento). Esto deja sin efecto la
+parte de FR-073/FR-077 que limitaba el efecto a dos páginas.
+
+**Prueba en `hotfix_007/entrada_profundidad` (2026-12-08, pendiente de aprobación)**: lo que se ve
+al cargar también entra (fundido y ascenso de 16 px, escalonado de arriba abajo, 70 ms por objeto,
+tope de 10 escalones). El contenido espera oculto con `html.entrada`, que pone el script en línea
+de `Base.astro`; si `profundidad.ts` no llega, el CSS lo muestra a los 1,5 s. El parallax acota el
+recorrido de cada objeto a lo que la página deja bajar, para que también se note en páginas cortas.
+Las pruebas corren con movimiento reducido por defecto (`playwright.config.ts`) y las de animación
+piden `no-preference`.
+
 **Notas de implementación**: el desplazamiento de cada capa es proporcional a cuánto de su
 recorrido por la ventana lleva (0 en el punto de partida), en vez de a la distancia al centro, para
 que el primer cuadro del héroe coincida con la maqueta aprobada. `data-profundidad` va en `<main>`
