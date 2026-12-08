@@ -1,20 +1,21 @@
 ---
 import Resaltado from '../base/Resaltado.astro';
 import { tui } from '../../i18n/ui';
-import { IDIOMAS, IDIOMAS_PUBLICADOS, rutaEnIdioma, url, type Idioma } from '../../i18n/idioma';
+import { IDIOMAS, IDIOMAS_PUBLICADOS, sinBase, url, type Idioma } from '../../i18n/idioma';
 
 interface Props {
   idioma: Idioma;
   seccion?: 'historia' | 'proyectos';
 }
 const { idioma, seccion } = Astro.props;
-const ruta = Astro.url.pathname;
+// Sin la base de Pages: url() la vuelve a poner al armar el enlace del otro idioma.
+const ruta = sinBase(Astro.url.pathname);
 
 const menu = [
   { clave: 'historia', texto: tui('menu.historia', idioma), href: url(idioma, '/mi-historia/') },
   { clave: 'proyectos', texto: tui('menu.proyectos', idioma), href: url(idioma, '/proyectos/') },
-  { clave: 'contacto', texto: tui('menu.contacto', idioma), href: '#contacto' },
 ] as const;
+import BotonTema from './BotonTema.astro';
 ---
 <header class="barra">
   <div class="contenedor barra__fila">
@@ -52,6 +53,7 @@ const menu = [
             <span class="solo-lectores" data-sonido-estado>{tui('sonido.no', idioma)}</span>
             <span class="barra__accion" data-sonido-accion>{tui('sonido.activar', idioma)}</span>
           </button>
+          <BotonTema idioma={idioma} />
         </div>
       </nav>
       <a class="barra__logo" href={url(idioma, '/')} aria-label={`josesalas · ${tui('logo.inicio', idioma)}`}>
@@ -93,9 +95,9 @@ const menu = [
             <>
               {i > 0 && <span class="barra__separador" aria-hidden="true">|</span>}
               {cod === idioma ? (
-                <a href={rutaEnIdioma(ruta, cod)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} aria-current="true" lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : IDIOMAS_PUBLICADOS.includes(cod) ? (
-                <a href={rutaEnIdioma(ruta, cod)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
+                <a href={url(cod, ruta)} lang={cod} hreflang={cod}>{cod.toUpperCase()}</a>
               ) : (
                 <a role="link" aria-disabled="true" lang={cod} class="barra__inactivo">{cod.toUpperCase()}</a>
               )}
@@ -103,11 +105,13 @@ const menu = [
           ))
         }
       </nav>
+      <BotonTema idioma={idioma} class="barra__tema" />
     </div>
   </div>
 </header>
+<script src="../../scripts/tema.ts"></script>
 <script>
-  // Cerrar el menú móvil al elegir una opción (p. ej. #contacto no cambia de página).
+  // Cerrar el menú móvil al elegir una opción.
   document.addEventListener('click', (e) => {
     const enlace = (e.target as Element | null)?.closest('[data-menu-movil] a');
     const menu = document.getElementById('menu-movil');
@@ -115,9 +119,18 @@ const menu = [
   });
 </script>
 <style>
+  /* Fija arriba al hacer scroll (FR-002). La línea de 1,5 px es del mockup; al bajar aparece
+     además una sombra dura, sin difuminar (constitución I), que separa la barra del contenido. */
   .barra {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     border-bottom: 1.5px solid var(--tinta);
     background: var(--crema);
+    box-shadow: none;
+  }
+  :global(html[data-desplazado]) .barra {
+    box-shadow: 0 3px 0 0 var(--linea);
   }
   .barra__fila {
     min-height: 76px;
@@ -272,11 +285,16 @@ const menu = [
     .barra__fila {
       flex-wrap: nowrap;
     }
-    .barra__derecha > .barra__sonido {
+    /* En móvil el sonido y el modo viven dentro del menú. */
+    .barra__derecha > .barra__sonido,
+    .barra__derecha > :global(.barra__tema) {
       display: none;
     }
     .barra__popover-sonido {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-top: 6px;
       padding: 6px 14px 0;
       border-top: 1px solid var(--linea);

@@ -2,9 +2,9 @@
 /** Aviones de papel y estelas punteadas del fondo del hero (decorativo). */
 const avion = '<path d="M2 11 22 3 15 21 11 13z"/><path d="M11 13 22 3"/>';
 ---
-<div class="aviones" aria-hidden="true">
+<div class="aviones" aria-hidden="true" data-capa="fondo">
   <div class="aviones__lienzo">
-    <svg class="aviones__estelas" width="1440" height="740" fill="none" stroke="#C9B89C" stroke-width="1.5" stroke-dasharray="4 10">
+    <svg class="aviones__estelas" width="1440" height="740" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 10">
       <path d="M-20 650 C 260 610, 420 700, 700 620 S 900 560, 980 520"></path>
       <path d="M1460 80 C 1320 130, 1260 100, 1200 140"></path>
       <path d="M620 70 C 700 110, 760 90, 820 130"></path>
@@ -33,11 +33,12 @@ const avion = '<path d="M2 11 22 3 15 21 11 13z"/><path d="M11 13 22 3"/>';
   .aviones__estelas {
     position: absolute;
     inset: 0;
+    color: var(--estela-avion);
   }
   .avion {
     position: absolute;
-    fill: #FFFDF7;
-    stroke: var(--tinta);
+    fill: var(--avion-relleno);
+    stroke: var(--avion-trazo);
     stroke-width: 1.2;
     stroke-linejoin: round;
   }

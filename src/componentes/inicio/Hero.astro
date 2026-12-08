@@ -3,6 +3,7 @@ import Boton from '../base/Boton.astro';
 import Ventana from '../base/Ventana.astro';
 import Consola from './Consola.astro';
 import TvKeepCalm from './TvKeepCalm.astro';
+import MuebleVhs from './MuebleVhs.astro';
 import AvionesPapel from './AvionesPapel.astro';
 import { tui } from '../../i18n/ui';
 import { t, type Idioma } from '../../i18n/idioma';
@@ -21,7 +22,7 @@ const cv = await cvPara(idioma);
     <div class="hero__izquierda">
       <Consola idioma={idioma} />
       <div class="hero__texto">
-        <h1 class="hero__nombre" id="hero-nombre">
+        <h1 class="hero__nombre" id="hero-nombre" data-capa="texto">
           {persona.nombre}
           {/* El cargo va en su propia línea; cada parte ("Científico de datos", "ML / AI Engineer") se corta entera. */}
           <span class="hero__cargo">
@@ -33,30 +34,33 @@ const cv = await cvPara(idioma);
             ))}
           </span>
         </h1>
-        <p class="hero__especialidad">{t(persona.especialidad, idioma)}</p>
+        <p class="hero__especialidad" data-capa="texto">{t(persona.especialidad, idioma)}</p>
         {
           persona.trayectoria && (
-            <Ventana archivo={idioma === 'es' ? 'logros.txt' : 'track_record.txt'} variante="oliva" class="hero__logros">
-              <p class="hero__trayectoria mono">
+            <Ventana archivo={idioma === 'es' ? 'logros.txt' : 'track_record.txt'} variante="oliva" class="hero__logros" capa="medio">
+              <p class="hero__trayectoria mono paleta-clara" data-escribir data-escribir-despues="consola" data-escritura="pendiente">
                 {/* Primera línea destacada como encabezado; el resto, un logro por línea. */}
                 {t(persona.trayectoria, idioma).split('\n').map((linea, i) => (i === 0 ? <strong>{linea}</strong> : <span class="hero__logro">{linea}</span>))}
               </p>
             </Ventana>
           )
         }
-        <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
-        <div class="hero__botones">
-          <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
-          <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
-          <a class="hero__enlace" href="#contacto">{tui('hero.contacto', idioma)}</a>
-        </div>
       </div>
     </div>
-    <div class="hero__derecha">
+    <div class="hero__derecha" data-capa="medio">
       <TvKeepCalm idioma={idioma} />
+      <MuebleVhs idioma={idioma} />
     </div>
   </div>
-  <p class="hero__mas mono">{tui('hero.mas', idioma)}</p>
+  {/* Disponibilidad y botones en una fila centrada bajo las dos columnas (maqueta aprobada, rev. 2). */}
+  <div class="contenedor hero__accion">
+    <p class="hero__disponible mono"><span class="hero__punto" aria-hidden="true"></span>{t(contacto.disponibilidad, idioma)} · {t(contacto.ciudad, idioma)}</p>
+    <div class="hero__botones">
+      <Boton href="#recientes-titulo" tipo="primario">{tui('hero.proyectos', idioma)}</Boton>
+      <Boton href={cv} descarga>{tui('hero.cv', idioma)}</Boton>
+    </div>
+  </div>
+  <p class="hero__mas mono" data-sin-profundidad><span class="hero__mas-texto">{tui('hero.mas', idioma)}</span></p>
 </section>
 <style>
   .hero {
@@ -71,9 +75,27 @@ const cv = await cvPara(idioma);
     display: grid;
     grid-template-columns: 620px 520px;
     justify-content: space-between;
-    align-items: start;
+    /* Las dos columnas miden lo mismo: el cajón del mueble crece hasta el borde inferior de logros.txt. */
+    align-items: stretch;
     padding-top: 90px;
+  }
+  .hero__derecha {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__derecha :global(.mueble) {
+    flex: 1;
+  }
+  .hero__accion {
+    position: relative;
+    z-index: 1;
+    padding-top: 40px;
     padding-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
   }
   .hero__izquierda {
     margin-top: 24px;
@@ -111,7 +133,7 @@ const cv = await cvPara(idioma);
   /* Los logros van en su propia ventana (logros.txt): ninguna estela ni avión cruza el texto. */
   .hero :global(.hero__logros) {
     align-self: flex-start;
-    margin-block: 4px;
+    margin-top: 4px;
   }
   .hero__trayectoria {
     display: flex;
@@ -121,6 +143,30 @@ const cv = await cvPara(idioma);
     font-size: 16px;
     line-height: 1.45;
     color: var(--tinta);
+    /* Con .paleta-clara el cuerpo de logros.txt es claro también en modo oscuro (FR-072). */
+    background: var(--panel);
+  }
+  /* Escritura de logros (FR-006a, research R14): mientras se escribe, el texto real queda
+     transparente debajo (reserva el tamaño y lo leen los lectores) y la copia aria-hidden se
+     escribe encima, con la misma disposición. */
+  .hero__trayectoria {
+    position: relative;
+  }
+  .hero__trayectoria[data-escritura='escribiendo'] > :not(:global(.hero__copia)),
+  .hero__trayectoria[data-escritura='escribiendo'] > :not(:global(.hero__copia))::before {
+    color: transparent;
+  }
+  .hero__trayectoria :global(.hero__copia) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+    padding: inherit;
+    pointer-events: none;
+  }
+  .hero__trayectoria :global(.hero__copia-pendiente) {
+    visibility: hidden;
   }
   .hero__trayectoria strong {
     color: var(--tinta);
@@ -140,7 +186,7 @@ const cv = await cvPara(idioma);
     margin-top: 0.4em;
     border-radius: 50%;
     background: var(--oliva);
-    box-shadow: 0 0 0 3px rgba(95, 107, 52, 0.2);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--oliva) 20%, transparent);
   }
   .hero__logro {
     position: relative;
@@ -155,26 +201,43 @@ const cv = await cvPara(idioma);
   .hero__botones {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 12px;
-    margin-top: 6px;
   }
-  .hero__enlace {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 8px;
-    font: 700 16px/1 var(--f-texto);
-    text-underline-offset: 4px;
-  }
+  /* Aviso más visible (FR-009, research R15): más grande y en negrita, rebote suave con
+     translate (sin CLS) y oculto en cuanto la persona empieza a bajar. */
   .hero__mas {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 20px;
     text-align: center;
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 700;
     color: var(--oxido);
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  .hero__mas-texto {
+    display: inline-block;
+  }
+  :global(html[data-desplazado]) .hero__mas {
+    opacity: 0;
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__mas-texto {
+      animation: rebote 2s ease-in-out infinite;
+    }
+  }
+  @keyframes rebote {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 6px;
+    }
   }
 
   @media (max-width: 1199.98px) and (min-width: 768px) {
@@ -195,7 +258,14 @@ const cv = await cvPara(idioma);
       grid-template-columns: minmax(0, 1fr);
       gap: 40px;
       padding-top: 32px;
+    }
+    .hero__derecha {
+      margin-top: 0;
+    }
+    .hero__accion {
+      padding-top: 32px;
       padding-bottom: 72px;
+      align-items: stretch;
     }
     .hero__izquierda {
       margin-top: 0;
@@ -213,16 +283,12 @@ const cv = await cvPara(idioma);
     .hero__trayectoria {
       font-size: 15px;
     }
-    /* Botones del mismo ancho, uno debajo del otro; Contacto centrado debajo. */
+    /* Botones del mismo ancho, uno debajo del otro. */
     .hero__botones {
       flex-direction: column;
       align-items: stretch;
       gap: 10px;
     }
-    .hero__enlace {
-      align-self: center;
-      position: relative;
-      background: var(--crema);
-    }
   }
 </style>
+<script src="../../scripts/escritura.ts"></script>

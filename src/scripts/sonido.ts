@@ -80,10 +80,9 @@ function configurarUnaVez(): void {
     else void reproducir(true);
   });
 
-  // La TV tiene su propio audio: al reproducirla, la música se apaga.
-  document.addEventListener('video-ligero:play', (evento) => {
-    const detalle = (evento as CustomEvent<{ tv?: boolean }>).detail;
-    if (detalle?.tv && leer().activo) apagar();
+  // Todo video (TV, Mi historia, proyecto) trae su propio audio: al reproducirlo, la música se apaga.
+  document.addEventListener('video-ligero:play', () => {
+    if (leer().activo) apagar();
   });
 
   let ultimo = 0;

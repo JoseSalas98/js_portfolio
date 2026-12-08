@@ -82,7 +82,7 @@ test.describe('Versión móvil a 375 px (US7)', () => {
     await page.getByRole('button', { name: 'Menú' }).click();
     const menu = page.locator('#menu-movil');
     await expect(menu).toBeVisible();
-    for (const n of ['Mi historia', 'Proyectos', 'Contacto']) await expect(menu.getByRole('link', { name: n })).toBeVisible();
+    for (const n of ['Mi historia', 'Proyectos']) await expect(menu.getByRole('link', { name: n })).toBeVisible();
     const sonido = menu.locator('[data-sonido-toggle]');
     await expect(sonido).toBeVisible();
     await sonido.click();

@@ -39,11 +39,11 @@ const etiqueta = p.individual
         <p class="cabecera__intro">{t(variante === 'general' ? p.intro_general : p.intro_tecnica, idioma)}</p>
         {variante === 'general' && <LineaResultado prefijo={tui('tarjeta.resultado', idioma)} class="cabecera__resultado">{t(p.resultado_general, idioma)}</LineaResultado>}
       </div>
-      <div class="cabecera__ficha">
-        <Ficha proyecto={proyecto} variante={variante} idioma={idioma} />
+      <div class="cabecera__nota">
+        <Nota>{t(p.nota_alcance, idioma)}</Nota>
       </div>
     </div>
-    <Nota>{t(p.nota_alcance, idioma)}</Nota>
+    <Ficha proyecto={proyecto} variante={variante} idioma={idioma} />
   </div>
 </section>
 <style>
@@ -60,7 +60,9 @@ const etiqueta = p.individual
   .cabecera__fila {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    /* Revisión 2 (misma cabecera que Mi historia): nota a la derecha del título, alineada abajo;
+       ficha.txt va debajo, a lo ancho. */
+    align-items: flex-end;
     gap: 40px;
   }
   .cabecera__texto {
@@ -89,8 +91,14 @@ const etiqueta = p.individual
   .cabecera__texto :global(.cabecera__resultado) {
     align-self: flex-start;
   }
-  .cabecera__ficha {
-    flex: 0 0 340px;
+  .cabecera__nota {
+    flex: 0 0 420px;
+  }
+  .cabecera__nota :global(.nota) {
+    margin: 0;
+  }
+  .cabecera__interior :global(.ficha) {
+    margin-top: 10px;
   }
 
   @media (max-width: 1023.98px) {
@@ -98,10 +106,11 @@ const etiqueta = p.individual
       flex-direction: column;
       gap: 28px;
     }
-    .cabecera__ficha {
+    .cabecera__fila {
+      align-items: stretch;
+    }
+    .cabecera__nota {
       flex: none;
-      width: 100%;
-      max-width: 480px;
     }
   }
   @media (max-width: 767.98px) {

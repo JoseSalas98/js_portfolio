@@ -6,7 +6,7 @@ import { Font } from 'astro:assets';
 import BarraSuperior from '../componentes/marco/BarraSuperior.astro';
 import PieContacto from '../componentes/marco/PieContacto.astro';
 import { tui } from '../i18n/ui';
-import { rutaEnIdioma, type Idioma } from '../i18n/idioma';
+import { conBase, rutaEnIdioma, sinBase, type Idioma } from '../i18n/idioma';
 import { sitio } from '../lib/contenido';
 import '../estilos/tokens.css';
 import '../estilos/base.css';
@@ -19,8 +19,9 @@ interface Props {
   seccion?: 'historia' | 'proyectos';
 }
 const { idioma, titulo, descripcion, seccion } = Astro.props;
-const ruta = Astro.url.pathname;
-const absoluta = (r: string) => new URL(r, Astro.site).href;
+// Rutas desde la raíz del sitio; conBase() antepone la subcarpeta de Pages (/js_portfolio) al publicar.
+const ruta = sinBase(Astro.url.pathname);
+const absoluta = (r: string) => new URL(conBase(r), Astro.site).href;
 // Toda pestaña lleva el nombre, para reconocerla entre otras (salvo que ya lo traiga).
 const { persona } = await sitio();
 const tituloPagina = titulo.includes(persona.nombre) ? titulo : `${titulo} · ${persona.nombre}`;
@@ -34,6 +35,22 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
 <html lang={idioma}>
   <head>
     <meta charset="utf-8" />
+    {/* Modo guardado antes de pintar, sin destello (research R16); también al cambiar de página con
+        el ClientRouter, que trae un documento nuevo sin data-tema. */}
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('tema');
+        if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t;
+        // Entrada al cargar (profundidad.ts): el contenido espera oculto hasta que el script lo
+        // presenta; si el script no llega, el CSS lo muestra solo a los 1,5 s.
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('entrada');
+        document.addEventListener('astro:before-swap', function (e) {
+          var g = localStorage.getItem('tema');
+          if (g === 'claro' || g === 'oscuro') e.newDocument.documentElement.dataset.tema = g;
+          if (matchMedia('(prefers-reduced-motion: no-preference)').matches) e.newDocument.documentElement.classList.add('entrada');
+        });
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloPagina}</title>
     <meta name="description" content={descripcion} />
@@ -55,8 +72,9 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
     <link rel="alternate" hreflang="es" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
     <link rel="alternate" hreflang="en" href={absoluta(rutaEnIdioma(ruta, 'en'))} />
     <link rel="alternate" hreflang="x-default" href={absoluta(rutaEnIdioma(ruta, 'es'))} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#F1E8D8" />
+    <link rel="icon" type="image/svg+xml" href={conBase('/favicon.svg')} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1E8D8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#211A16" />
     <Font cssVariable="--f-titulos" preload={[{ weight: '900' }]} />
     <Font cssVariable="--f-texto" preload={[{ weight: '400' }, { weight: '600' }]} />
     <Font cssVariable="--f-consola" preload={[{ weight: '400' }]} />
@@ -66,12 +84,15 @@ const hayAudio = existsSync(join(process.cwd(), 'public', AUDIO));
     <a class="saltar" href="#contenido">{tui('saltar', idioma)}</a>
     <div id="arriba"></div>
     <BarraSuperior idioma={idioma} seccion={seccion} />
-    <main id="contenido" tabindex="-1">
+    {/* Profundidad al recorrer en todas las páginas (profundidad.ts). */}
+    <main id="contenido" tabindex="-1" data-profundidad>
       <slot />
     </main>
     <PieContacto idioma={idioma} />
-    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? AUDIO : undefined} preload="none" loop transition:persist></audio>
+    <audio id="sonido-ambiente" data-sonido-ambiente src={hayAudio ? conBase(AUDIO) : undefined} preload="none" loop transition:persist></audio>
     <script src="../scripts/sonido.ts"></script>
+    <script src="../scripts/desplazamiento.ts"></script>
+    <script src="../scripts/profundidad.ts"></script>
   </body>
 </html>
 <style>

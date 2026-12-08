@@ -6,11 +6,13 @@ interface Props {
   etiqueta?: 'section' | 'div' | 'figure' | 'article';
   class?: string;
   id?: string;
+  /** Capa de profundidad (research R18); solo tiene efecto en vistas con data-profundidad. */
+  capa?: 'fondo' | 'medio' | 'texto';
   'aria-labelledby'?: string;
 }
-const { archivo, variante = 'oxido', etiqueta: Etiqueta = 'div', class: clase, ...resto } = Astro.props;
+const { archivo, variante = 'oxido', etiqueta: Etiqueta = 'div', class: clase, capa, ...resto } = Astro.props;
 ---
-<Etiqueta class:list={['ventana', 'bisel', `ventana--${variante}`, clase]} {...resto}>
+<Etiqueta class:list={['ventana', 'bisel', `ventana--${variante}`, clase]} data-aparece data-capa={capa} {...resto}>
   <div class="ventana__barra">
     <span class="ventana__archivo">{archivo}</span>
     <span class="ventana__botones" aria-hidden="true"><span class="bisel"></span><span class="bisel"></span><span class="bisel"></span></span>

@@ -1,0 +1,57 @@
+---
+/**
+ * Botón circular de luna y sol (revisión 2, FR-069, research R16). Se renderiza con `hidden`: sin
+ * JavaScript manda el modo del sistema y el botón no aparece. tema.ts lo descubre y sincroniza
+ * aria-pressed (pulsado = modo oscuro) y el nombre accesible, que dice el modo que activa.
+ */
+import Icono from '../../iconos/Icono.astro';
+import { tui } from '../../i18n/ui';
+import type { Idioma } from '../../i18n/idioma';
+
+interface Props {
+  idioma: Idioma;
+  class?: string;
+}
+const { idioma, class: clase } = Astro.props;
+---
+<button
+  type="button"
+  class:list={['tema bisel', clase]}
+  data-tema-toggle
+  hidden
+  aria-pressed="false"
+  aria-label={tui('tema.activar_oscuro', idioma)}
+  data-texto-oscuro={tui('tema.activar_oscuro', idioma)}
+  data-texto-claro={tui('tema.activar_claro', idioma)}
+>
+  <Icono nombre="luna" tamano={20} class="tema__luna" />
+  <Icono nombre="sol" tamano={20} class="tema__sol" />
+</button>
+<style>
+  /* Excepción de esquinas de la constitución (I): el botón de modo es circular. */
+  .tema {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--tinta);
+    cursor: pointer;
+  }
+  .tema[hidden] {
+    display: none;
+  }
+  /* En modo claro se ofrece la luna; en oscuro, el sol. */
+  .tema :global(.tema__sol) {
+    display: none;
+  }
+  .tema[aria-pressed='true'] :global(.tema__luna) {
+    display: none;
+  }
+  .tema[aria-pressed='true'] :global(.tema__sol) {
+    display: block;
+  }
+</style>

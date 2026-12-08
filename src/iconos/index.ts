@@ -7,6 +7,8 @@ export const iconos = {
   herramienta: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
   entrega: '<path d="M3 11 21 4 15 20 11 13z"/><path d="M11 13 21 4"/>',
   avion: '<path d="M2 11 22 3 15 21 11 13z"/><path d="M11 13 22 3"/>',
+  luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
 } as const;
 
 export type NombreIcono = keyof typeof iconos;

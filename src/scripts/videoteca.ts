@@ -1,8 +1,10 @@
-/** Videoteca de Mi historia: patrón de pestañas WAI-ARIA (contracts/interacciones.md). */
+/**
+ * Videoteca de Mi historia: patrón de pestañas WAI-ARIA (contracts/interacciones.md). Los lomos son la
+ * única navegación (revisión 2); un enlace a #capitulo-NN abre ese capítulo.
+ */
 function iniciarVideoteca(lista: HTMLElement): void {
   if (lista.dataset.listo) return;
   lista.dataset.listo = '1';
-  const raiz = lista.closest<HTMLElement>('[data-videoteca-raiz]') ?? document.body;
   const lomos = [...lista.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const paneles = lomos.map((l) => document.getElementById(l.getAttribute('aria-controls') ?? ''));
   const total = lomos.length;
@@ -15,10 +17,11 @@ function iniciarVideoteca(lista: HTMLElement): void {
       lomo.setAttribute('aria-selected', String(activo));
       lomo.tabIndex = activo ? 0 : -1;
       const panel = paneles[j];
-      if (panel) panel.hidden = !activo;
+      if (!panel) return;
+      panel.hidden = !activo;
+      // Una cinta que se guarda deja de sonar.
+      if (!activo) panel.querySelectorAll<HTMLElement & { detener?: () => void }>('video-ligero').forEach((v) => v.detener?.());
     });
-    raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-prev]').forEach((b) => (b.disabled = indice === 0));
-    raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-next]').forEach((b) => (b.disabled = indice === total - 1));
     if (enfocar) lomos[indice]?.focus();
   };
 
@@ -44,10 +47,18 @@ function iniciarVideoteca(lista: HTMLElement): void {
       seleccionar((destino + total) % total, true);
     });
   });
-  raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-prev]').forEach((b) => b.addEventListener('click', () => seleccionar(actual() - 1)));
-  raiz.querySelectorAll<HTMLButtonElement>('[data-capitulo-next]').forEach((b) => b.addEventListener('click', () => seleccionar(actual() + 1)));
 
-  seleccionar(actual());
+  // #capitulo-NN es el id del lomo: abre ese capítulo al cargar y cuando cambia el hash.
+  const desdeHash = (): boolean => {
+    const i = lomos.findIndex((l) => `#${l.id}` === location.hash);
+    if (i < 0) return false;
+    seleccionar(i);
+    return true;
+  };
+  if (!desdeHash()) seleccionar(actual());
+  window.addEventListener('hashchange', desdeHash);
+  // Al salir de la página (ClientRouter) se quita el oyente, que apunta a lomos que ya no existen.
+  document.addEventListener('astro:before-swap', () => window.removeEventListener('hashchange', desdeHash), { once: true });
 }
 
 function iniciar(): void {
